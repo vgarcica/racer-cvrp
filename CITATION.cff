@@ -10,6 +10,8 @@ abstract: >-
   accompanying paper.
 type: software
 version: 0.8.8
+doi: 10.5281/zenodo.25166026
+date-released: 2026-12-13
 license: MIT
 repository-code: "https://github.com/vgarcica/racer-cvrp"
 keywords:

@@ -1,5 +1,7 @@
 # racer-cvrp
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166026.svg)](https://doi.org/10.5281/zenodo.25166026)
+
 **RACER** (*Route Absorption Construction with Exact Re-evaluation*) is a constructive heuristic for the
 Capacitated Vehicle Routing Problem (CVRP). It starts from one route per customer and repeatedly dissolves the route
 whose customers can be reinserted into the other routes at minimum total cost. RACER caches the reinsertion plan of
@@ -102,4 +104,5 @@ tests/             equivalence, feasibility and determinism tests
 
 ## Licence and citation
 
-MIT licence (`LICENSE`). If you use this software, please cite it as described in `CITATION.cff`.
+MIT licence (`LICENSE`). If you use this software, please cite it as described in `CITATION.cff`
+(archived release: https://doi.org/10.5281/zenodo.25166026).
