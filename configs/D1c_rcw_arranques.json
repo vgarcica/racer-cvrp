@@ -1,0 +1,40 @@
+{
+  "_comentario": "¿Cuántos arranques de RCW merecen la pena? Mejor gap de los k primeros arranques (k = 1…1024) frente al tiempo, comparado con RACER y RACERg30 (puntos tiempo-gap). Con 16 hilos cada oleada son 16 arranques.",
+  "tipo": "rcw_arranques",
+  "instancias": [
+    "X-n101-k25",
+    "X-n106-k14",
+    "X-n120-k6",
+    "X-n148-k46",
+    "X-n157-k13",
+    "X-n200-k36",
+    "X-n219-k73",
+    "X-n247-k50",
+    "X-n266-k58",
+    "X-n303-k21",
+    "X-n331-k15",
+    "X-n393-k38",
+    "X-n401-k29",
+    "X-n469-k138",
+    "X-n502-k39",
+    "X-n586-k159",
+    "X-n655-k131",
+    "X-n701-k44",
+    "X-n801-k40",
+    "X-n856-k95",
+    "X-n916-k207",
+    "X-n1001-k43"
+  ],
+  "rcws": [
+    "RCW",
+    "RCWg200"
+  ],
+  "referencias": [
+    "RACER",
+    "RACERg30"
+  ],
+  "max_arranques": 1024,
+  "replicas": 5,
+  "hilos": 0,
+  "float32": true
+}

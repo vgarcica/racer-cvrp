@@ -1,0 +1,31 @@
+{
+  "tipo": "completo",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true,
+  "_comentario": "Campaña final. Mismo motor y presupuesto en XXL (Leuven1-2, Antwerp1-2): CW, RCWg200 con el tiempo de RACERg50, RACER exhaustivo y RACERg50 + EP-ILS, y PyVRP-ILS. 5 réplicas. Sustituye a D3. ~2,8 h. v2: liberar (la v1 se quedó sin memoria en Antwerp2 al precargar PyVRP en 16 procesos; se mantienen 16 para no cambiar el rival). Relanzar con --reanudar: sólo falta Antwerp2 (~1 h).",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "metodos": [
+    "CW+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi",
+    "RACER+EP-ILS-RVNDi",
+    "RACERg50+EP-ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "nombre": "F3_motor_XXL",
+  "liberar": true
+}

@@ -1,0 +1,39 @@
+# --- Private: paper drafts, roadmap and patch log (not published) ---
+docs/
+CAMBIOS.md
+
+# --- Python, numba and notebook caches ---
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.bak
+
+# --- Instances: X, XL and XXL are versioned; synthetic S-* are generated from their names ---
+instances/S-*
+# downloaded but not used in the paper (the paper uses 13 XL instances, listed in configs/F5_motor_XL.json)
+instances/XL-n1514-k106.*
+instances/XL-n2494-k194.*
+
+# --- Results: the CSV/JSON of every experiment are versioned; logs, delivery packs and scratch runs are not ---
+results/*.log
+results/tests_pack*.zip
+results/nb_*/
+results/*_prueba/
+results/comprobacion_articulo1.csv
+results/legacy/
+
+# --- Older study scripts (package versions 0.1-0.7, not used by the paper) ---
+experiments/legacy/
+
+# --- Temporary worker folders of PyVRP / HGS ---
+_pyvrp/
+_pyvrp_*/
+_pyvrp_trabajador/
+_hgs_trabajador/
+resultados_comparativa_*.csv

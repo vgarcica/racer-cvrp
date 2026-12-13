@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "racer-cvrp"
+version = "0.8.8"
+description = "RACER (Route Absorption Construction with Exact Re-evaluation) + ejection pool + VND + ILS for the CVRP, with a benchmark against PyVRP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Víctor García Carrasco", email = "victor.garcia.carrasco@upc.edu" }]
+keywords = ["CVRP", "vehicle routing", "constructive heuristic", "route absorption", "ejection pool", "ILS", "numba"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.24", "numba>=0.59"]
+
+[project.optional-dependencies]
+experiments = ["pandas>=2.0", "matplotlib>=3.7", "scipy>=1.10", "nbformat>=5"]
+pyvrp = ["pyvrp>=0.13"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+racer = "racer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,24 @@
+{
+  "_comentario": "Fase constructiva sola en XXL (n = 3000-7000). Sin CI / SWEEP-CI / REGRET2 ni regret (demasiado lentos) y RCW sólo con lista granular (la completa tiene ~25 M pares).",
+  "tipo": "constructores",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "constructores": [
+    "CW",
+    "RCWg200",
+    "RACER",
+    "RACERg30",
+    "RACERg100"
+  ],
+  "replicas": 5,
+  "replicas_deterministas": 1,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "hilos": 0,
+  "float32": true
+}

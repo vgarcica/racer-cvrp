@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "racer-cvrp: RACER (Route Absorption Construction with Exact Re-evaluation) for the capacitated vehicle routing problem"
+abstract: >-
+  RACER is a constructive heuristic for the capacitated vehicle routing problem that starts from one route per
+  customer and repeatedly dissolves the route whose customers can be reinserted into the other routes at minimum
+  total cost, re-simulating only the candidates that the last absorption can affect (exact lazy re-evaluation).
+  The package includes the baselines, the improvement engine (ejection pool and iterated local search), the
+  configurations and raw results of the experiments, and the scripts that produce the tables and figures of the
+  accompanying paper.
+type: software
+version: 0.8.8
+license: MIT
+repository-code: "https://github.com/vgarcica/racer-cvrp"
+keywords:
+  - vehicle routing
+  - CVRP
+  - constructive heuristic
+  - route absorption
+  - lazy evaluation
+  - warm start
+authors:
+  - family-names: "García Carrasco"
+    given-names: "Víctor"
+    affiliation: "Universitat Politècnica de Catalunya (UPC)"
+    orcid: "https://orcid.org/0009-0003-6248-4426"

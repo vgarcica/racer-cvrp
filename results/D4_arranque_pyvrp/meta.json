@@ -1,0 +1,93 @@
+{
+  "config": {
+    "tipo": "completo",
+    "instancias": [
+      "X-n101-k25",
+      "X-n106-k14",
+      "X-n120-k6",
+      "X-n148-k46",
+      "X-n157-k13",
+      "X-n200-k36",
+      "X-n219-k73",
+      "X-n247-k50",
+      "X-n266-k58",
+      "X-n303-k21",
+      "X-n331-k15",
+      "X-n393-k38",
+      "X-n401-k29",
+      "X-n469-k138",
+      "X-n502-k39",
+      "X-n586-k159",
+      "X-n655-k131",
+      "X-n701-k44",
+      "X-n801-k40",
+      "X-n856-k95",
+      "X-n916-k207",
+      "X-n1001-k43"
+    ],
+    "metodos": [
+      "PyVRP-ILS",
+      "CW+PyVRP-ILS",
+      "RCW+PyVRP-ILS",
+      "RACER+PyVRP-ILS"
+    ],
+    "replicas": 5,
+    "tiempo_s": null,
+    "s_100": 1.0,
+    "objetivo": "coste",
+    "rcw": {
+      "max_arranques": 64,
+      "t_s": null,
+      "t_s100": null,
+      "fraccion": 0.05,
+      "beta": 0.3,
+      "lam": [
+        0.1,
+        2.0
+      ],
+      "mu": [
+        0.0,
+        1.0
+      ],
+      "nu": [
+        0.0,
+        1.0
+      ],
+      "semilla": 12345
+    },
+    "mejora": {
+      "semillas_ronda": "auto",
+      "margen_tercera": 0.005,
+      "ep_fraccion_ils": 0.3,
+      "ils_kw": {},
+      "procesos_pyvrp": null,
+      "version_hgs": "0.12.2"
+    },
+    "hilos": 16,
+    "float32": true,
+    "semillas_ronda": 16,
+    "max_semillas": null
+  },
+  "entorno": {
+    "racer": "0.8.1",
+    "git_commit": null,
+    "python": "3.12.13",
+    "numpy": "2.4.6",
+    "numba": "0.65.1",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "procesador": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "hilos_numba": 16,
+    "capa_hilos": "tbb",
+    "fecha": "2026-10-17T17:25:30",
+    "config": {
+      "D_FLOAT32": true,
+      "GRANULAR_DESDE": 2000,
+      "VND_GRANULAR_K": 20,
+      "VNDI_GRANULAR_K": 30,
+      "VND_MODO": "best_of_two",
+      "ILS_GRANULAR_DESDE": 400,
+      "ILS_KREC_DESDE": 1000
+    }
+  }
+}

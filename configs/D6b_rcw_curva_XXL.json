@@ -1,0 +1,29 @@
+{
+  "_comentario": "Curva «mejor de los k primeros arranques» de RCWg200 (k = 1...1024) frente al tiempo en las 10 XXL, con RACERg50 (K por defecto) y RACERg100 como puntos de referencia (gap y tiempo mediano de 3 ejecuciones). Responde: gap del RCW con el mismo tiempo que RACERg50, y cuántos arranques (y cuánto tiempo) necesita para igualarlo. 3 réplicas del RCW. ~1,5 h.",
+  "tipo": "rcw_arranques",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2",
+    "Ghent1",
+    "Ghent2",
+    "Brussels1",
+    "Brussels2",
+    "Flanders1",
+    "Flanders2"
+  ],
+  "rcws": [
+    "RCWg200"
+  ],
+  "referencias": [
+    "RACERg50",
+    "RACERg100"
+  ],
+  "max_arranques": 1024,
+  "replicas": 3,
+  "hilos": 0,
+  "float32": true,
+  "nombre": "D6b_rcw_curva_XXL",
+  "liberar": true
+}

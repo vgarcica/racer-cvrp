@@ -1,0 +1,28 @@
+{
+  "_comentario": "v2 (coherencia K = 30 en todo el artículo): igual que D3d con RACERg30 y RCWg200 con el tiempo de RACERg30. Ghent1-2, Brussels2, Flanders2; 3 réplicas; 2 s/100. ~2,7 h.",
+  "tipo": "completo",
+  "instancias": [
+    "Ghent1",
+    "Ghent2",
+    "Brussels2",
+    "Flanders2"
+  ],
+  "metodos": [
+    "RACERg30+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi"
+  ],
+  "replicas": 3,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg30"
+  },
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true,
+  "liberar": true,
+  "nombre": "D3d_decisivo_XXL_grandes_g30"
+}

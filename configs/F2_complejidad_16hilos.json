@@ -1,0 +1,45 @@
+{
+  "tipo": "constructores",
+  "_comentario": "Campaña final. Igual que F1 con 16 hilos y n hasta 16 000. ~1,3 h.",
+  "instancias": [
+    "S-n500-L20-s0",
+    "S-n500-L100-s0",
+    "S-n1000-L20-s0",
+    "S-n1000-L100-s0",
+    "S-n1500-L20-s0",
+    "S-n1500-L100-s0",
+    "S-n2000-L20-s0",
+    "S-n2000-L100-s0",
+    "S-n3000-L20-s0",
+    "S-n3000-L100-s0",
+    "S-n4000-L20-s0",
+    "S-n4000-L100-s0",
+    "S-n6000-L20-s0",
+    "S-n6000-L100-s0",
+    "S-n8000-L20-s0",
+    "S-n8000-L100-s0",
+    "S-n12000-L20-s0",
+    "S-n12000-L100-s0",
+    "S-n16000-L20-s0",
+    "S-n16000-L100-s0"
+  ],
+  "constructores": [
+    "CW",
+    "CWg200",
+    "RCWg200",
+    "RAC-control",
+    "RACER",
+    "RACERg30",
+    "RACERg50"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 1,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "t_max": 600,
+  "liberar": true,
+  "hilos": 0,
+  "float32": true,
+  "nombre": "F2_complejidad_16hilos"
+}

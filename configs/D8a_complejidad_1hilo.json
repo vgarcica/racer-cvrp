@@ -1,0 +1,40 @@
+{
+  "tipo": "constructores",
+  "constructores": [
+    "CW",
+    "CWg200",
+    "RCWg200",
+    "RAC",
+    "RACER",
+    "RACERg50"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 1,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "t_max": 600,
+  "float32": true,
+  "_comentario": "Complejidad temporal empírica (1 hilo): instancias sintéticas uniformes S-n<n>-L<L> (se generan solas en instances/), n = 500-8000, ~20 y ~100 clientes por ruta. Pendiente de log(t) frente a log(n) por constructor y longitud de ruta. RCW con 64 arranques fijos. Un constructor que pasa de t_max se omite en las n mayores. ~2 h.",
+  "instancias": [
+    "S-n500-L20-s0",
+    "S-n500-L100-s0",
+    "S-n1000-L20-s0",
+    "S-n1000-L100-s0",
+    "S-n1500-L20-s0",
+    "S-n1500-L100-s0",
+    "S-n2000-L20-s0",
+    "S-n2000-L100-s0",
+    "S-n3000-L20-s0",
+    "S-n3000-L100-s0",
+    "S-n4000-L20-s0",
+    "S-n4000-L100-s0",
+    "S-n6000-L20-s0",
+    "S-n6000-L100-s0",
+    "S-n8000-L20-s0",
+    "S-n8000-L100-s0"
+  ],
+  "hilos": 1,
+  "nombre": "D8a_complejidad_1hilo",
+  "liberar": true
+}

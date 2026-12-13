@@ -1,0 +1,28 @@
+{
+  "tipo": "completo",
+  "replicas": 3,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true,
+  "_comentario": "Campaña final. Mismo motor en XXL de 10 000-30 000 (Ghent1-2, Brussels2, Flanders2): RACERg50 frente a RCWg200 con el mismo tiempo. 3 réplicas. Sustituye a D3d. ~2,3 h.",
+  "instancias": [
+    "Ghent1",
+    "Ghent2",
+    "Brussels2",
+    "Flanders2"
+  ],
+  "metodos": [
+    "RACERg50+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "liberar": true,
+  "nombre": "F4_motor_XXL_grandes"
+}

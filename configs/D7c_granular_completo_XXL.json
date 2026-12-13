@@ -1,0 +1,23 @@
+{
+  "_comentario": "Granular en el método completo (XXL: Leuven1-2, Antwerp1-2; 5 réplicas, 2 s/100): RACERg30 (control, = D3), g50 y g100 + EP-ILS. D7a: en XXL g50-g100 construyen 0,2-0,3 puntos mejor que g30 con ~10 % más de tiempo. OPCIONAL. ~1,7 h.",
+  "tipo": "completo",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "metodos": [
+    "RACERg30+EP-ILS-RVNDi",
+    "RACERg50+EP-ILS-RVNDi",
+    "RACERg100+EP-ILS-RVNDi"
+  ],
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true
+}

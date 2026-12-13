@@ -1,0 +1,21 @@
+{
+  "_comentario": "Igual que D1c en XXL (sólo lista granular; hasta 256 arranques).",
+  "tipo": "rcw_arranques",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "rcws": [
+    "RCWg200"
+  ],
+  "referencias": [
+    "RACER",
+    "RACERg30"
+  ],
+  "max_arranques": 256,
+  "replicas": 3,
+  "hilos": 0,
+  "float32": true
+}

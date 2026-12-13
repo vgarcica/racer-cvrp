@@ -1,0 +1,38 @@
+{
+  "_comentario": "EXPERIMENTO DECISIVO (XXL, n = 3000-7000). Igual que D2 con 5 réplicas; añade el RCW con lista granular (n grande). RCW con el mismo tiempo que RACERg30 en cada instancia (t_como, sin tope de arranques).",
+  "tipo": "completo",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "metodos": [
+    "CW+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi",
+    "RACER+EP-ILS-RVNDi",
+    "RACERg30+EP-ILS-RVNDi",
+    "CW+ILS-RVNDi",
+    "RCWg200+ILS-RVNDi",
+    "RACERg30+ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "graficar": [
+    "CW+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi",
+    "RACERg30+EP-ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg30"
+  },
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true
+}

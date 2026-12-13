@@ -1,0 +1,39 @@
+{
+  "tipo": "completo",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true,
+  "_comentario": "Campaña final. Mismo motor y presupuesto en las 13 XL: CW, RCWg200 con el tiempo de RACERg50 (igualdad de tiempo desde el principio), RACER exhaustivo y RACERg50 + EP-ILS, y PyVRP-ILS. 5 réplicas. Sustituye a D3b y D3c. ~3,6 h.",
+  "instancias": [
+    "XL-n1048-k237",
+    "XL-n1094-k157",
+    "XL-n1281-k29",
+    "XL-n1328-k19",
+    "XL-n1654-k11",
+    "XL-n1701-k562",
+    "XL-n1981-k13",
+    "XL-n2028-k617",
+    "XL-n2214-k131",
+    "XL-n2541-k121",
+    "XL-n2634-k17",
+    "XL-n2961-k55",
+    "XL-n3287-k30"
+  ],
+  "metodos": [
+    "CW+EP-ILS-RVNDi",
+    "RCWg200+EP-ILS-RVNDi",
+    "RACER+EP-ILS-RVNDi",
+    "RACERg50+EP-ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "nombre": "F5_motor_XL"
+}

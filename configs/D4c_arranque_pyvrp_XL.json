@@ -1,0 +1,34 @@
+{
+  "_comentario": "Arranque en caliente de PyVRP-ILS en XL (13 instancias, 2 s/100, 5 réplicas): ¿mejora PyVRP en las XL de rutas largas (donde gana a nuestro ILS) si parte de RACER? RCW con el mismo tiempo que RACERg30 en cada instancia (t_como, sin tope de arranques).",
+  "tipo": "completo",
+  "instancias": [
+    "XL-n1048-k237",
+    "XL-n1094-k157",
+    "XL-n1281-k29",
+    "XL-n1328-k19",
+    "XL-n1654-k11",
+    "XL-n1701-k562",
+    "XL-n1981-k13",
+    "XL-n2028-k617",
+    "XL-n2214-k131",
+    "XL-n2541-k121",
+    "XL-n2634-k17",
+    "XL-n2961-k55",
+    "XL-n3287-k30"
+  ],
+  "metodos": [
+    "PyVRP-ILS",
+    "CW+PyVRP-ILS",
+    "RCWg200+PyVRP-ILS",
+    "RACERg30+PyVRP-ILS"
+  ],
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg30"
+  },
+  "hilos": 0,
+  "float32": true
+}

@@ -1,0 +1,41 @@
+{
+  "tipo": "constructores",
+  "_comentario": "Campaña final (K = 50, código v0.8.8). Complejidad empírica con 1 hilo: sintéticas n = 500-8000, rutas de ~20 y ~100. Orden de la tabla: CW, CWg200, RCWg200 (64 arranques), RAC, RACER, RACERg30, RACERg50. t_max 600 s. ~1,5 h.",
+  "instancias": [
+    "S-n500-L20-s0",
+    "S-n500-L100-s0",
+    "S-n1000-L20-s0",
+    "S-n1000-L100-s0",
+    "S-n1500-L20-s0",
+    "S-n1500-L100-s0",
+    "S-n2000-L20-s0",
+    "S-n2000-L100-s0",
+    "S-n3000-L20-s0",
+    "S-n3000-L100-s0",
+    "S-n4000-L20-s0",
+    "S-n4000-L100-s0",
+    "S-n6000-L20-s0",
+    "S-n6000-L100-s0",
+    "S-n8000-L20-s0",
+    "S-n8000-L100-s0"
+  ],
+  "constructores": [
+    "CW",
+    "CWg200",
+    "RCWg200",
+    "RAC-control",
+    "RACER",
+    "RACERg30",
+    "RACERg50"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 1,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "t_max": 600,
+  "liberar": true,
+  "hilos": 1,
+  "float32": true,
+  "nombre": "F1_complejidad_1hilo"
+}

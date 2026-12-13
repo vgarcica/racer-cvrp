@@ -1,0 +1,33 @@
+{
+  "_comentario": "Granular en el método completo (XL, 13 instancias, 5 réplicas, 2 s/100): RACER exacto y RACERgK con K = 30, 50, 100 + EP-ILS (K = 10 descartado en D7a: +3 puntos en XL). ~2,9 h.",
+  "tipo": "completo",
+  "instancias": [
+    "XL-n1048-k237",
+    "XL-n1094-k157",
+    "XL-n1281-k29",
+    "XL-n1328-k19",
+    "XL-n1654-k11",
+    "XL-n1701-k562",
+    "XL-n1981-k13",
+    "XL-n2028-k617",
+    "XL-n2214-k131",
+    "XL-n2541-k121",
+    "XL-n2634-k17",
+    "XL-n2961-k55",
+    "XL-n3287-k30"
+  ],
+  "metodos": [
+    "RACER+EP-ILS-RVNDi",
+    "RACERg30+EP-ILS-RVNDi",
+    "RACERg50+EP-ILS-RVNDi",
+    "RACERg100+EP-ILS-RVNDi"
+  ],
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true
+}

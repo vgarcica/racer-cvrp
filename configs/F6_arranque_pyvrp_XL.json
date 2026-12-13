@@ -1,0 +1,38 @@
+{
+  "tipo": "completo",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true,
+  "_comentario": "Campaña final. PyVRP-ILS en las 13 XL desde su inicialización, CW, RCWg200 (tiempo de RACERg50) y RACERg50. 5 réplicas. Sustituye a D4c. ~2,9 h.",
+  "instancias": [
+    "XL-n1048-k237",
+    "XL-n1094-k157",
+    "XL-n1281-k29",
+    "XL-n1328-k19",
+    "XL-n1654-k11",
+    "XL-n1701-k562",
+    "XL-n1981-k13",
+    "XL-n2028-k617",
+    "XL-n2214-k131",
+    "XL-n2541-k121",
+    "XL-n2634-k17",
+    "XL-n2961-k55",
+    "XL-n3287-k30"
+  ],
+  "metodos": [
+    "PyVRP-ILS",
+    "CW+PyVRP-ILS",
+    "RCWg200+PyVRP-ILS",
+    "RACERg50+PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "nombre": "F6_arranque_pyvrp_XL"
+}

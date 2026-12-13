@@ -1,0 +1,70 @@
+{
+  "config": {
+    "tipo": "rcw_arranques",
+    "instancias": [
+      "Leuven1",
+      "Leuven2",
+      "Antwerp1",
+      "Antwerp2",
+      "Ghent1",
+      "Ghent2",
+      "Brussels1",
+      "Brussels2",
+      "Flanders1",
+      "Flanders2"
+    ],
+    "rcws": [
+      "RCWg200"
+    ],
+    "referencias": [
+      "RACERg50",
+      "RACERg100"
+    ],
+    "max_arranques": 1024,
+    "replicas": 3,
+    "rcw": {
+      "max_arranques": 64,
+      "t_s": null,
+      "t_s100": null,
+      "fraccion": 0.05,
+      "beta": 0.3,
+      "lam": [
+        0.1,
+        2.0
+      ],
+      "mu": [
+        0.0,
+        1.0
+      ],
+      "nu": [
+        0.0,
+        1.0
+      ],
+      "semilla": 12345
+    },
+    "hilos": 16,
+    "float32": true
+  },
+  "entorno": {
+    "racer": "0.8.6",
+    "git_commit": null,
+    "python": "3.12.13",
+    "numpy": "2.4.6",
+    "numba": "0.65.1",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "procesador": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "hilos_numba": 16,
+    "capa_hilos": "tbb",
+    "fecha": "2026-10-23T13:37:37",
+    "config": {
+      "D_FLOAT32": true,
+      "GRANULAR_DESDE": 2000,
+      "VND_GRANULAR_K": 20,
+      "VNDI_GRANULAR_K": 30,
+      "VND_MODO": "best_of_two",
+      "ILS_GRANULAR_DESDE": 400,
+      "ILS_KREC_DESDE": 1000
+    }
+  }
+}

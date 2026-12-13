@@ -1,0 +1,39 @@
+{
+  "_comentario": "Artículo 1, experimento A: aceleración sin pérdida. RAC (exhaustivo), RAC-control (mismo código sin pereza) y RACER deben dar la misma solución; se comparan tiempos (3 repeticiones). RAC es muy lento en n grande: sólo X.",
+  "tipo": "constructores",
+  "instancias": [
+    "X-n101-k25",
+    "X-n106-k14",
+    "X-n120-k6",
+    "X-n148-k46",
+    "X-n157-k13",
+    "X-n200-k36",
+    "X-n219-k73",
+    "X-n247-k50",
+    "X-n266-k58",
+    "X-n303-k21",
+    "X-n331-k15",
+    "X-n393-k38",
+    "X-n401-k29",
+    "X-n469-k138",
+    "X-n502-k39",
+    "X-n586-k159",
+    "X-n655-k131",
+    "X-n701-k44",
+    "X-n801-k40",
+    "X-n856-k95",
+    "X-n916-k207",
+    "X-n1001-k43"
+  ],
+  "constructores": [
+    "RAC",
+    "RAC-control",
+    "RACER",
+    "RACERg30",
+    "RACERg100"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 3,
+  "hilos": 0,
+  "float32": true
+}

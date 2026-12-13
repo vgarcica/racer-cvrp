@@ -1,0 +1,56 @@
+{
+  "_comentario": "EXPERIMENTO DECISIVO (X). Mismo motor de mejora y mismo presupuesto total (construcción incluida): ¿qué aporta el constructor? Con EP (ronda 0 <= 30 %) + ILS-1 y sin EP (VND + ILS-1). RCW con <= 5 % del presupuesto y <= 64 arranques.",
+  "tipo": "completo",
+  "instancias": [
+    "X-n101-k25",
+    "X-n106-k14",
+    "X-n120-k6",
+    "X-n148-k46",
+    "X-n157-k13",
+    "X-n200-k36",
+    "X-n219-k73",
+    "X-n247-k50",
+    "X-n266-k58",
+    "X-n303-k21",
+    "X-n331-k15",
+    "X-n393-k38",
+    "X-n401-k29",
+    "X-n469-k138",
+    "X-n502-k39",
+    "X-n586-k159",
+    "X-n655-k131",
+    "X-n701-k44",
+    "X-n801-k40",
+    "X-n856-k95",
+    "X-n916-k207",
+    "X-n1001-k43"
+  ],
+  "metodos": [
+    "CW+EP-ILS-RVNDi",
+    "RCW+EP-ILS-RVNDi",
+    "RACER+EP-ILS-RVNDi",
+    "RACERg30+EP-ILS-RVNDi",
+    "CW+ILS-RVNDi",
+    "RCW+ILS-RVNDi",
+    "RACER+ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "graficar": [
+    "CW+EP-ILS-RVNDi",
+    "RCW+EP-ILS-RVNDi",
+    "RACER+EP-ILS-RVNDi",
+    "PyVRP-ILS"
+  ],
+  "replicas": 10,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "rcw": {
+    "max_arranques": 64,
+    "fraccion": 0.05
+  },
+  "mejora": {
+    "ep_fraccion_ils": 0.3
+  },
+  "hilos": 0,
+  "float32": true
+}

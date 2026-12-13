@@ -1,0 +1,34 @@
+{
+  "_comentario": "Límite de los constructores: las 10 XXL (3000-30000 clientes) de menor a mayor. Un constructor que tarda más de t_max (s) o falla (memoria) se omite en las siguientes. Mide tiempo, gap, rutas y memoria pico. Instancias sin caché (liberar).",
+  "tipo": "constructores",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2",
+    "Ghent1",
+    "Ghent2",
+    "Brussels1",
+    "Brussels2",
+    "Flanders1",
+    "Flanders2"
+  ],
+  "constructores": [
+    "CWg200",
+    "RCWg200",
+    "RCWg200>RACERg30",
+    "RACERg30",
+    "RACERg100",
+    "CW",
+    "RACER"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 1,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "t_max": 600,
+  "liberar": true,
+  "hilos": 0,
+  "float32": true
+}
