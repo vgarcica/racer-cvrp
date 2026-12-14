@@ -15,8 +15,7 @@ search (ILS) and a bridge to PyVRP. Everything is written in Python and compiled
 
 This repository accompanies the paper
 
-> V. García Carrasco. *RACER: Exact lazy route absorption as a fleet-minimal constructor and warm start for
-> large-scale capacitated vehicle routing.* Submitted to *Computers & Operations Research*.
+> V. García Carrasco. *RACER: A scalable route-absorption constructive heuristic for large-scale capacitated vehicle routing.* Submitted to *Computers & Operations Research*.
 
 and contains the code, the configuration of every experiment, the raw results and the scripts that turn them into the
 tables and figures of the paper. The internal comments, configuration names and CSV column headers are in Spanish.
