@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "racer-cvrp"
-version = "0.8.8"
-description = "RACER (Route Absorption Construction with Exact Re-evaluation) + ejection pool + VND + ILS for the CVRP, with a benchmark against PyVRP"
+version = "0.9.0"
+description = "RACER (Route Absorption Construction with Efficient Re-evaluation) + ejection pool + VND + ILS for the CVRP, with a benchmark against PyVRP"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -16,10 +16,10 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
-dependencies = ["numpy>=1.24", "numba>=0.59"]
+dependencies = ["numpy>=1.24", "numba>=0.59", "scipy>=1.10"]
 
 [project.optional-dependencies]
-experiments = ["pandas>=2.0", "matplotlib>=3.7", "scipy>=1.10", "nbformat>=5"]
+experiments = ["pandas>=2.0", "matplotlib>=3.7", "nbformat>=5"]
 pyvrp = ["pyvrp>=0.13"]
 dev = ["pytest>=7"]
 

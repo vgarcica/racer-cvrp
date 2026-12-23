@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""racer: RAC / RACER (Route Absorption Construction [with Exact Re-evaluation]) + EP + VND/VNDi + ILS
+"""racer: RAC / RACER (Route Absorption Construction [with Efficient Re-evaluation]) + EP + VND/VNDi + ILS
 para el CVRP, con CW / RCW y otros constructores de referencia, y un banco de experimentos frente a PyVRP.
 
 Puntos de entrada
@@ -31,7 +31,7 @@ rac = reduce_routes                 # RAC: referencia exhaustiva
 racer_vnd = rre_lazy_vnd            # RACER + VND
 racer_ep_vnd = rre_ep_vnd           # orquestador (nombre nuevo)
 
-__version__ = "0.8.8"
+__version__ = "0.9.0"
 __all__ = ["config", "configurar", "get_instance", "read_vrp", "read_sol", "routes_cost", "check_solution",
            "clarke_wright", "randomized_clarke_wright", "cheapest_insertion", "sweep_cheapest_insertion",
            "regret2_insertion", "reduce_routes", "reduce_routes_lazy", "reduce_routes_rregret", "racer", "rac",

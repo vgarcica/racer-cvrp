@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RACER (Route Absorption Construction with Exact Re-evaluation): RAC con re-evaluación selectiva
+"""RACER (Route Absorption Construction with Efficient Re-evaluation): RAC con re-evaluación selectiva
 (lazy) de los candidatos. Modo exacto = misma trayectoria que RAC; recompute_all=True = RAC-control
 (recalcula todos los candidatos con el mismo código). Políticas de reinserción: más barata
 ("original"), regret-k ("regret") y Rregret-k (reduce_routes_rregret: tramos al azar).
@@ -11,27 +11,247 @@ import numpy as np
 from numba import njit, prange
 from .config import INF
 from .instances import check_solution, routes_cost
-from .utils import _as_D
-from .linked import (_best_position_full, _best_position_granular, _best_position_granular_fb, _insert, _unlink, _route_cost,
+from .utils import _dist_args, _dist_nb
+from .linked import (_best_position_full_d, _best_position_granular_fb_d, _insert, _unlink, _route_cost_d,
                      _state_from_routes, _routes_list, knn_matrix, _exigir_simetrica)
 
 
 @njit(cache=True)
+def _build_rev_knn(nn, n, k_nn):
+    """Grafo inverso CSR de vecinos: rev_idx[rev_off[u]:rev_off[u+1]] contiene todos los clientes x >= 1
+    que tienen a u entre sus k_nn vecinos (u = 0 da los clientes con el depósito como vecino)."""
+    deg = np.zeros(n, dtype=np.int64)
+    for x in range(1, n):
+        for t in range(k_nn):
+            deg[nn[x, t]] += 1
+    rev_off = np.zeros(n + 1, dtype=np.int64)
+    for u in range(n):
+        rev_off[u + 1] = rev_off[u] + deg[u]
+    rev_idx = np.empty(rev_off[n], dtype=np.int64)
+    cur = rev_off[:n].copy()
+    for x in range(1, n):
+        for t in range(k_nn):
+            u = nn[x, t]
+            rev_idx[cur[u]] = x
+            cur[u] += 1
+    return rev_off, rev_idx
+
+
+@njit(cache=True)
+def _pl_detach(x, pl_cur, pl_head, pl_prev, pl_next):
+    rc = pl_cur[x]
+    if rc >= 0:
+        p = pl_prev[x]
+        s = pl_next[x]
+        if p >= 0:
+            pl_next[p] = s
+        else:
+            pl_head[rc] = s
+        if s >= 0:
+            pl_prev[s] = p
+        pl_cur[x] = -1
+        pl_prev[x] = -1
+        pl_next[x] = -1
+
+
+@njit(cache=True)
+def _pl_attach(x, rc, pl_cur, pl_head, pl_prev, pl_next):
+    if rc >= 0:
+        h = pl_head[rc]
+        pl_prev[x] = -1
+        pl_next[x] = h
+        if h >= 0:
+            pl_prev[h] = x
+        pl_head[rc] = x
+        pl_cur[x] = rc
+
+
+@njit(cache=True)
+def _full_add(x, full_list, full_pos, n_full):
+    if full_pos[x] < 0:
+        full_pos[x] = n_full
+        full_list[n_full] = x
+        n_full += 1
+    return n_full
+
+
+@njit(cache=True)
+def _full_rem(x, full_list, full_pos, n_full):
+    p = full_pos[x]
+    if p >= 0:
+        n_full -= 1
+        last_x = full_list[n_full]
+        if p != n_full:
+            full_list[p] = last_x
+            full_pos[last_x] = p
+        full_pos[x] = -1
+    return n_full
+
+
+@njit(cache=True)
+def _invalidate_granular_fast(rb, S, nS, first, last, succ, pred, route_of, alive, load, dem, Q,
+                              D, xy, d_mode, dirty, plan_route, plan_cost, used_full,
+                              pl_head, pl_next, rev_off, rev_idx, full_list, n_full,
+                              arc_p, arc_q, arc_r):
+    """Invalidación exacta en modo granular (sin regret) en O(|S|·L·k_nn) usando grafo inverso CSR."""
+    for s in range(nS):
+        dirty[S[s]] = True
+    # 1) Candidatos cuyo plan usaba rb o una ruta de S
+    x = pl_head[rb]
+    while x >= 0:
+        rx = route_of[x]
+        if rx >= 0 and alive[rx]:
+            dirty[rx] = True
+        x = pl_next[x]
+    for s in range(nS):
+        x = pl_head[S[s]]
+        while x >= 0:
+            rx = route_of[x]
+            if rx >= 0 and alive[rx]:
+                dirty[rx] = True
+            x = pl_next[x]
+    # 2) Huecos granulares nuevos en S (y regla I3) mediante rev_knn
+    if d_mode == 0:
+        for s in range(nS):
+            rr = S[s]
+            lr = load[rr]
+            u = first[rr]
+            while u != 0:
+                pp = pred[u]
+                qq = succ[u]
+                d_pu = np.float64(D[pp, u])
+                d_uq = np.float64(D[u, qq])
+                for idx_r in range(rev_off[u], rev_off[u + 1]):
+                    x = rev_idx[idx_r]
+                    rx = route_of[x]
+                    if rx < 0 or dirty[rx] or plan_route[x] < 0:
+                        continue
+                    if lr + dem[x] > Q:
+                        continue
+                    if used_full[x]:
+                        dirty[rx] = True
+                        continue
+                    pc = plan_cost[x]
+                    dxu = np.float64(D[x, u])
+                    if (np.float64(D[pp, x]) + dxu - d_pu <= pc or
+                            dxu + np.float64(D[x, qq]) - d_uq <= pc):
+                        dirty[rx] = True
+                u = qq
+            q0 = first[rr]
+            p0 = last[rr]
+            d_0q = np.float64(D[0, q0])
+            d_p0 = np.float64(D[p0, 0])
+            for idx_r in range(rev_off[0], rev_off[1]):
+                x = rev_idx[idx_r]
+                rx = route_of[x]
+                if rx < 0 or dirty[rx] or plan_route[x] < 0:
+                    continue
+                if lr + dem[x] > Q:
+                    continue
+                if used_full[x]:
+                    dirty[rx] = True
+                    continue
+                pc = plan_cost[x]
+                d0x = np.float64(D[0, x])
+                if (d0x + np.float64(D[x, q0]) - d_0q <= pc or
+                        np.float64(D[p0, x]) + d0x - d_p0 <= pc):
+                    dirty[rx] = True
+    else:
+        for s in range(nS):
+            rr = S[s]
+            lr = load[rr]
+            u = first[rr]
+            while u != 0:
+                pp = pred[u]
+                qq = succ[u]
+                d_pu = _dist_nb(pp, u, D, xy, d_mode)
+                d_uq = _dist_nb(u, qq, D, xy, d_mode)
+                for idx_r in range(rev_off[u], rev_off[u + 1]):
+                    x = rev_idx[idx_r]
+                    rx = route_of[x]
+                    if rx < 0 or dirty[rx] or plan_route[x] < 0:
+                        continue
+                    if lr + dem[x] > Q:
+                        continue
+                    if used_full[x]:
+                        dirty[rx] = True
+                        continue
+                    pc = plan_cost[x]
+                    dxu = _dist_nb(x, u, D, xy, d_mode)
+                    if (_dist_nb(pp, x, D, xy, d_mode) + dxu - d_pu <= pc or
+                            dxu + _dist_nb(x, qq, D, xy, d_mode) - d_uq <= pc):
+                        dirty[rx] = True
+                u = qq
+            # Arcos del depósito de rr para clientes con el depósito entre sus k_nn vecinos
+            q0 = first[rr]
+            p0 = last[rr]
+            d_0q = _dist_nb(0, q0, D, xy, d_mode)
+            d_p0 = _dist_nb(p0, 0, D, xy, d_mode)
+            for idx_r in range(rev_off[0], rev_off[1]):
+                x = rev_idx[idx_r]
+                rx = route_of[x]
+                if rx < 0 or dirty[rx] or plan_route[x] < 0:
+                    continue
+                if lr + dem[x] > Q:
+                    continue
+                if used_full[x]:
+                    dirty[rx] = True
+                    continue
+                pc = plan_cost[x]
+                d0x = _dist_nb(0, x, D, xy, d_mode)
+                if (d0x + _dist_nb(x, q0, D, xy, d_mode) - d_0q <= pc or
+                        _dist_nb(p0, x, D, xy, d_mode) + d0x - d_p0 <= pc):
+                    dirty[rx] = True
+    # 3) Clientes con respaldo completo (used_full=True, infrecuente): comprobar arcos de S
+    if n_full > 0:
+        na = 0
+        for s in range(nS):
+            r = S[s]
+            p = 0
+            q = first[r]
+            while True:
+                arc_p[na] = p
+                arc_q[na] = q
+                arc_r[na] = r
+                na += 1
+                if q == 0:
+                    break
+                p = q
+                q = succ[q]
+        for fi in range(n_full):
+            x = full_list[fi]
+            rx = route_of[x]
+            if rx < 0 or dirty[rx] or plan_route[x] < 0:
+                continue
+            dv = dem[x]
+            pc = plan_cost[x]
+            for a in range(na):
+                rr = arc_r[a]
+                if load[rr] + dv > Q:
+                    continue
+                pp = arc_p[a]
+                qq = arc_q[a]
+                if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= pc:
+                    dirty[rx] = True
+                    break
+
+
+@njit(cache=True)
 def _eval_rec(ri, seq, m, order, R, first, last, succ, pred, route_of, alive, load, size,
-              dem, Q, D, nn, k_nn, granular, ins_buf, plan_route, plan_cost, used_full):
+              dem, Q, D, xy, d_mode, nn, k_nn, granular, ins_buf, plan_route, plan_cost, used_full):
     """Como _eval_candidate pero guarda el 'plan' (ruta destino y coste de cada inserción).
     plan_route[v] = -2 marca el cliente donde falló y los siguientes. used_full[v] = True si v no tuvo
     hueco granular factible y se insertó con el escaneo completo de respaldo (regla I3)."""
-    delta = -_route_cost(ri, first, succ, D)
+    delta = -_route_cost_d(ri, first, succ, D, xy, d_mode)
     for t in range(m):
         v = seq[t]
         dv = dem[v]
         if granular:
-            c, r, p, fb = _best_position_granular_fb(v, dv, ri, first, last, succ, pred, route_of,
-                                                     alive, load, Q, D, nn, k_nn, order, R)
+            c, r, p, fb = _best_position_granular_fb_d(v, dv, ri, first, last, succ, pred, route_of,
+                                                       alive, load, Q, D, xy, d_mode, nn, k_nn, order, R)
             used_full[v] = fb
         else:
-            c, r, p = _best_position_full(v, dv, order, R, ri, first, succ, load, Q, D)
+            c, r, p = _best_position_full_d(v, dv, order, R, ri, first, succ, load, Q, D, xy, d_mode)
         if r < 0:
             for u in range(t, m):
                 plan_route[seq[u]] = -2
@@ -45,7 +265,7 @@ def _eval_rec(ri, seq, m, order, R, first, last, succ, pred, route_of, alive, lo
 
 
 @njit(cache=True)
-def _route_val_full(u, t, first, succ, load, dem, Q, D):
+def _route_val_full(u, t, first, succ, load, dem, Q, D, xy, d_mode):
     """Mejor hueco de u en la ruta t (escaneo completo; desempate: primer hueco
     desde el depósito, < estricto). (INF, -1) si no cabe por capacidad."""
     if load[t] + dem[u] > Q:
@@ -55,7 +275,7 @@ def _route_val_full(u, t, first, succ, load, dem, Q, D):
     p = 0
     s = first[t]
     while True:
-        c = np.float64(D[p, u]) + np.float64(D[u, s]) - np.float64(D[p, s])
+        c = _dist_nb(p, u, D, xy, d_mode) + _dist_nb(u, s, D, xy, d_mode) - _dist_nb(p, s, D, xy, d_mode)
         if c < best:
             best = c
             bp = p
@@ -67,7 +287,7 @@ def _route_val_full(u, t, first, succ, load, dem, Q, D):
 
 
 @njit(cache=True)
-def _route_val_gran(u, t, first, last, succ, pred, route_of, load, dem, Q, D, nn, k_nn):
+def _route_val_gran(u, t, first, last, succ, pred, route_of, load, dem, Q, D, xy, d_mode, nn, k_nn):
     """Mejor hueco de u en la ruta t restringido a los huecos adyacentes a sus k vecinos
     (y a los arcos del depósito si el depósito es vecino). Orden de examen = orden de nn;
     desempate < estricto."""
@@ -78,24 +298,26 @@ def _route_val_gran(u, t, first, last, succ, pred, route_of, load, dem, Q, D, nn
     for q in range(k_nn):
         w = nn[u, q]
         if w == 0:
+            d0u = _dist_nb(0, u, D, xy, d_mode)
             s = first[t]
-            c = np.float64(D[0, u]) + np.float64(D[u, s]) - np.float64(D[0, s])
+            c = d0u + _dist_nb(u, s, D, xy, d_mode) - _dist_nb(0, s, D, xy, d_mode)
             if c < best:
                 best = c
                 bp = 0
             p = last[t]
-            c = np.float64(D[p, u]) + np.float64(D[u, 0]) - np.float64(D[p, 0])
+            c = _dist_nb(p, u, D, xy, d_mode) + d0u - _dist_nb(p, 0, D, xy, d_mode)
             if c < best:
                 best = c
                 bp = p
         elif route_of[w] == t:
+            duw = _dist_nb(u, w, D, xy, d_mode)
             p = pred[w]
-            c = np.float64(D[p, u]) + np.float64(D[u, w]) - np.float64(D[p, w])
+            c = _dist_nb(p, u, D, xy, d_mode) + duw - _dist_nb(p, w, D, xy, d_mode)
             if c < best:
                 best = c
                 bp = p
             s = succ[w]
-            c = np.float64(D[w, u]) + np.float64(D[u, s]) - np.float64(D[w, s])
+            c = duw + _dist_nb(u, s, D, xy, d_mode) - _dist_nb(w, s, D, xy, d_mode)
             if c < best:
                 best = c
                 bp = w
@@ -104,7 +326,7 @@ def _route_val_gran(u, t, first, last, succ, pred, route_of, load, dem, Q, D, nn
 
 @njit(cache=True)
 def _row_init(i, u, ri, full, order, R, posord, first, last, succ, pred, route_of, load,
-              dem, Q, D, nn, k_nn, has_dnn, val, vpos):
+              dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, val, vpos):
     """Fila i (cliente u): mejor inserción en cada ruta destino (índice = posición en order)."""
     for j in range(R):
         val[i, j] = INF
@@ -115,10 +337,10 @@ def _row_init(i, u, ri, full, order, R, posord, first, last, succ, pred, route_o
             if t == ri:
                 continue
             if full:
-                c, p = _route_val_full(u, t, first, succ, load, dem, Q, D)
+                c, p = _route_val_full(u, t, first, succ, load, dem, Q, D, xy, d_mode)
             else:
                 c, p = _route_val_gran(u, t, first, last, succ, pred, route_of, load,
-                                       dem, Q, D, nn, k_nn)
+                                       dem, Q, D, xy, d_mode, nn, k_nn)
             val[i, j] = c
             vpos[i, j] = p
     else:
@@ -132,7 +354,7 @@ def _row_init(i, u, ri, full, order, R, posord, first, last, succ, pred, route_o
                 continue
             j = posord[t]
             c, p = _route_val_gran(u, t, first, last, succ, pred, route_of, load,
-                                   dem, Q, D, nn, k_nn)
+                                   dem, Q, D, xy, d_mode, nn, k_nn)
             val[i, j] = c
             vpos[i, j] = p
 
@@ -163,7 +385,7 @@ def _topk_row(i, R, K, val, tkv, tkr):
 
 @njit(cache=True)
 def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of, load,
-                 size, dem, Q, D, nn, k_nn, has_dnn, granular, K, ins_buf,
+                 size, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, K, ins_buf,
                  plan_route, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm):
     """Elimina la ruta ri y reinserta sus m clientes con regret-K (modifica el estado;
     el llamador deshace). Registra, para la invalidación selectiva:
@@ -177,7 +399,7 @@ def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of
       3) c_1 ascendente
       4) índice en la secuencia del candidato ascendente
     El cliente elegido va a su mejor ruta (desempate: posición en order) y mejor hueco."""
-    delta = -_route_cost(ri, first, succ, D)
+    delta = -_route_cost_d(ri, first, succ, D, xy, d_mode)
     for i in range(m):
         u = seq[i]
         pend[i] = True
@@ -185,13 +407,13 @@ def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of
         used_full[u] = False
         fullm[i] = not granular
         _row_init(i, u, ri, fullm[i], order, R, posord, first, last, succ, pred, route_of,
-                  load, dem, Q, D, nn, k_nn, has_dnn, val, vpos)
+                  load, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, val, vpos)
         nfv[i] = _topk_row(i, R, K, val, tkv, tkr)
         if nfv[i] == 0 and not fullm[i]:          # fallback granular -> completo
             fullm[i] = True
             used_full[u] = True
             _row_init(i, u, ri, True, order, R, posord, first, last, succ, pred, route_of,
-                      load, dem, Q, D, nn, k_nn, has_dnn, val, vpos)
+                      load, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, val, vpos)
             nfv[i] = _topk_row(i, R, K, val, tkv, tkr)
         ck_max[u] = tkv[i, K - 1] if nfv[i] >= K else INF
     for step in range(m):
@@ -230,10 +452,10 @@ def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of
                 continue
             w = seq[i]
             if fullm[i]:
-                v, pp = _route_val_full(w, t, first, succ, load, dem, Q, D)
+                v, pp = _route_val_full(w, t, first, succ, load, dem, Q, D, xy, d_mode)
             else:
                 v, pp = _route_val_gran(w, t, first, last, succ, pred, route_of, load,
-                                        dem, Q, D, nn, k_nn)
+                                        dem, Q, D, xy, d_mode, nn, k_nn)
             val[i, j] = v
             vpos[i, j] = pp
             need = nfv[i] < K or v <= tkv[i, K - 1]
@@ -248,7 +470,7 @@ def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of
                     fullm[i] = True
                     used_full[w] = True
                     _row_init(i, w, ri, True, order, R, posord, first, last, succ, pred,
-                              route_of, load, dem, Q, D, nn, k_nn, has_dnn, val, vpos)
+                              route_of, load, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, val, vpos)
                     nfv[i] = _topk_row(i, R, K, val, tkv, tkr)
             ck = tkv[i, K - 1] if nfv[i] >= K else INF
             if ck > ck_max[w]:
@@ -258,20 +480,22 @@ def _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of
 
 @njit(cache=True)
 def _eval_any(regret, ri, seq, m, order, R, posord, first, last, succ, pred, route_of,
-              alive, load, size, dem, Q, D, nn, k_nn, has_dnn, granular, K, ins_buf,
+              alive, load, size, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, K, ins_buf,
               plan_route, plan_cost, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm):
     if regret:
         return _eval_regret(ri, seq, m, order, R, posord, first, last, succ, pred, route_of,
-                            load, size, dem, Q, D, nn, k_nn, has_dnn, granular, K, ins_buf,
+                            load, size, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, K, ins_buf,
                             plan_route, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend,
                             fullm)
     return _eval_rec(ri, seq, m, order, R, first, last, succ, pred, route_of, alive, load,
-                     size, dem, Q, D, nn, k_nn, granular, ins_buf, plan_route, plan_cost, used_full)
+                     size, dem, Q, D, xy, d_mode, nn, k_nn, granular, ins_buf, plan_route, plan_cost, used_full)
 
 
 @njit(parallel=True, cache=True)
-def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, order_in, nn, k_nn, granular, exact_check, shuffle, seed, n_chunks, seq_threshold, track_best_cost, regret, K, has_dnn, recompute_all, stop_R):
-    n = D.shape[0]
+def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, size, alive, order_in,
+               nn, k_nn, rev_off, rev_idx, granular, exact_check, shuffle, seed, n_chunks, seq_threshold,
+               track_best_cost, regret, K, has_dnn, recompute_all, stop_R):
+    n = dem.shape[0]
     Rtot = first.shape[0]
     order = order_in.copy()
     R = order.shape[0]
@@ -293,7 +517,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
         np.random.seed(seed)
     cost = 0.0
     for k in range(R):
-        cost += _route_cost(order[k], first, succ, D)
+        cost += _route_cost_d(order[k], first, succ, D, xy, d_mode)
     traj_R = np.zeros(Rtot + 1, dtype=np.int64)
     traj_c = np.zeros(Rtot + 1)
     traj_e = np.zeros(Rtot + 1, dtype=np.int64)
@@ -325,7 +549,20 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
     svm_p = np.empty(n, dtype=np.int64)
     KK = K if regret else 1
     dl = np.empty(Rtot, dtype=np.int64)
-    nb = max(1, min(n_chunks, Rtot))
+    # Invalidación granular exacta invertida O(|S|·L·k_nn) en vez de O(n·|S|·L)
+    use_fast_inv = exact_check and granular and (not regret) and (not recompute_all)
+    sz_pl = Rtot if use_fast_inv else 1
+    sz_pn = n if use_fast_inv else 1
+    pl_head = np.full(sz_pl, -1, dtype=np.int64)
+    pl_cur = np.full(sz_pn, -1, dtype=np.int64)
+    pl_prev = np.full(sz_pn, -1, dtype=np.int64)
+    pl_next = np.full(sz_pn, -1, dtype=np.int64)
+    full_list = np.empty(sz_pn, dtype=np.int64)
+    full_pos = np.full(sz_pn, -1, dtype=np.int64)
+    n_full = 0
+    use_pool = seq_threshold < Rtot
+    nb = max(1, min(n_chunks, Rtot)) if use_pool else 1
+    nb_sync = nb if use_pool else 0
     pool_first = np.empty((nb, Rtot), dtype=np.int64)
     pool_last = np.empty((nb, Rtot), dtype=np.int64)
     pool_load = np.empty((nb, Rtot), dtype=np.int64)
@@ -337,7 +574,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
     pool_seq = np.empty((nb, n), dtype=np.int64)
     pool_svs = np.empty((nb, n), dtype=np.int64)
     pool_svp = np.empty((nb, n), dtype=np.int64)
-    for b in prange(nb):                    # copia completa una sola vez
+    for b in prange(nb_sync):               # copia completa una sola vez
         pool_first[b, :] = first
         pool_last[b, :] = last
         pool_succ[b, :] = succ
@@ -394,7 +631,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                     svm_s[t] = succ[x]
                     svm_p[t] = pred[x]
                     x = cs_next[x]
-                ok, d, k2 = _eval_any(regret, ri, seqm, m, order, R, posord, first, last, succ, pred, route_of, alive, load, size, dem, Q, D, nn, k_nn, has_dnn, granular, KK, insm, plan_route, plan_cost, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm)
+                ok, d, k2 = _eval_any(regret, ri, seqm, m, order, R, posord, first, last, succ, pred, route_of, alive, load, size, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, KK, insm, plan_route, plan_cost, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm)
                 okc[ri] = ok
                 delta[ri] = d
                 for t in range(k2 - 1, -1, -1):
@@ -439,7 +676,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                     sv_s[t] = su[x]
                     sv_p[t] = pr[x]
                     x = cs_next[x]
-                ok, d, k2 = _eval_any(regret, ri, seq, m, order, R, posord, f_, l_, su, pr, ro, alive, ld, sz, dem, Q, D, nn, k_nn, has_dnn, granular, KK, ins, plan_route, plan_cost, ck_max, used_full, bval, bvpos, btkv, btkr, bnfv, bpend, bfullm)
+                ok, d, k2 = _eval_any(regret, ri, seq, m, order, R, posord, f_, l_, su, pr, ro, alive, ld, sz, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, KK, ins, plan_route, plan_cost, ck_max, used_full, bval, bvpos, btkv, btkr, bnfv, bpend, bfullm)
                 okc[ri] = ok
                 delta[ri] = d
                 for t in range(k2 - 1, -1, -1):
@@ -451,6 +688,22 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
         n_evals += nd
         for t in range(nd):
             dirty[dl[t]] = False
+        if use_fast_inv:
+            for c in range(nd):
+                ri = dl[c]
+                x = cs_head[ri]
+                for t in range(cs_len[ri]):
+                    _pl_detach(x, pl_cur, pl_head, pl_prev, pl_next)
+                    pr_ = plan_route[x]
+                    if pr_ >= 0:
+                        _pl_attach(x, pr_, pl_cur, pl_head, pl_prev, pl_next)
+                        if used_full[x]:
+                            n_full = _full_add(x, full_list, full_pos, n_full)
+                        else:
+                            n_full = _full_rem(x, full_list, full_pos, n_full)
+                    else:
+                        n_full = _full_rem(x, full_list, full_pos, n_full)
+                    x = cs_next[x]
         rb = -1
         noa = 0
         apply_mismatch = False
@@ -504,12 +757,17 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
             anf = np.empty(m if regret else 1, dtype=np.int64)
             ape = np.empty(m if regret else 1, dtype=np.bool_)
             afm = np.empty(m if regret else 1, dtype=np.bool_)
-            ok, d, k2 = _eval_any(regret, rb, seqb, m, order, R, posord, first, last, succ, pred, route_of, alive, load, size, dem, Q, D, nn, k_nn, has_dnn, granular, KK, insb, plan_route, plan_cost, ck_max, used_full, av, avp, atv, atr, anf, ape, afm)
+            ok, d, k2 = _eval_any(regret, rb, seqb, m, order, R, posord, first, last, succ, pred, route_of, alive, load, size, dem, Q, D, xy, d_mode, nn, k_nn, has_dnn, granular, KK, insb, plan_route, plan_cost, ck_max, used_full, av, avp, atv, atr, anf, ape, afm)
             if ok:
                 if abs(d - delta[rb]) > 1e-09:
                     n_mismatch += 1
                     apply_mismatch = True
                 delta[rb] = d
+                if use_fast_inv:
+                    for t in range(m):
+                        x = seqb[t]
+                        _pl_detach(x, pl_cur, pl_head, pl_prev, pl_next)
+                        n_full = _full_rem(x, full_list, full_pos, n_full)
                 break
             n_mismatch += 1
             apply_mismatch = True
@@ -519,6 +777,19 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                 succ[seqb[t]] = sb_s[t]
                 pred[seqb[t]] = sb_p[t]
                 route_of[seqb[t]] = rb
+            if use_fast_inv:
+                for t in range(m):
+                    x = seqb[t]
+                    _pl_detach(x, pl_cur, pl_head, pl_prev, pl_next)
+                    pr_ = plan_route[x]
+                    if pr_ >= 0:
+                        _pl_attach(x, pr_, pl_cur, pl_head, pl_prev, pl_next)
+                        if used_full[x]:
+                            n_full = _full_add(x, full_list, full_pos, n_full)
+                        else:
+                            n_full = _full_rem(x, full_list, full_pos, n_full)
+                    else:
+                        n_full = _full_rem(x, full_list, full_pos, n_full)
             okc[rb] = False
             delta[rb] = INF
         if rb < 0:
@@ -538,7 +809,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                 changed[r] = True
                 S[nS] = r
                 nS += 1
-        for b in prange(nb):                # sincronizar las copias: ruta eliminada y rutas S
+        for b in prange(nb_sync):           # sincronizar las copias: ruta eliminada y rutas S
             pool_first[b, rb] = 0
             pool_last[b, rb] = 0
             pool_load[b, rb] = 0
@@ -566,23 +837,34 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
             best_order = order[:R].copy()
             best_first = first.copy()
             best_succ = succ.copy()
-        na = 0
-        if exact_check:
-            for s in range(nS):
-                r = S[s]
-                p = 0
-                q = first[r]
-                while True:
-                    arc_p[na] = p
-                    arc_q[na] = q
-                    arc_r[na] = r
-                    na += 1
-                    if q == 0:
-                        break
-                    p = q
-                    q = succ[q]
         all_dirty = recompute_all or (exact_check and apply_mismatch)
-        for k in prange(R):
+        did_fast = use_fast_inv and (not all_dirty)
+        na = 0
+        if did_fast:
+            _invalidate_granular_fast(
+                rb, S, nS, first, last, succ, pred, route_of, alive, load, dem, Q,
+                D, xy, d_mode, dirty, plan_route, plan_cost, used_full,
+                pl_head, pl_next, rev_off, rev_idx, full_list, n_full,
+                arc_p, arc_q, arc_r,
+            )
+            R_slow = 0
+        else:
+            if exact_check and (not all_dirty):
+                for s in range(nS):
+                    r = S[s]
+                    p = 0
+                    q = first[r]
+                    while True:
+                        arc_p[na] = p
+                        arc_q[na] = q
+                        arc_r[na] = r
+                        na += 1
+                        if q == 0:
+                            break
+                        p = q
+                        q = succ[q]
+            R_slow = R
+        for k in prange(R_slow):
             r = order[k]
             if changed[r] or all_dirty:
                 dirty[r] = True
@@ -598,10 +880,6 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                         mark = True
                         break
                     if exact_check and granular and used_full[x]:
-                        # I3: x se insertó con el respaldo completo porque ningún hueco granular era factible.
-                        # Un hueco granular nuevo sólo puede aparecer junto a un vecino de x que esté ahora en una
-                        # ruta de S con capacidad para x (o en los arcos del depósito de una ruta de S si el depósito
-                        # está entre los vecinos de x).
                         dvx = dem[x]
                         for t_ in range(k_nn):
                             u_ = nn[x, t_]
@@ -627,7 +905,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                                 continue
                             pp = arc_p[a]
                             qq = arc_q[a]
-                            if np.float64(D[pp, x]) + np.float64(D[x, qq]) - np.float64(D[pp, qq]) <= pc:
+                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= pc:
                                 mark = True
                                 break
                         if mark:
@@ -647,7 +925,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                                 continue
                             pp = oarc_p[a]
                             qq = oarc_q[a]
-                            if np.float64(D[pp, x]) + np.float64(D[x, qq]) - np.float64(D[pp, qq]) <= th:
+                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= th:
                                 mark = True
                                 break
                         if mark:
@@ -658,7 +936,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
                                 continue
                             pp = arc_p[a]
                             qq = arc_q[a]
-                            if np.float64(D[pp, x]) + np.float64(D[x, qq]) - np.float64(D[pp, qq]) <= th:
+                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= th:
                                 mark = True
                                 break
                         if mark:
@@ -678,7 +956,7 @@ def _lazy_core(D, dem, Q, first, last, succ, pred, route_of, load, size, alive, 
 def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
                        seed=None, shuffle=None, n_chunks=None, seq_threshold=None, verbose=False,
                        track_best_cost=False, insertion_policy="original", regret_k=2,
-                       recompute_all=False, stop_at_routes=1):
+                       recompute_all=False, stop_at_routes=1, coords=None, ewt="EUC_2D"):
     """RRE con re-evaluación selectiva de Δ.
 
     insertion_policy="original": inserción secuencial más barata (comportamiento v4).
@@ -707,13 +985,10 @@ def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
     regret = insertion_policy == "regret"
     if regret and (int(regret_k) != regret_k or regret_k < 1):
         raise ValueError("regret_k debe ser un entero >= 1")
-    D = np.asarray(D)
-    if D.dtype not in (np.dtype("float32"), np.dtype("float64")):
-        D = D.astype(np.float64)
-    D = np.ascontiguousarray(D)
-    _exigir_simetrica(D)
+    D_arr, xy_arr, d_mode, n = _dist_args(D, coords=coords, ewt=ewt)
+    if d_mode == 0:
+        _exigir_simetrica(D_arr)
     dem = np.ascontiguousarray(demand, dtype=np.int64)
-    n = D.shape[0]
     if routes is None:
         routes = [[0, j, 0] for j in range(1, n)]
     ok, errs = check_solution(routes, dem, Q)
@@ -725,23 +1000,30 @@ def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
     Rtot = len(routes)
     alive = np.ones(Rtot, dtype=np.bool_)
     granular = granular_k is not None
-    nn = knn_matrix(D, granular_k) if granular else np.zeros((1, 1), np.int64)
+    nn = knn_matrix(D, granular_k, coords=coords, ewt=ewt) if granular else np.zeros((1, 1), np.int64)
     k_nn = nn.shape[1] if granular else 0
     has_dnn = (nn == 0).any(axis=1) if granular else np.zeros(n, dtype=np.bool_)
+    if granular and exact and (not regret) and (not recompute_all):
+        rev_off, rev_idx = _build_rev_knn(nn, n, k_nn)
+    else:
+        rev_off = np.zeros(2, dtype=np.int64)
+        rev_idx = np.empty(0, dtype=np.int64)
+    import numba
+    nt = numba.get_num_threads()
     if n_chunks is None:
-        import numba
-        n_chunks = numba.get_num_threads() * 4
-    if seq_threshold is None:            # nº de sucios por debajo del cual se evalúa en serie
-        seq_threshold = 0                # (medido: en paralelo siempre compensa con >=2 hilos)
+        n_chunks = nt * 4
+    if seq_threshold is None:            # siempre con copias por bloque: con 1 hilo, evaluar sobre el estado
+                                         # común es más lento (exhaustivo, 5-40 % en X), pese a ahorrar las copias
+        seq_threshold = 0
     t0 = time.time()
     (
     order, cost, it, n_evals, tR, tc, te,
     best_cost, best_order, best_first, best_succ, n_mismatch,
     ) = _lazy_core(
-        D, dem, int(Q), first, last, succ, pred, route_of,
+        D_arr, xy_arr, int(d_mode), dem, int(Q), first, last, succ, pred, route_of,
         load, size, alive,
         np.arange(Rtot, dtype=np.int64),
-        nn, k_nn, granular, exact, shuffle,
+        nn, k_nn, rev_off, rev_idx, granular, exact, shuffle,
         0 if seed is None else int(seed),
         n_chunks, seq_threshold, track_best_cost,
         regret, int(regret_k) if regret else 1, np.ascontiguousarray(has_dnn), bool(recompute_all),
@@ -763,7 +1045,7 @@ def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
 
 
 def reduce_routes_rregret(D, demand, Q, regret_k=2, p_regret=0.5, tramos=6, semilla=0, granular_k=None,
-                          track_best_cost=True):
+                          track_best_cost=True, coords=None, ewt="EUC_2D"):
     """RRE lazy con política de reinserción aleatoria por tramos (Rregret-k).
 
     Los objetivos de nº de rutas de los tramos se sortean: cada tramo recorre entre un 30 % y un 70 %
@@ -773,11 +1055,10 @@ def reduce_routes_rregret(D, demand, Q, regret_k=2, p_regret=0.5, tramos=6, semi
     Devuelve (rutas de mínimas rutas, coste, info) como reduce_routes_lazy, con
     info['best_cost_solution'] (mejor coste de toda la trayectoria) e info['politicas']."""
     rng = np.random.default_rng(int(semilla))
-    D = _as_D(D)
+    _, _, _, n = _dist_args(D, coords=coords, ewt=ewt)
     dem = np.ascontiguousarray(demand, dtype=np.int64)
-    n = D.shape[0]
     rutas = [[0, j, 0] for j in range(1, n)]
-    mejor = (float(routes_cost(rutas, D)), [list(r) for r in rutas])
+    mejor = (float(routes_cost(rutas, D, coords=coords, ewt=ewt)), [list(r) for r in rutas])
     politicas, tray = [], []
     t0 = time.time()
     lb = max(1, int(np.ceil(dem.sum() / Q)))       # cota inferior de rutas: los tramos reparten R0 -> lb
@@ -788,7 +1069,8 @@ def reduce_routes_rregret(D, demand, Q, regret_k=2, p_regret=0.5, tramos=6, semi
         pol = "regret" if rng.random() < p_regret else "original"
         politicas.append((pol, R, objetivo))
         s, c, i = reduce_routes_lazy(D, dem, Q, routes=rutas, granular_k=granular_k, track_best_cost=True,
-                                     insertion_policy=pol, regret_k=regret_k, stop_at_routes=objetivo)
+                                     insertion_policy=pol, regret_k=regret_k, stop_at_routes=objetivo,
+                                     coords=coords, ewt=ewt)
         tray += i["trajectory"]
         cb, sb = i["best_cost_solution"]
         if cb < mejor[0] - 1e-9 or (abs(cb - mejor[0]) <= 1e-9 and len(sb) < len(mejor[1])):
@@ -796,7 +1078,7 @@ def reduce_routes_rregret(D, demand, Q, regret_k=2, p_regret=0.5, tramos=6, semi
         rutas = [list(r) for r in s]
         if len(rutas) > objetivo:                      # el RRE no puede eliminar más rutas: fin
             break
-    coste = float(routes_cost(rutas, D))
+    coste = float(routes_cost(rutas, D, coords=coords, ewt=ewt))
     if coste < mejor[0] - 1e-9:
         mejor = (coste, [list(r) for r in rutas])
     info = dict(trajectory=tray, insertion_policy="rregret", regret_k=int(regret_k), p_regret=p_regret,

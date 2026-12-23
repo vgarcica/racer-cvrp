@@ -11,6 +11,8 @@ DATA_DIR = os.environ.get("RACER_DATA", "instances")
 # Escala (instancias grandes)
 D_FLOAT32 = True        # matriz D en float32 si es exacto (distancias enteras < 2**24): mitad de
                         # memoria y mismos resultados; si no es exacto, float64
+DENSE_MAX_N = 10 ** 9   # n > DENSE_MAX_N con EUC_2D/CEIL_2D: sin matriz D (sólo RACER); configurar(sin_matriz_desde=8000)
+DENSE_MAX_RAM_FRAC = 0   # > 0: también sin matriz si D ocupara más de esta fracción de la RAM libre
 GRANULAR_DESDE = 2000   # n >= GRANULAR_DESDE: VND con filtro granular de pares de rutas, fase 2 de
                         # RRE-VNDi con reinserción granular y expulsión del EP restringida a vecinos.
                         # El RRE lazy NO usa granular.
@@ -37,11 +39,12 @@ EP_DEFAULTS = dict(
 )
 
 
-def configurar(hilos=None, float32=None, data_dir=None):
+def configurar(hilos=None, float32=None, data_dir=None, sin_matriz_desde=None):
     """hilos: hilos numba (None = no cambiar; 0 = todos); float32: True = D en float32 cuando es exacto
     (distancias enteras < 2**24), False = siempre float64 (afecta a las instancias que se lean DESPUÉS);
-    data_dir: carpeta de instancias. Devuelve la configuración vigente."""
-    global D_FLOAT32, DATA_DIR
+    data_dir: carpeta de instancias; sin_matriz_desde: umbral n (DENSE_MAX_N) por encima del cual
+    read_vrp omite la matriz densa D en EUC_2D/CEIL_2D (0 = siempre sin matriz). Devuelve la configuración vigente."""
+    global D_FLOAT32, DATA_DIR, DENSE_MAX_N
     import numba
     if hilos is not None:
         numba.set_num_threads(numba.config.NUMBA_NUM_THREADS if hilos == 0 else int(hilos))
@@ -50,5 +53,7 @@ def configurar(hilos=None, float32=None, data_dir=None):
     if data_dir is not None:
         DATA_DIR = str(data_dir)
         os.makedirs(DATA_DIR, exist_ok=True)
+    if sin_matriz_desde is not None:
+        DENSE_MAX_N = int(sin_matriz_desde)
     return dict(hilos=numba.get_num_threads(), hilos_max=numba.config.NUMBA_NUM_THREADS,
-                float32=D_FLOAT32, data_dir=os.path.abspath(DATA_DIR))
+                float32=D_FLOAT32, dense_max_n=DENSE_MAX_N, data_dir=os.path.abspath(DATA_DIR))

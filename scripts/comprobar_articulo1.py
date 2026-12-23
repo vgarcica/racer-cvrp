@@ -76,7 +76,8 @@ def comprobar(conjuntos=("X", "SINT", "XL", "XXL"), hilos=0, verbose=True):
             rut_ref, ev_ref = None, None
         igual_c = abs(coste - c_ref) <= 1e-6 * max(1.0, c_ref)   # el gap guardado tiene 15 cifras
         igual_r = rut_ref is None or len(sol) == rut_ref
-        igual_e = ev_ref is None or pd.isna(ev_ref) or ev is None or int(ev) == int(ev_ref)
+        igual_e = (ev_ref is None or pd.isna(ev_ref) or ev is None or int(ev) == int(ev_ref)
+                   or ("g" in c and int(ev) < int(ev_ref)))      # v0.9.0: el granular recalcula menos planes que v0.8.8
         filas.append(dict(Conjunto=conj, Instancia=inst, Constructor=c, Coste=coste, **{"Coste artículo": c_ref},
                           Rutas=len(sol), **{"Rutas artículo": rut_ref},
                           Evaluaciones=ev, **{"Evaluaciones artículo": ev_ref},

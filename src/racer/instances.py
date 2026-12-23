@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Instancias CVRPLIB: búsqueda local / descarga, lectura (.vrp/.sol), coste y validación."""
+import ctypes
 import math
 import numpy as np
 import os
@@ -7,6 +8,79 @@ import re
 import urllib.request
 from . import config as cfg
 from .utils import _exacta_en_float32
+
+
+def _memoria_disponible_bytes():
+    """Estimación en bytes de la RAM disponible (respetando límites cgroup en Linux y RAM física en Windows).
+    Devuelve None si no puede determinarse de forma fiable."""
+    # 1) Linux cgroup v2 (contenedores cloud)
+    try:
+        if os.path.exists('/sys/fs/cgroup/memory.max'):
+            with open('/sys/fs/cgroup/memory.max', encoding='ascii') as fh:
+                raw = fh.read().strip()
+            if raw.isdigit():
+                lim = int(raw)
+                used = 0
+                if os.path.exists('/sys/fs/cgroup/memory.current'):
+                    with open('/sys/fs/cgroup/memory.current', encoding='ascii') as fh:
+                        cur = fh.read().strip()
+                    if cur.isdigit():
+                        used = int(cur)
+                return max(0, lim - used)
+    except OSError:
+        pass
+    # 2) Linux cgroup v1
+    try:
+        p_lim = '/sys/fs/cgroup/memory/memory.limit_in_bytes'
+        if os.path.exists(p_lim):
+            with open(p_lim, encoding='ascii') as fh:
+                raw = fh.read().strip()
+            if raw.isdigit():
+                lim = int(raw)
+                if lim < (1 << 60):
+                    used = 0
+                    p_cur = '/sys/fs/cgroup/memory/memory.usage_in_bytes'
+                    if os.path.exists(p_cur):
+                        with open(p_cur, encoding='ascii') as fh:
+                            cur = fh.read().strip()
+                        if cur.isdigit():
+                            used = int(cur)
+                    return max(0, lim - used)
+    except OSError:
+        pass
+    # 3) Linux /proc/meminfo
+    try:
+        if os.path.exists('/proc/meminfo'):
+            with open('/proc/meminfo', encoding='ascii') as fh:
+                for ln in fh:
+                    if ln.startswith('MemAvailable:'):
+                        parts = ln.split()
+                        if len(parts) >= 2 and parts[1].isdigit():
+                            return int(parts[1]) * 1024
+    except OSError:
+        pass
+    # 4) Windows GlobalMemoryStatusEx
+    if os.name == 'nt':
+        try:
+            class _MEMSTAT(ctypes.Structure):
+                _fields_ = [
+                    ('dwLength', ctypes.c_ulong),
+                    ('dwMemoryLoad', ctypes.c_ulong),
+                    ('ullTotalPhys', ctypes.c_ulonglong),
+                    ('ullAvailPhys', ctypes.c_ulonglong),
+                    ('ullTotalPageFile', ctypes.c_ulonglong),
+                    ('ullAvailPageFile', ctypes.c_ulonglong),
+                    ('ullTotalVirtual', ctypes.c_ulonglong),
+                    ('ullAvailVirtual', ctypes.c_ulonglong),
+                    ('ullAvailExtendedVirtual', ctypes.c_ulonglong),
+                ]
+            st = _MEMSTAT()
+            st.dwLength = ctypes.sizeof(_MEMSTAT)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
+                return int(st.ullAvailPhys)
+        except Exception:
+            pass
+    return None
 
 # ============================================================================
 # Instancias (CVRPLIB): descarga, lectura, coste y validación
@@ -69,11 +143,11 @@ def generar_sintetica(n, L, semilla=0, carpeta=None):
     return ruta
 
 
-def get_instance(name):
+def get_instance(name, sin_matriz=None):
     """Instancia por nombre (carpeta cfg.DATA_DIR o espejo) o por ruta a un .vrp (con el .sol
     al lado, si existe). Añade 'bks' (coste del .sol o None)."""
     if name.endswith('.vrp') and os.path.exists(name):
-        inst = read_vrp(name)
+        inst = read_vrp(name, sin_matriz=sin_matriz)
         s = name[:-4] + '.sol'
         inst['bks'] = read_sol(s)[1] if os.path.exists(s) else None
         inst['ruta'] = os.path.abspath(name)
@@ -85,7 +159,7 @@ def get_instance(name):
             f"{name}: no está en '{cfg.DATA_DIR}/' ni en el espejo de GitHub. Descárgala de "
             f"https://galgos.inf.puc-rio.br/cvrplib/en/instances y guárdala como "
             f"{cfg.DATA_DIR}/{name}.vrp (y la solución, si existe, como {cfg.DATA_DIR}/{name}.sol).")
-    inst = read_vrp(p)
+    inst = read_vrp(p, sin_matriz=sin_matriz)
     s = None if m else _download(name, 'sol')
     inst['bks'] = read_sol(s)[1] if s else None      # sin .sol: BKS desconocida (gap vacío)
     inst['ruta'] = os.path.abspath(p)
@@ -119,11 +193,12 @@ def _dist_block(A, X, ewt):
 
 
 # Lectura de instancias (CVRPLIB / TSPLIB)
-def read_vrp(path):
-    """Lee una instancia CVRPLIB. Devuelve dict con D (float64 NxN), demand (int64),
-    capacity, coords (o None), depot (=0 tras reindexar), name.
+def read_vrp(path, sin_matriz=None):
+    """Lee una instancia CVRPLIB. Devuelve dict con D (NxN o None en modo sin matriz), demand (int64),
+    capacity, coords (o None), ewt, n, name.
     Soporta EUC_2D, CEIL_2D, ATT, GEO y EXPLICIT (FULL_MATRIX, LOWER_ROW,
-    LOWER_DIAG_ROW, UPPER_ROW, UPPER_DIAG_ROW). Reordena para que el depósito sea 0."""
+    LOWER_DIAG_ROW, UPPER_ROW, UPPER_DIAG_ROW). Reordena para que el depósito sea 0.
+    Si sin_matriz es True (o None con n > cfg.DENSE_MAX_N en EUC_2D/CEIL_2D), omite D (O(n) memoria)."""
     with open(path, encoding='utf-8', errors='replace') as fh:
         tokens_by_line = [ln.strip() for ln in fh]
     hdr, sections, cur = {}, {}, None
@@ -172,18 +247,31 @@ def read_vrp(path):
             D[rr, cc] = w[:len(idx)]
             D[cc, rr] = w[:len(idx)]
     else:
+        usar_sin_matriz = False
+        if ewt in ('EUC_2D', 'CEIL_2D') and coords is not None:
+            if sin_matriz is not None:
+                usar_sin_matriz = bool(sin_matriz)
+            elif n > cfg.DENSE_MAX_N:
+                usar_sin_matriz = True
+            elif cfg.DENSE_MAX_RAM_FRAC and cfg.DENSE_MAX_RAM_FRAC > 0:
+                mem_avail = _memoria_disponible_bytes()
+                if mem_avail is not None:
+                    bpe = 4 if cfg.D_FLOAT32 else 8
+                    if (bpe * n * n) > float(cfg.DENSE_MAX_RAM_FRAC) * float(mem_avail):
+                        usar_sin_matriz = True
         D = None
-        for dt in ((np.float32, np.float64) if cfg.D_FLOAT32 else (np.float64,)):
-            D = np.empty((n, n), dtype=dt)
-            for i0 in range(0, n, 1024):      # por bloques de filas: memoria ~ n²
-                B = _dist_block(coords[i0:i0 + 1024], coords, ewt)
-                if dt == np.float32 and not _exacta_en_float32(B):
-                    D = None                  # no cabe exacta en float32: repetir en float64
+        if not usar_sin_matriz:
+            for dt in ((np.float32, np.float64) if cfg.D_FLOAT32 else (np.float64,)):
+                D = np.empty((n, n), dtype=dt)
+                for i0 in range(0, n, 1024):      # por bloques de filas: memoria ~ n²
+                    B = _dist_block(coords[i0:i0 + 1024], coords, ewt)
+                    if dt == np.float32 and not _exacta_en_float32(B):
+                        D = None                  # no cabe exacta en float32: repetir en float64
+                        break
+                    D[i0:i0 + 1024] = B
+                if D is not None:
                     break
-                D[i0:i0 + 1024] = B
-            if D is not None:
-                break
-    if D.dtype == np.float64 and cfg.D_FLOAT32 and _exacta_en_float32(D):
+    if D is not None and D.dtype == np.float64 and cfg.D_FLOAT32 and _exacta_en_float32(D):
         D = D.astype(np.float32)              # EXPLICIT con pesos enteros
     dem = np.zeros(n, dtype=np.int64)
     if 'DEMAND_SECTION' in sections:
@@ -196,11 +284,15 @@ def read_vrp(path):
             depot = ds[0] - 1
     if depot != 0:                       # reindexar para que el depósito sea el nodo 0
         perm = np.r_[depot, np.delete(np.arange(n), depot)]
-        D = D[np.ix_(perm, perm)]
+        if D is not None:
+            D = D[np.ix_(perm, perm)]
         dem = dem[perm]
         coords = None if coords is None else coords[perm]
-    return dict(name=hdr.get('NAME', path), D=np.ascontiguousarray(D),
-                demand=dem, capacity=Q, coords=coords, n=n)
+    if coords is not None:
+        coords = np.ascontiguousarray(coords, dtype=np.float64)
+    return dict(name=hdr.get('NAME', path),
+                D=None if D is None else np.ascontiguousarray(D),
+                demand=dem, capacity=Q, coords=coords, ewt=ewt, n=n)
 
 
 def read_sol(path):
@@ -215,11 +307,29 @@ def read_sol(path):
 
 
 # Utilidades de solución (rutas como listas [0, ..., 0])
-def routes_cost(routes, D):
+def routes_cost(routes, D, coords=None, ewt='EUC_2D'):
+    if D is not None:
+        c = 0.0
+        for r in routes:
+            seq = [0] + [v for v in r if v != 0] + [0]
+            c += sum(float(D[seq[k], seq[k + 1]]) for k in range(len(seq) - 1))
+        return c
+    if coords is None:
+        raise ValueError("routes_cost requiere D o coords.")
+    ew = str(ewt or 'EUC_2D').upper()
+    if ew not in ('EUC_2D', 'CEIL_2D'):
+        raise ValueError(f"routes_cost sin matriz D sólo soporta EUC_2D o CEIL_2D (recibido: {ewt!r}).")
+    xy = np.asarray(coords, dtype=np.float64)
     c = 0.0
+    is_euc = (ew == 'EUC_2D')
     for r in routes:
-        seq = [0] + [v for v in r if v != 0] + [0]
-        c += sum(D[seq[k], seq[k + 1]] for k in range(len(seq) - 1))
+        seq = [0] + [int(v) for v in r if v != 0] + [0]
+        for k in range(len(seq) - 1):
+            a, b = seq[k], seq[k + 1]
+            dx = xy[a, 0] - xy[b, 0]
+            dy = xy[a, 1] - xy[b, 1]
+            d = math.sqrt(dx * dx + dy * dy)
+            c += math.floor(d + 0.5) if is_euc else math.ceil(d)
     return c
 
 

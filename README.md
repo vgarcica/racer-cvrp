@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25166026.svg)](https://doi.org/10.5281/zenodo.25166026)
 
-**RACER** (*Route Absorption Construction with Exact Re-evaluation*) is a constructive heuristic for the
+**RACER** (*Route Absorption Construction with Efficient Re-evaluation*) is a constructive heuristic for the
 Capacitated Vehicle Routing Problem (CVRP). It starts from one route per customer and repeatedly dissolves the route
 whose customers can be reinserted into the other routes at minimum total cost. RACER caches the reinsertion plan of
 every candidate route and re-simulates only the candidates that the last absorption can affect; it provably follows

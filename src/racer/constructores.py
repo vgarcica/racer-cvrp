@@ -87,6 +87,9 @@ def construir(nombre, I, rep=0, rcw=None, presupuesto=None, hilos=None):
     a = analizar(nombre)
     D, dem, Q = I["D"], I["demand"], I["capacity"]
     n = len(dem) - 1
+    geo = dict(coords=I.get("coords"), ewt=I.get("ewt") or "")   # vecinos con árbol k-d y modo sin matriz
+    if D is None and a["base"] not in ("RACER", "RAC-control"):
+        raise ValueError(f"{nombre} necesita la matriz de distancias (configurar(sin_matriz_desde=...)).")
     info = {}
     t0 = time.perf_counter()
     base, k = a["base"], a["k"]
@@ -101,7 +104,7 @@ def construir(nombre, I, rep=0, rcw=None, presupuesto=None, hilos=None):
             else:
                 s, c, i = reduce_routes_lazy(D, dem, Q, routes=inicio, granular_k=b["k"], track_best_cost=True,
                                              insertion_policy=b["politica"], regret_k=2,
-                                             recompute_all=(b["base"] == "RAC-control"))
+                                             recompute_all=(b["base"] == "RAC-control"), **geo)
             sols += [s, i["best_cost_solution"][1]]
             inicio = i["best_cost_solution"][1]
         info["rutas_absorbidas"] = info["rutas_inicio"] - min(len(x) for x in sols)
@@ -124,11 +127,11 @@ def construir(nombre, I, rep=0, rcw=None, presupuesto=None, hilos=None):
         info = dict(iteraciones=i["iterations"])
     elif base in ("RACER", "RAC-control"):
         if a["politica"] == "rregret":
-            s, c, i = reduce_routes_rregret(D, dem, Q, regret_k=2, semilla=int(rep), granular_k=k)
+            s, c, i = reduce_routes_rregret(D, dem, Q, regret_k=2, semilla=int(rep), granular_k=k, **geo)
         else:
             s, c, i = reduce_routes_lazy(D, dem, Q, granular_k=k, track_best_cost=True,
                                          insertion_policy=a["politica"], regret_k=2,
-                                         recompute_all=(base == "RAC-control"))
+                                         recompute_all=(base == "RAC-control"), **geo)
         sols = [s, i["best_cost_solution"][1]]
         info = dict(evaluaciones=i.get("n_evals"), iteraciones=i.get("iterations"))
     elif base == "CI":
@@ -147,7 +150,7 @@ def construir(nombre, I, rep=0, rcw=None, presupuesto=None, hilos=None):
         sols, t0 = [s], time.perf_counter() - el
     tiempo = time.perf_counter() - t0
     sols = [[list(map(int, r)) for r in s] for s in sols]
-    costes = [float(routes_cost(s, D)) for s in sols]
+    costes = [float(routes_cost(s, D, **geo)) for s in sols]
     ic = int(np.argmin(costes))
     ir = min(range(len(sols)), key=lambda j: (len(sols[j]), costes[j]))
     return dict(soluciones=sols, min_coste=(costes[ic], sols[ic]), min_rutas=(costes[ir], sols[ir]),

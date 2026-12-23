@@ -8,7 +8,7 @@ from numba import njit
 from numba import prange
 from . import config as cfg
 from .config import INF
-from .utils import _as_D, _knn_por_bloques
+from .utils import _DUMMY_XY, _as_D, _knn_por_bloques
 from .instances import routes_cost
 from .linked import _unlink, knn_matrix
 from .vnd import OP_NAMES, _DIRECTED, _IS_INTRA, _KEY_I, _PIDX, _ap_intra, _ap_pair, _eval_pairs_par, _eval_pairs_ser, _sc_intra, _sc_pair, _vf_load, _vf_to_arrays, _vf_total_cost, vnd_fast
@@ -279,7 +279,7 @@ def _vi_eval_all(cand, ncand, order, R, posord, first, last, succ, pred, route_o
                 m += 1
                 x = su[x]
             ok, d, k2 = _eval_any(regret, ri, seq, m, order, R, posord, f_, l_, su, pr, ro, alive,
-                                  ld, sz, dem, Q, D, nn, k_nn, has_dnn, granular, K, ins, plan_route,
+                                  ld, sz, dem, Q, D, _DUMMY_XY, 0, nn, k_nn, has_dnn, granular, K, ins, plan_route,
                                   plan_cost, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm)
             okc[c] = ok
             dlt[c] = d
@@ -310,7 +310,7 @@ def _vi_apply(rb, order, R, posord, first, last, succ, pred, route_of, alive, lo
     tkv = np.empty((mm, K)); tkr = np.empty((mm, K), np.int64)
     nfv = np.empty(mm, np.int64); pend = np.empty(mm, np.bool_); fullm = np.empty(mm, np.bool_)
     ok, d, k2 = _eval_any(regret, rb, seq, m, order, R, posord, first, last, succ, pred, route_of,
-                          alive, load, size, dem, Q, D, nn, k_nn, has_dnn, granular, K, ins, plan_route,
+                          alive, load, size, dem, Q, D, _DUMMY_XY, 0, nn, k_nn, has_dnn, granular, K, ins, plan_route,
                           plan_cost, ck_max, used_full, val, vpos, tkv, tkr, nfv, pend, fullm)
     return ok, d, seq[:m].copy()
 
