@@ -144,8 +144,10 @@ def _best_position_full_d(v, dv, order, R, skip, first, succ, load, Q, D, xy, d_
                 continue
             p = 0
             s = first[r]
+            d_vp = np.float64(Dv[0])
             while True:
-                c = np.float64(Dv[p]) + np.float64(Dv[s]) - np.float64(D[p, s])
+                d_vs = np.float64(Dv[s])
+                c = d_vp + d_vs - np.float64(D[p, s])
                 if c < best:
                     best = c
                     br = r
@@ -153,6 +155,7 @@ def _best_position_full_d(v, dv, order, R, skip, first, succ, load, Q, D, xy, d_
                 if s == 0:
                     break
                 p = s
+                d_vp = d_vs
                 s = succ[s]
         return (best, br, bp)
     for k in range(R):

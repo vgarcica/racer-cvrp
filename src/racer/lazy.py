@@ -491,6 +491,26 @@ def _eval_any(regret, ri, seq, m, order, R, posord, first, last, succ, pred, rou
                      size, dem, Q, D, xy, d_mode, nn, k_nn, granular, ins_buf, plan_route, plan_cost, used_full)
 
 
+@njit(cache=True)
+def _hueco_nuevo(x, dv, th, na, arc_p, arc_q, arc_l, arc_d, Q, D, xy, d_mode):
+    """True si algún arco (arc_p, arc_q) de una ruta con carga arc_l admite a x con coste <= th.
+    arc_d = longitud del arco. D es simétrica: con matriz sólo se lee la fila de x, contigua."""
+    if d_mode == 0:
+        Dx = D[x]
+        for a in range(na):
+            if arc_l[a] + dv > Q:
+                continue
+            if np.float64(Dx[arc_p[a]]) + np.float64(Dx[arc_q[a]]) - arc_d[a] <= th:
+                return True
+        return False
+    for a in range(na):
+        if arc_l[a] + dv > Q:
+            continue
+        if _dist_nb(arc_p[a], x, D, xy, d_mode) + _dist_nb(x, arc_q[a], D, xy, d_mode) - arc_d[a] <= th:
+            return True
+    return False
+
+
 @njit(parallel=True, cache=True)
 def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, size, alive, order_in,
                nn, k_nn, rev_off, rev_idx, granular, exact_check, shuffle, seed, n_chunks, seq_threshold,
@@ -538,6 +558,9 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
     arc_p = np.empty(n + Rtot, dtype=np.int64)
     arc_q = np.empty(n + Rtot, dtype=np.int64)
     arc_r = np.empty(n + Rtot, dtype=np.int64)
+    arc_l = np.empty(n + Rtot, dtype=np.int64)
+    arc_d = np.empty(n + Rtot)
+    oarc_d = np.empty(n + Rtot)
     oarc_p = np.empty(n + Rtot, dtype=np.int64)
     oarc_q = np.empty(n + Rtot, dtype=np.int64)
     oarc_l = np.empty(n + Rtot, dtype=np.int64)
@@ -740,6 +763,7 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
                         oarc_p[noa] = p
                         oarc_q[noa] = q
                         oarc_l[noa] = load[r]
+                        oarc_d[noa] = _dist_nb(p, q, D, xy, d_mode)
                         noa += 1
                         if q == 0:
                             break
@@ -857,7 +881,8 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
                     while True:
                         arc_p[na] = p
                         arc_q[na] = q
-                        arc_r[na] = r
+                        arc_l[na] = load[r]
+                        arc_d[na] = _dist_nb(p, q, D, xy, d_mode)
                         na += 1
                         if q == 0:
                             break
@@ -899,16 +924,8 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
                     if exact_check:
                         dv = dem[x]
                         pc = plan_cost[x]
-                        for a in range(na):
-                            rr = arc_r[a]
-                            if load[rr] + dv > Q:
-                                continue
-                            pp = arc_p[a]
-                            qq = arc_q[a]
-                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= pc:
-                                mark = True
-                                break
-                        if mark:
+                        if _hueco_nuevo(x, dv, pc, na, arc_p, arc_q, arc_l, arc_d, Q, D, xy, d_mode):
+                            mark = True
                             break
                 else:
                     if pr_ >= 0 and (pr_ == rb or changed[pr_]):
@@ -920,26 +937,11 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
                             break
                         dv = dem[x]
                         th = ck_max[x]
-                        for a in range(noa):
-                            if oarc_l[a] + dv > Q:
-                                continue
-                            pp = oarc_p[a]
-                            qq = oarc_q[a]
-                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= th:
-                                mark = True
-                                break
-                        if mark:
+                        if _hueco_nuevo(x, dv, th, noa, oarc_p, oarc_q, oarc_l, oarc_d, Q, D, xy, d_mode):
+                            mark = True
                             break
-                        for a in range(na):
-                            rr = arc_r[a]
-                            if load[rr] + dv > Q:
-                                continue
-                            pp = arc_p[a]
-                            qq = arc_q[a]
-                            if _dist_nb(pp, x, D, xy, d_mode) + _dist_nb(x, qq, D, xy, d_mode) - _dist_nb(pp, qq, D, xy, d_mode) <= th:
-                                mark = True
-                                break
-                        if mark:
+                        if _hueco_nuevo(x, dv, th, na, arc_p, arc_q, arc_l, arc_d, Q, D, xy, d_mode):
+                            mark = True
                             break
                 x = cs_next[x]
             if mark:
