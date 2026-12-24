@@ -1,0 +1,23 @@
+--- a/main.cpp
++++ b/main.cpp
+@@ -13,6 +13,7 @@
+ #include "opt/routemin.hpp"
+ #include "solution/Solution.hpp"
+ #include "solution/savings.hpp"
++#include "solution/inicial.hpp"
+ 
+ #ifdef GUI
+     #include "Renderer.hpp"
+@@ -61,7 +62,11 @@
+     std::cout << "Running CLARKE&WRIGHT to generate an initial solution.\n";
+     timer.reset();
+ #endif
+-    cobra::clarke_and_wright(instance, best_solution, params.get_cw_lambda(), params.get_cw_neighbors());
++    if (const char* ini = std::getenv("FILO2_INICIAL")) {
++        if (!cobra::leer_inicial(instance, best_solution, ini)) { std::cerr << "No se puede leer " << ini << "\n"; return EXIT_FAILURE; }
++    } else {
++        cobra::clarke_and_wright(instance, best_solution, params.get_cw_lambda(), params.get_cw_neighbors());
++    }
+ #ifdef VERBOSE
+     std::cout << "Done in " << timer.elapsed_time<std::chrono::seconds>() << " seconds.\n";
+     std::cout << "Initial solution: obj = " << best_solution.get_cost() << ", n. of routes = " << best_solution.get_routes_num() << ".\n\n";

@@ -195,7 +195,8 @@ def correr(I, rep, tiempo, version=None, procesos=None, inicial=None, t_offset=0
             mejor = cc
             traza.append(dict(t=t_offset + t, coste=cc, rutas=np.nan, coste_min_rutas=cc, min_rutas=np.nan))
     return dict(min_coste=(c, s), min_rutas=(c, s), tiempo=max(r[2] for r in runs), traza=traza,
-                info=dict(version=v, procesos=procesos))
+                info=dict(version=v, procesos=procesos,
+                          costes=[(s, r[1], len(r[0])) for s, r in zip(sems, runs) if r[3]]))
 
 
 def construir_pyvrp(I, rep):

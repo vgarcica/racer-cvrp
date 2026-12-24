@@ -9,8 +9,9 @@ Nombre:  <constructor>[+<mejora>]   (constructores: ver racer.constructores)
             EP-ILS-VNDi | EP-ILS-RVNDi        ronda 0 de EP (<= ep_fraccion_ils) + ILS-1 el resto
             ILS-VNDi | ILS-RVNDi              VND + ILS-1 directamente (sin EP)
             PyVRP-ILS                         PyVRP >= 0.13 arrancando desde la solución construida
+            FILO2                             FILO2 modificado, arrancando desde la solución construida
             sufijo -gran                      VND con filtro granular de pares de rutas (k = 20) para todo n
-    Rivales: PyVRP-ILS (instalado, >= 0.13) y PyVRP-HGS (0.12.2), cada uno con sus propios constructores.
+    Rivales: PyVRP-ILS (instalado, >= 0.13), PyVRP-HGS (0.12.2) y FILO2 (Clarke-Wright propio), cada uno con sus propios constructores.
 Ejemplos: RACER+EP-ILS-RVNDi, RCWg200+ILS-RVNDi, CW+EP-ILS-VNDi, RACERg30+EP2-VNDi, RACER+PyVRP-ILS.
 Los nombres antiguos (RRE-EP-ILS-RVNDi, RREg30-EP2-VNDi, "RRE lazy + VND", ...) se traducen solos.
 """
@@ -28,12 +29,12 @@ from .instances import check_solution, routes_cost
 from .vnd import vnd_fast
 
 MEJORAS = ("VND", "RVND", "EP-VND", "EP-VNDi", "EP-RVNDi", "EP2-VND", "EP2-VNDi", "EP2-RVNDi",
-           "EP-ILS-VNDi", "EP-ILS-RVNDi", "ILS-VNDi", "ILS-RVNDi", "PyVRP-ILS")
-RIVALES = {"PyVRP-ILS": None, "PyVRP-HGS": "0.12.2"}          # nombre -> versión (None = instalada)
+           "EP-ILS-VNDi", "EP-ILS-RVNDi", "ILS-VNDi", "ILS-RVNDi", "PyVRP-ILS", "FILO2")
+RIVALES = {"PyVRP-ILS": None, "PyVRP-HGS": "0.12.2", "FILO2": None}          # nombre -> versión (None = instalada)
 
 # Parámetros por defecto de la mejora (se combinan con los del experimento)
 MEJORA_DEFECTO = dict(semillas_ronda="auto", margen_tercera=0.005, ep_fraccion_ils=0.3, ils_kw={},
-                      procesos_pyvrp=None, version_hgs="0.12.2")
+                      procesos_pyvrp=None, procesos_filo2=None, version_hgs="0.12.2")
 
 
 def normalizar(nombre):
@@ -79,7 +80,7 @@ def es_determinista(nombre):
 
 def necesita_tiempo(nombre):
     a = analizar_metodo(nombre)
-    return a["rival"] or (a["mejora"] or "").startswith(("EP-ILS", "ILS", "PyVRP"))
+    return a["rival"] or (a["mejora"] or "").startswith(("EP-ILS", "ILS", "PyVRP", "FILO2"))
 
 
 def semillas_por_ronda(valor="auto"):
@@ -107,6 +108,11 @@ def resolver(nombre, I, rep=0, tiempo=None, objetivo="coste", rcw=None, mejora=N
     ctx = f"{I.get('name')}/{a['nombre']}/rep {rep}"
     if necesita_tiempo(a["nombre"]) and tiempo is None:
         raise ValueError(f"{a['nombre']} necesita un límite de tiempo.")
+    if a["nombre"] == "FILO2":
+        from .filo2_puente import correr
+        r = correr(I, rep, tiempo, p["procesos_filo2"])
+        r["tiempo_constructor"] = np.nan
+        return r
     if a["rival"]:
         from .pyvrp_puente import correr
         version = p["version_hgs"] if a["nombre"] == "PyVRP-HGS" else None
@@ -140,6 +146,13 @@ def resolver(nombre, I, rep=0, tiempo=None, objetivo="coste", rcw=None, mejora=N
         res = dict(min_coste=r["min_coste"], min_rutas=r["min_rutas"])
         traza += r["traza"]
         info["pyvrp"] = r["info"]
+        info["costes"] = r["info"].get("costes")
+    elif mej == "FILO2":
+        from .filo2_puente import correr
+        r = correr(I, rep, tiempo, p["procesos_filo2"], inicial=sc, coste_inicial=cc, t_constructor=tc)
+        res = dict(min_coste=r["min_coste"], min_rutas=r["min_rutas"])
+        info["filo2"] = r["info"]
+        info["costes"] = r["info"]["costes"]
     else:
         vnd_kw = dict(vnd_inc=not mej.endswith("-VND"), vnd_modo="rvnd" if mej.endswith("RVNDi") else None)
         if mej.startswith("EP2"):

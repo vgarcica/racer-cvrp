@@ -132,7 +132,7 @@ class _Salida:
             col = "Método" if "Método" in prev else "Constructor"
             self.hechas = {(a, b, int(c)) for a, b, c in zip(prev["Instancia"], prev[col], prev["rep"])}
         else:
-            for x in ("ejecuciones.csv", "trazas.csv"):
+            for x in ("ejecuciones.csv", "trazas.csv", "procesos.csv"):
                 if os.path.exists(self.ruta(x)):
                     os.remove(self.ruta(x))
 
@@ -178,7 +178,9 @@ def calentar_metodos(metodos, rcw=None, mejora=None):
     rcw = {k: v for k, v in (rcw or {}).items() if k != "t_como"}
     for m in metodos:
         a = analizar_metodo(m)
-        if a["rival"] or a["mejora"] == "PyVRP-ILS" or analizar(a["constructor"])["base"] == "PyVRP-init":
+        if a["rival"] or a["mejora"] in ("PyVRP-ILS", "FILO2") or analizar(a["constructor"])["base"] == "PyVRP-init":
+            if a["constructor"] and analizar(a["constructor"])["base"] != "PyVRP-init":   # sólo el constructor
+                construir(a["constructor"], I, 0, rcw=dict(rcw or {}, max_arranques=4, fraccion=None))
             continue
         r = dict(rcw or {}, max_arranques=4, fraccion=0.05)
         for t in ((None, 0.6) if not necesita_tiempo(m) else (0.6,)):
@@ -465,6 +467,9 @@ def experimento_completo(instancias, metodos, replicas=3, tiempo_s=None, s_100=2
                 trazas += tz
                 out.anadir("ejecuciones.csv", [f])
                 out.anadir("trazas.csv", tz)
+                if inf.get("costes"):              # PyVRP y FILO2: coste de cada proceso, no sólo el mejor
+                    out.anadir("procesos.csv", [{"Instancia": ni, "Método": m, "rep": rep, "semilla": s, "Coste": x,
+                                                 "Rutas": k, "Gap": _gap(x, bks)} for s, x, k in inf["costes"]])
                 if verbose:
                     extra = "" if np.isnan(f["Arranques RCW"]) else f" | RCW {int(f['Arranques RCW'])} arr."
                     if not np.isnan(f["Iteraciones ILS"]):
@@ -497,6 +502,8 @@ def _preparar_pyvrp(I, metodos, mejora):
     versiones = set()
     for m in metodos:
         a = analizar_metodo(m)
+        if a["nombre"] == "FILO2":
+            continue
         if a["rival"]:
             versiones.add(mejora["version_hgs"] if a["nombre"] == "PyVRP-HGS" else None)
         elif a["mejora"] == "PyVRP-ILS":
