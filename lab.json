@@ -1,0 +1,44 @@
+{
+  "_comentario": "Manifiesto del proyecto para el Panel HPC (tipo campaign_generic). Contrato: docs/PROTOCOLO_CAMPANAS_GENERICAS.md",
+  "id": "racer-cvrp",
+  "name": "RACER CVRP",
+  "type": "campaign_generic",
+  "description": "Campañas RACER-CVRP: constructores, RCW multiarranque y motor completo con rivales y trazas",
+  "configs_dir": "configs",
+  "results_dir": "results",
+  "data_dir": "instances",
+  "script": "scripts/experimento.py",
+  "runner": {
+    "args": ["{config}", "--salida", "{salida}", "--data-dir", "{data_dir}", "--hilos", "{hilos}"],
+    "resume_args": ["--reanudar"],
+    "output": "salida_nombre",
+    "name_key": "nombre",
+    "paralelo": 1,
+    "hilos": 12,
+    "pin_cpus": true
+  },
+  "types": {
+    "constructores": {
+      "methods": "constructores",
+      "seeds": "replicas",
+      "seeds_deterministic": "replicas_deterministas",
+      "stochastic_regex": "(^|>)(RCW|PyVRP-init)|\\[Rr2\\]"
+    },
+    "completo": {
+      "methods": "metodos",
+      "seeds": "replicas"
+    },
+    "rcw_arranques": {
+      "methods": "rcws",
+      "seeds": "replicas",
+      "progress": {"file": "curvas.csv", "group_cols": ["Instancia", "RCW", "rep"]}
+    }
+  },
+  "results": {
+    "ejecuciones": "ejecuciones.csv",
+    "resumen": "resumen.csv",
+    "trazas": "trazas.csv",
+    "meta": "meta.json",
+    "complete_markers": ["resumen.csv", "referencias.csv"]
+  }
+}
