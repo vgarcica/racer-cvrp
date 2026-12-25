@@ -908,3 +908,5 @@ X-n916-k207              1.31                1.32                    1.33       
 X-n1001-k43              1.90                1.83                    1.83                 1.83
 Media                    0.62                0.62                    0.61                 0.67
 === D2c_cadena_X_v2__20261225T113207Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 7664 s -> /var/www/html/racer-cvrp/results/D2c_cadena_X_v2__20261225T113207Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en 2b39db3 y subido a GitHub (origin/main). (2026-12-25 13:39:54 UTC) ===
