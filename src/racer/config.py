@@ -39,15 +39,42 @@ EP_DEFAULTS = dict(
 )
 
 
+def cpus():
+    """Procesadores que este proceso puede usar de verdad: descuenta la afinidad y la cuota del contenedor (cgroup),
+    que os.cpu_count() no ve (p. ej. 36 procesadores visibles y cuota de 12)."""
+    n = os.cpu_count() or 1
+    if hasattr(os, "sched_getaffinity"):
+        n = min(n, len(os.sched_getaffinity(0)))
+    cuota = None
+    try:
+        with open("/sys/fs/cgroup/cpu.max") as fh:                                   # cgroup v2: "1200000 100000"
+            q, periodo = fh.read().split()[:2]
+        cuota = None if q == "max" else int(q) / int(periodo)
+    except (OSError, ValueError):
+        try:
+            with open("/sys/fs/cgroup/cpu/cpu.cfs_quota_us") as fq, open("/sys/fs/cgroup/cpu/cpu.cfs_period_us") as fp:
+                q, periodo = int(fq.read()), int(fp.read())                          # cgroup v1: -1 = sin cuota
+            cuota = q / periodo if q > 0 else None
+        except (OSError, ValueError):
+            pass
+    return max(1, n if cuota is None else min(n, int(cuota)))
+
+
+def procesos_defecto():
+    """Procesos de los programas de un hilo (PyVRP, FILO2): uno por hilo configurado."""
+    import numba
+    return numba.get_num_threads()
+
+
 def configurar(hilos=None, float32=None, data_dir=None, sin_matriz_desde=None):
-    """hilos: hilos numba (None = no cambiar; 0 = todos); float32: True = D en float32 cuando es exacto
+    """hilos: hilos numba (None = no cambiar; 0 = todos los que permita la máquina, ver cpus()); float32: True = D en float32 cuando es exacto
     (distancias enteras < 2**24), False = siempre float64 (afecta a las instancias que se lean DESPUÉS);
     data_dir: carpeta de instancias; sin_matriz_desde: umbral n (DENSE_MAX_N) por encima del cual
     read_vrp omite la matriz densa D en EUC_2D/CEIL_2D (0 = siempre sin matriz). Devuelve la configuración vigente."""
     global D_FLOAT32, DATA_DIR, DENSE_MAX_N
     import numba
     if hilos is not None:
-        numba.set_num_threads(numba.config.NUMBA_NUM_THREADS if hilos == 0 else int(hilos))
+        numba.set_num_threads(min(numba.config.NUMBA_NUM_THREADS, cpus()) if hilos == 0 else int(hilos))
     if float32 is not None:
         D_FLOAT32 = bool(float32)
     if data_dir is not None:

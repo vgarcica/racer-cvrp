@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
+from . import config as cfg
 from .instances import check_solution, routes_cost
 
 CARPETA = os.path.abspath(os.environ.get("RACER_PYVRP_DIR", "_pyvrp"))   # trabajador y versiones aparte
@@ -118,7 +119,7 @@ def _carpeta_version(version):
 
 def pool(version=None, procesos=None):
     """Pool de procesos 'spawn' para una versión de PyVRP -> (pool, versión, rutas precargadas)."""
-    procesos = procesos or os.cpu_count() or 1
+    procesos = procesos or cfg.procesos_defecto()
     clave = (version, procesos)
     if clave not in _POOLS:
         os.makedirs(CARPETA, exist_ok=True)
@@ -164,7 +165,7 @@ def _precargar(ex, precargadas, ruta, procesos):
 
 def preparar(I, version=None, procesos=None):
     """Crea el pool y precarga la instancia en todos los procesos (fuera de los tiempos medidos)."""
-    procesos = procesos or os.cpu_count() or 1
+    procesos = procesos or cfg.procesos_defecto()
     ex, v, precargadas = pool(version, procesos)
     _precargar(ex, precargadas, I["ruta"], procesos)
     return v
@@ -173,7 +174,7 @@ def preparar(I, version=None, procesos=None):
 def correr(I, rep, tiempo, version=None, procesos=None, inicial=None, t_offset=0.0):
     """`procesos` ejecuciones de PyVRP en paralelo (semillas rep*procesos+k+1) con `tiempo` segundos;
     inicial = rutas de arranque (PyVRP >= 0.13). Devuelve dict(min_coste, min_rutas, tiempo, traza)."""
-    procesos = procesos or os.cpu_count() or 1
+    procesos = procesos or cfg.procesos_defecto()
     ex, v, precargadas = pool(version, procesos)
     import pyvrp_trabajador
     if inicial is not None and es_hgs(v):

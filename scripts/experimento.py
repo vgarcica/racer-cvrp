@@ -45,6 +45,7 @@ def main():
     ficheros = [f for patron in a.configs for f in sorted(glob.glob(patron))]
     if not ficheros:
         sys.exit(f"No hay configuraciones: {a.configs}")
+    _no_suspender()
     for f in ficheros:
         with open(f, encoding="utf-8") as fh:
             c = json.load(fh)
@@ -83,6 +84,23 @@ def main():
         pyvrp_puente.cerrar()
     except Exception:
         pass
+
+
+def _no_suspender():
+    """Windows: pide al sistema que no suspenda por inactividad mientras dure este proceso (la pantalla sí se apaga).
+    No evita la suspensión al cerrar la tapa, al pulsar el botón o al agotarse la batería."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        f = ctypes.windll.kernel32.SetThreadExecutionState
+        f.argtypes, f.restype = [ctypes.c_uint32], ctypes.c_uint32
+        ok = f(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+        print("Suspensión por inactividad: " + ("bloqueada mientras dure la campaña." if ok else
+              "NO se ha podido bloquear; revisa la configuración de energía."), flush=True)
+    except Exception as e:
+        print(f"Suspensión por inactividad: no se ha podido bloquear ({e}).", flush=True)
 
 
 def _ejecutar(banco, tipo, c, a, f):

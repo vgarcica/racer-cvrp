@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
+from . import config as cfg
 from .instances import check_solution, routes_cost
 
 _INICIAL = re.compile(r"Initial solution: obj = (\d+(?:\.\d+)?)")
@@ -56,7 +57,7 @@ def _una(b, vrp, segundos, semilla, inicial, coste_inicial, limite):
 
 def correr(I, rep, tiempo, procesos=None, inicial=None, coste_inicial=None, t_constructor=0.0):
     """Mismo formato que pyvrp_puente.correr. `tiempo` = presupuesto TOTAL (construcción incluida)."""
-    procesos = procesos or os.cpu_count() or 1
+    procesos = procesos or cfg.procesos_defecto()
     b, vrp = binario(), os.path.abspath(I["ruta"])
     seg = max(1, int(tiempo) - (math.ceil(t_constructor) if inicial is not None else 0))
     sems = [rep * procesos + k + 1 for k in range(procesos)]

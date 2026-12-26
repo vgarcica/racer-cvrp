@@ -68,7 +68,7 @@ def entorno():
     from . import __version__
     return dict(racer=__version__, git_commit=commit, python=platform.python_version(), numpy=np.__version__,
                 numba=numba.__version__, plataforma=platform.platform(),
-                procesador=platform.processor() or platform.machine(), cpu_count=os.cpu_count(),
+                procesador=platform.processor() or platform.machine(), cpu_count=os.cpu_count(), cpus=cfg.cpus(),
                 hilos_numba=numba.get_num_threads(), capa_hilos=numba.threading_layer()
                 if _hay_capa() else None, fecha=datetime.datetime.now().isoformat(timespec="seconds"),
                 config={k: getattr(cfg, k) for k in ("D_FLOAT32", "GRANULAR_DESDE", "VND_GRANULAR_K",
@@ -114,6 +114,25 @@ def _rutas_bks(I):
     return len(read_sol(ruta)[0]) if ruta and os.path.exists(ruta) else np.nan
 
 
+def arreglar_filas(df):
+    """Recoloca las filas «omitido»/«error» que versiones anteriores guardaban desplazadas (con menos columnas)."""
+    if not len(df) or "Constructor" not in df or "Rutas BKS" not in df:
+        return df
+    mal = pd.to_numeric(df["Rutas BKS"], errors="coerce").isna() & df["Rutas BKS"].notna()
+    if mal.any():
+        df = df.astype(object)
+        viejas = df[mal].copy()
+        df.loc[mal, [c for c in df.columns if c not in ("Instancia", "n", "BKS", "Cota rutas")]] = np.nan
+        df.loc[mal, "Constructor"] = viejas["Rutas BKS"]
+        df.loc[mal, "rep"] = viejas["Constructor"]
+        df.loc[mal, "Estado"] = viejas["rep"]
+    for c in df.columns:
+        if c not in ("Instancia", "Constructor", "Estado"):
+            df[c] = pd.to_numeric(df[c], errors="coerce")
+    df["rep"] = df["rep"].astype(int)
+    return df
+
+
 class _Salida:
     """Carpeta del experimento y escritura incremental de CSV."""
 
@@ -128,7 +147,8 @@ class _Salida:
             json.dump(meta, fh, indent=2, ensure_ascii=False, default=str)
         f = self.ruta("ejecuciones.csv")
         if reanudar and os.path.exists(f):
-            prev = pd.read_csv(f)
+            prev = arreglar_filas(pd.read_csv(f))
+            prev.to_csv(f, index=False)
             col = "Método" if "Método" in prev else "Constructor"
             self.hechas = {(a, b, int(c)) for a, b, c in zip(prev["Instancia"], prev[col], prev["rep"])}
         else:
@@ -143,7 +163,10 @@ class _Salida:
         if self.dir is None or not filas:
             return
         p = self.ruta(f)
-        pd.DataFrame(filas).to_csv(p, mode="a", header=not os.path.exists(p), index=False)
+        df, nuevo = pd.DataFrame(filas), not os.path.exists(p)
+        if not nuevo:                              # mismas columnas y orden que la cabecera (las omitidas traen menos)
+            df = df.reindex(columns=pd.read_csv(p, nrows=0).columns)
+        df.to_csv(p, mode="a", header=nuevo, index=False)
 
     def leer(self, f):
         p = None if self.dir is None else self.ruta(f)
@@ -204,6 +227,28 @@ def _memoria_pico_gb():
         return np.nan
 
 
+def _agotados_previos(prev, instancias, t_max):
+    """Constructores que en la parte ya hecha superaron t_max o fallaron: {constructor: (índice de instancia, motivo)}."""
+    res = {}
+    if not len(prev):
+        return res
+    pos = {ni: i for i, ni in enumerate(instancias)}
+    for f in prev.to_dict("records"):
+        ni, c, est = f["Instancia"], f["Constructor"], str(f.get("Estado", "ok"))
+        t = f.get("Tiempo (s)", np.nan)
+        if ni not in pos:
+            continue
+        if est.startswith("error"):
+            motivo = f"{est.split(':')[1].strip()} en {ni}"
+        elif t_max is not None and est == "ok" and t > t_max:
+            motivo = f"{t:.0f} s > t_max en {ni}"
+        else:
+            continue
+        if c not in res or pos[ni] < res[c][0]:
+            res[c] = (pos[ni], motivo)
+    return res
+
+
 def experimento_constructores(instancias, constructores, replicas=3, replicas_deterministas=1, rcw=None,
                               hilos=None, float32=None, nombre="constructores", salida="results",
                               reanudar=False, verbose=True, figura=True, t_max=None, liberar=False):
@@ -227,7 +272,11 @@ def experimento_constructores(instancias, constructores, replicas=3, replicas_de
               f"RCW {conf['rcw']}", flush=True)
     calentar_constructores(constructores, rcw)
     filas, agotados = [], {}
-    for ni in instancias:
+    previos = _agotados_previos(out.leer("ejecuciones.csv"), instancias, t_max) if reanudar else {}
+    for i_ni, ni in enumerate(instancias):
+        for c, (i_c, motivo) in previos.items():       # al reanudar: lo que ya se omitía se sigue omitiendo
+            if i_ni > i_c and c in constructores:
+                agotados.setdefault(c, motivo)
         t_lec = time.perf_counter()
         if liberar:
             _INST.clear()
