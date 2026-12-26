@@ -70,3 +70,5 @@ Antwerp1                   1.67                   1.74                    1.72
 Antwerp2                   4.12                   3.80                    3.84
 Media                      2.81                   2.71                    2.79
 === D7c_granular_completo_XXL__20261225T145102Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 6107 s -> /var/www/html/racer-cvrp/results/D7c_granular_completo_XXL__20261225T145102Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en 6b77dc8 y subido a GitHub (origin/main). (2026-12-25 16:32:52 UTC) ===
