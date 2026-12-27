@@ -280,3 +280,5 @@ XL-n2961-k55        4.75          5.71               5.12                4.91
 XL-n3287-k30        3.37          3.84               4.33                2.88
 Media               3.16          3.49               3.45                2.94
 === F6_arranque_pyvrp_XL__20261227T152050Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 10596 s -> /var/www/html/racer-cvrp/results/F6_arranque_pyvrp_XL__20261227T152050Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en 1ad428e y subido a GitHub (origin/main). (2026-12-27 18:17:33 UTC) ===
