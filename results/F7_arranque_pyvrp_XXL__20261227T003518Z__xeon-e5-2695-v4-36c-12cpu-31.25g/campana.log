@@ -1,0 +1,93 @@
+
+=== [Panel HPC] Lanzamiento F7_arranque_pyvrp_XXL | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=0,2,8,12,14,16,18,22,24,26,28,30 (auto) | semaforo=omitido (tarea 3 s) | host=a483f363fa34 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-27 00:35:18 UTC ===
+
+=== /var/www/html/racer-cvrp/results/F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+PyVRP 0.14.1 (ILS) | 12 procesos | /opt/lab-venv/lib/python3.13/site-packages/pyvrp/__init__.py
+  Leuven1       PyVRP-ILS                  rep 0 | mín. coste   2.62% (204 r) | mín. rutas   2.62% (204 r) |   62.44 s (límite 60.0)
+  Leuven1       CW+PyVRP-ILS               rep 0 | mín. coste   2.41% (203 r) | mín. rutas   2.41% (203 r) |   61.69 s (límite 60.0)
+  Leuven1       RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.16% (203 r) | mín. rutas   2.16% (203 r) |   61.50 s (límite 60.0) | RCW 36 arr.
+  Leuven1       RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.19% (203 r) | mín. rutas   2.19% (203 r) |   61.52 s (límite 60.0)
+  Leuven1       PyVRP-ILS                  rep 1 | mín. coste   2.57% (203 r) | mín. rutas   2.57% (203 r) |   62.29 s (límite 60.0)
+  Leuven1       CW+PyVRP-ILS               rep 1 | mín. coste   2.45% (203 r) | mín. rutas   2.45% (203 r) |   61.86 s (límite 60.0)
+  Leuven1       RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.23% (203 r) | mín. rutas   2.23% (203 r) |   61.43 s (límite 60.0) | RCW 48 arr.
+  Leuven1       RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.16% (203 r) | mín. rutas   2.16% (203 r) |   61.43 s (límite 60.0)
+  Leuven1       PyVRP-ILS                  rep 2 | mín. coste   2.55% (203 r) | mín. rutas   2.55% (203 r) |   62.20 s (límite 60.0)
+  Leuven1       CW+PyVRP-ILS               rep 2 | mín. coste   2.41% (203 r) | mín. rutas   2.41% (203 r) |   61.85 s (límite 60.0)
+  Leuven1       RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.20% (204 r) | mín. rutas   2.20% (204 r) |   61.66 s (límite 60.0) | RCW 36 arr.
+  Leuven1       RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.20% (203 r) | mín. rutas   2.20% (203 r) |   61.47 s (límite 60.0)
+  Leuven1       PyVRP-ILS                  rep 3 | mín. coste   2.55% (203 r) | mín. rutas   2.55% (203 r) |   62.28 s (límite 60.0)
+  Leuven1       CW+PyVRP-ILS               rep 3 | mín. coste   2.40% (203 r) | mín. rutas   2.40% (203 r) |   61.54 s (límite 60.0)
+  Leuven1       RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.15% (203 r) | mín. rutas   2.15% (203 r) |   61.49 s (límite 60.0) | RCW 48 arr.
+  Leuven1       RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.21% (203 r) | mín. rutas   2.21% (203 r) |   61.46 s (límite 60.0)
+  Leuven1       PyVRP-ILS                  rep 4 | mín. coste   2.65% (203 r) | mín. rutas   2.65% (203 r) |   62.22 s (límite 60.0)
+  Leuven1       CW+PyVRP-ILS               rep 4 | mín. coste   2.43% (203 r) | mín. rutas   2.43% (203 r) |   61.94 s (límite 60.0)
+  Leuven1       RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.18% (203 r) | mín. rutas   2.18% (203 r) |   61.50 s (límite 60.0) | RCW 36 arr.
+  Leuven1       RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.24% (203 r) | mín. rutas   2.24% (203 r) |   61.47 s (límite 60.0)
+  Leuven2       PyVRP-ILS                  rep 0 | mín. coste   4.88% (46 r) | mín. rutas   4.88% (46 r) |   84.22 s (límite 80.0)
+  Leuven2       CW+PyVRP-ILS               rep 0 | mín. coste   5.26% (46 r) | mín. rutas   5.26% (46 r) |   82.73 s (límite 80.0)
+  Leuven2       RCWg200+PyVRP-ILS          rep 0 | mín. coste   5.30% (46 r) | mín. rutas   5.30% (46 r) |   82.60 s (límite 80.0) | RCW 72 arr.
+  Leuven2       RACERg50+PyVRP-ILS         rep 0 | mín. coste   4.29% (46 r) | mín. rutas   4.29% (46 r) |   82.54 s (límite 80.0)
+  Leuven2       PyVRP-ILS                  rep 1 | mín. coste   4.42% (46 r) | mín. rutas   4.42% (46 r) |   84.16 s (límite 80.0)
+  Leuven2       CW+PyVRP-ILS               rep 1 | mín. coste   5.50% (46 r) | mín. rutas   5.50% (46 r) |   82.96 s (límite 80.0)
+  Leuven2       RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.67% (46 r) | mín. rutas   4.67% (46 r) |   82.57 s (límite 80.0) | RCW 72 arr.
+  Leuven2       RACERg50+PyVRP-ILS         rep 1 | mín. coste   4.17% (46 r) | mín. rutas   4.17% (46 r) |   82.52 s (límite 80.0)
+  Leuven2       PyVRP-ILS                  rep 2 | mín. coste   4.37% (46 r) | mín. rutas   4.37% (46 r) |   84.17 s (límite 80.0)
+  Leuven2       CW+PyVRP-ILS               rep 2 | mín. coste   5.73% (46 r) | mín. rutas   5.73% (46 r) |   82.58 s (límite 80.0)
+  Leuven2       RCWg200+PyVRP-ILS          rep 2 | mín. coste   4.53% (46 r) | mín. rutas   4.53% (46 r) |   82.55 s (límite 80.0) | RCW 72 arr.
+  Leuven2       RACERg50+PyVRP-ILS         rep 2 | mín. coste   4.33% (46 r) | mín. rutas   4.33% (46 r) |   82.46 s (límite 80.0)
+  Leuven2       PyVRP-ILS                  rep 3 | mín. coste   4.65% (47 r) | mín. rutas   4.65% (47 r) |   84.25 s (límite 80.0)
+  Leuven2       CW+PyVRP-ILS               rep 3 | mín. coste   5.67% (47 r) | mín. rutas   5.67% (47 r) |   82.90 s (límite 80.0)
+  Leuven2       RCWg200+PyVRP-ILS          rep 3 | mín. coste   5.24% (47 r) | mín. rutas   5.24% (47 r) |   82.53 s (límite 80.0) | RCW 72 arr.
+  Leuven2       RACERg50+PyVRP-ILS         rep 3 | mín. coste   4.27% (46 r) | mín. rutas   4.27% (46 r) |   82.62 s (límite 80.0)
+  Leuven2       PyVRP-ILS                  rep 4 | mín. coste   4.30% (46 r) | mín. rutas   4.30% (46 r) |   84.25 s (límite 80.0)
+  Leuven2       CW+PyVRP-ILS               rep 4 | mín. coste   5.90% (46 r) | mín. rutas   5.90% (46 r) |   82.69 s (límite 80.0)
+  Leuven2       RCWg200+PyVRP-ILS          rep 4 | mín. coste   5.04% (46 r) | mín. rutas   5.04% (46 r) |   82.55 s (límite 80.0) | RCW 72 arr.
+  Leuven2       RACERg50+PyVRP-ILS         rep 4 | mín. coste   4.27% (46 r) | mín. rutas   4.27% (46 r) |   82.48 s (límite 80.0)
+  Antwerp1      PyVRP-ILS                  rep 0 | mín. coste   3.10% (344 r) | mín. rutas   3.10% (344 r) |  127.85 s (límite 120.0)
+  Antwerp1      CW+PyVRP-ILS               rep 0 | mín. coste   2.91% (344 r) | mín. rutas   2.91% (344 r) |  125.80 s (límite 120.0)
+  Antwerp1      RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.64% (343 r) | mín. rutas   2.64% (343 r) |  125.85 s (límite 120.0) | RCW 60 arr.
+  Antwerp1      RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.69% (343 r) | mín. rutas   2.69% (343 r) |  125.74 s (límite 120.0)
+  Antwerp1      PyVRP-ILS                  rep 1 | mín. coste   3.06% (344 r) | mín. rutas   3.06% (344 r) |  127.80 s (límite 120.0)
+  Antwerp1      CW+PyVRP-ILS               rep 1 | mín. coste   2.90% (343 r) | mín. rutas   2.90% (343 r) |  126.28 s (límite 120.0)
+  Antwerp1      RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.58% (343 r) | mín. rutas   2.58% (343 r) |  125.78 s (límite 120.0) | RCW 72 arr.
+  Antwerp1      RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.70% (344 r) | mín. rutas   2.70% (344 r) |  125.76 s (límite 120.0)
+  Antwerp1      PyVRP-ILS                  rep 2 | mín. coste   3.00% (344 r) | mín. rutas   3.00% (344 r) |  127.69 s (límite 120.0)
+  Antwerp1      CW+PyVRP-ILS               rep 2 | mín. coste   2.94% (344 r) | mín. rutas   2.94% (344 r) |  125.98 s (límite 120.0)
+  Antwerp1      RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.66% (343 r) | mín. rutas   2.66% (343 r) |  125.96 s (límite 120.0) | RCW 60 arr.
+  Antwerp1      RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.71% (344 r) | mín. rutas   2.71% (344 r) |  125.78 s (límite 120.0)
+  Antwerp1      PyVRP-ILS                  rep 3 | mín. coste   3.05% (344 r) | mín. rutas   3.05% (344 r) |  127.75 s (límite 120.0)
+  Antwerp1      CW+PyVRP-ILS               rep 3 | mín. coste   2.89% (343 r) | mín. rutas   2.89% (343 r) |  125.93 s (límite 120.0)
+  Antwerp1      RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.56% (343 r) | mín. rutas   2.56% (343 r) |  125.83 s (límite 120.0) | RCW 72 arr.
+  Antwerp1      RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.66% (343 r) | mín. rutas   2.66% (343 r) |  125.78 s (límite 120.0)
+  Antwerp1      PyVRP-ILS                  rep 4 | mín. coste   3.18% (344 r) | mín. rutas   3.18% (344 r) |  127.73 s (límite 120.0)
+  Antwerp1      CW+PyVRP-ILS               rep 4 | mín. coste   2.89% (343 r) | mín. rutas   2.89% (343 r) |  125.86 s (límite 120.0)
+  Antwerp1      RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.68% (344 r) | mín. rutas   2.68% (344 r) |  125.81 s (límite 120.0) | RCW 72 arr.
+  Antwerp1      RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.71% (343 r) | mín. rutas   2.71% (343 r) |  125.82 s (límite 120.0)
+  Antwerp2      PyVRP-ILS                  rep 0 | mín. coste   5.87% (120 r) | mín. rutas   5.87% (120 r) |  151.42 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 0 | mín. coste   7.02% (121 r) | mín. rutas   7.02% (121 r) |  148.75 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 0 | mín. coste   6.37% (121 r) | mín. rutas   6.37% (121 r) |  148.39 s (límite 140.0) | RCW 132 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 0 | mín. coste   5.50% (121 r) | mín. rutas   5.50% (121 r) |  148.55 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 1 | mín. coste   5.90% (121 r) | mín. rutas   5.90% (121 r) |  152.02 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 1 | mín. coste   6.65% (121 r) | mín. rutas   6.65% (121 r) |  148.41 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 1 | mín. coste   6.68% (120 r) | mín. rutas   6.68% (120 r) |  148.42 s (límite 140.0) | RCW 132 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 1 | mín. coste   5.39% (121 r) | mín. rutas   5.39% (121 r) |  148.47 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 2 | mín. coste   5.87% (121 r) | mín. rutas   5.87% (121 r) |  151.98 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 2 | mín. coste   7.15% (120 r) | mín. rutas   7.15% (120 r) |  153.56 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 2 | mín. coste   6.35% (121 r) | mín. rutas   6.35% (121 r) |  160.85 s (límite 140.0) | RCW 120 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 2 | mín. coste   5.38% (120 r) | mín. rutas   5.38% (120 r) |  152.68 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 3 | mín. coste   5.81% (121 r) | mín. rutas   5.81% (121 r) |  155.79 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 3 | mín. coste   6.66% (121 r) | mín. rutas   6.66% (121 r) |  150.07 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 3 | mín. coste   6.51% (121 r) | mín. rutas   6.51% (121 r) |  160.72 s (límite 140.0) | RCW 120 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 3 | mín. coste   5.44% (120 r) | mín. rutas   5.44% (120 r) |  148.41 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 4 | mín. coste   5.88% (121 r) | mín. rutas   5.88% (121 r) |  151.96 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 4 | mín. coste   6.59% (121 r) | mín. rutas   6.59% (121 r) |  148.52 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 4 | mín. coste   6.30% (121 r) | mín. rutas   6.30% (121 r) |  156.22 s (límite 140.0) | RCW 144 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 4 | mín. coste   5.35% (121 r) | mín. rutas   5.35% (121 r) |  152.37 s (límite 140.0)
+Método    PyVRP-ILS  CW+PyVRP-ILS  RCWg200+PyVRP-ILS  RACERg50+PyVRP-ILS
+Leuven1        2.59          2.42               2.19                2.20
+Leuven2        4.53          5.61               4.96                4.26
+Antwerp1       3.08          2.91               2.62                2.69
+Antwerp2       5.87          6.82               6.44                5.41
+Media          4.01          4.44               4.05                3.64
+=== F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 8579 s -> /var/www/html/racer-cvrp/results/F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g
