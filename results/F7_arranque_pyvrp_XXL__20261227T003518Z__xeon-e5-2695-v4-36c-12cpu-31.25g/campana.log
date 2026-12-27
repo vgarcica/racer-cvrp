@@ -91,3 +91,5 @@ Antwerp1       3.08          2.91               2.62                2.69
 Antwerp2       5.87          6.82               6.44                5.41
 Media          4.01          4.44               4.05                3.64
 === F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 8579 s -> /var/www/html/racer-cvrp/results/F7_arranque_pyvrp_XXL__20261227T003518Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en 2b118f4 y subido a GitHub (origin/main). (2026-12-27 02:58:28 UTC) ===
