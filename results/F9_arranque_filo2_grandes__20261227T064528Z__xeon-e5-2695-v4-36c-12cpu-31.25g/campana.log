@@ -1,0 +1,69 @@
+
+=== [Panel HPC] Lanzamiento F9_arranque_filo2_grandes | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=0,2,4,6,8,10,12,14,16,18,30,34 (auto) | semaforo=omitido (tarea 3 s) | host=a483f363fa34 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-27 06:45:28 UTC ===
+
+=== /var/www/html/racer-cvrp/results/F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+  Ghent1        FILO2                      rep 0 | mín. coste   0.53% (485 r) | mín. rutas   0.53% (485 r) |  200.06 s (límite 200.0)
+  Ghent1        RCWg200+FILO2              rep 0 | mín. coste   0.54% (485 r) | mín. rutas   0.54% (485 r) |  199.37 s (límite 200.0) | RCW 264 arr.
+  Ghent1        RACERg50+FILO2             rep 0 | mín. coste   0.56% (485 r) | mín. rutas   0.56% (485 r) |  199.19 s (límite 200.0)
+  Ghent1        FILO2                      rep 1 | mín. coste   0.49% (485 r) | mín. rutas   0.49% (485 r) |  200.05 s (límite 200.0)
+  Ghent1        RCWg200+FILO2              rep 1 | mín. coste   0.45% (485 r) | mín. rutas   0.45% (485 r) |  199.25 s (límite 200.0) | RCW 264 arr.
+  Ghent1        RACERg50+FILO2             rep 1 | mín. coste   0.55% (485 r) | mín. rutas   0.55% (485 r) |  199.31 s (límite 200.0)
+  Ghent1        FILO2                      rep 2 | mín. coste   0.51% (485 r) | mín. rutas   0.51% (485 r) |  200.04 s (límite 200.0)
+  Ghent1        RCWg200+FILO2              rep 2 | mín. coste   0.52% (485 r) | mín. rutas   0.52% (485 r) |  200.14 s (límite 200.0) | RCW 264 arr.
+  Ghent1        RACERg50+FILO2             rep 2 | mín. coste   0.56% (485 r) | mín. rutas   0.56% (485 r) |  199.26 s (límite 200.0)
+  Ghent2        FILO2                      rep 0 | mín. coste   0.90% (110 r) | mín. rutas   0.90% (110 r) |  220.05 s (límite 220.0)
+  Ghent2        RCWg200+FILO2              rep 0 | mín. coste   1.04% (110 r) | mín. rutas   1.04% (110 r) |  219.83 s (límite 220.0) | RCW 216 arr.
+  Ghent2        RACERg50+FILO2             rep 0 | mín. coste   0.92% (110 r) | mín. rutas   0.92% (110 r) |  220.02 s (límite 220.0)
+  Ghent2        FILO2                      rep 1 | mín. coste   1.03% (110 r) | mín. rutas   1.03% (110 r) |  220.05 s (límite 220.0)
+  Ghent2        RCWg200+FILO2              rep 1 | mín. coste   1.39% (110 r) | mín. rutas   1.39% (110 r) |  219.93 s (límite 220.0) | RCW 216 arr.
+  Ghent2        RACERg50+FILO2             rep 1 | mín. coste   0.99% (110 r) | mín. rutas   0.99% (110 r) |  220.07 s (límite 220.0)
+  Ghent2        FILO2                      rep 2 | mín. coste   1.04% (110 r) | mín. rutas   1.04% (110 r) |  220.06 s (límite 220.0)
+  Ghent2        RCWg200+FILO2              rep 2 | mín. coste   1.33% (110 r) | mín. rutas   1.33% (110 r) |  219.68 s (límite 220.0) | RCW 204 arr.
+  Ghent2        RACERg50+FILO2             rep 2 | mín. coste   1.00% (110 r) | mín. rutas   1.00% (110 r) |  219.99 s (límite 220.0)
+  Brussels2     FILO2                      rep 0 | mín. coste   1.14% (182 r) | mín. rutas   1.14% (182 r) |  320.06 s (límite 320.0)
+  Brussels2     RCWg200+FILO2              rep 0 | mín. coste   1.23% (182 r) | mín. rutas   1.23% (182 r) |  320.13 s (límite 320.0) | RCW 444 arr.
+  Brussels2     RACERg50+FILO2             rep 0 | mín. coste   0.97% (183 r) | mín. rutas   0.97% (183 r) |  319.91 s (límite 320.0)
+  Brussels2     FILO2                      rep 1 | mín. coste   1.16% (182 r) | mín. rutas   1.16% (182 r) |  320.06 s (límite 320.0)
+  Brussels2     RCWg200+FILO2              rep 1 | mín. coste   1.32% (182 r) | mín. rutas   1.32% (182 r) |  319.26 s (límite 320.0) | RCW 432 arr.
+  Brussels2     RACERg50+FILO2             rep 1 | mín. coste   1.03% (183 r) | mín. rutas   1.03% (183 r) |  319.37 s (límite 320.0)
+  Brussels2     FILO2                      rep 2 | mín. coste   1.17% (182 r) | mín. rutas   1.17% (182 r) |  320.07 s (límite 320.0)
+  Brussels2     RCWg200+FILO2              rep 2 | mín. coste   1.36% (182 r) | mín. rutas   1.36% (182 r) |  320.13 s (límite 320.0) | RCW 444 arr.
+  Brussels2     RACERg50+FILO2             rep 2 | mín. coste   1.01% (183 r) | mín. rutas   1.01% (183 r) |  319.53 s (límite 320.0)
+  Flanders2     FILO2                      rep 0 | mín. coste   1.01% (256 r) | mín. rutas   1.01% (256 r) |  600.18 s (límite 600.0)
+Traceback (most recent call last):
+  File "/var/www/html/racer-cvrp/scripts/experimento.py", line 71, in main
+    _ejecutar(banco, tipo, c, a, f)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/racer-cvrp/scripts/experimento.py", line 115, in _ejecutar
+    df, dt = banco.experimento_completo(salida=a.salida, reanudar=a.reanudar, **c)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/racer-cvrp/scripts/../src/racer/banco.py", line 499, in experimento_completo
+    r = resolver(m, I, rep, tiempo=T, objetivo=objetivo,
+                 rcw=rcw_para(I, rcw) if m.startswith("RCW") else rcw, mejora=mejora,
+                 max_semillas=max_semillas)
+  File "/var/www/html/racer-cvrp/scripts/../src/racer/resolver.py", line 152, in resolver
+    r = correr(I, rep, tiempo, p["procesos_filo2"], inicial=sc, coste_inicial=cc, t_constructor=tc)
+  File "/var/www/html/racer-cvrp/scripts/../src/racer/filo2_puente.py", line 65, in correr
+    runs = list(ex.map(lambda s: _una(b, vrp, seg, s, inicial, coste_inicial, 3 * seg + 600), sems))
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/var/www/html/racer-cvrp/scripts/../src/racer/filo2_puente.py", line 65, in <lambda>
+    runs = list(ex.map(lambda s: _una(b, vrp, seg, s, inicial, coste_inicial, 3 * seg + 600), sems))
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/racer-cvrp/scripts/../src/racer/filo2_puente.py", line 51, in _una
+    raise RuntimeError(f"FILO2 no ha arrancado desde la solución dada (coste {coste_inicial}, informa "
+                       f"{m.group(1) if m else None}): ¿binario sin el parche?")
+RuntimeError: FILO2 no ha arrancado desde la solución dada (coste 4735657.0, informa 4.73566): ¿binario sin el parche?
+=== F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g: ERROR; se sigue con la siguiente configuración (relanzar con --reanudar).

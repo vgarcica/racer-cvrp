@@ -278,3 +278,5 @@ Antwerp1        0.46           0.50            0.42
 Antwerp2        0.89           0.89            0.83
 Media           1.13           1.11            1.15
 === F8_arranque_filo2__20261227T025829Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 13612 s -> /var/www/html/racer-cvrp/results/F8_arranque_filo2__20261227T025829Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en f2d0cf7 y subido a GitHub (origin/main). (2026-12-27 06:45:27 UTC) ===
