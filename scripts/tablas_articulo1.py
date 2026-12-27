@@ -1,22 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Recalcula las tablas del artículo 1 a partir de los CSV de results/ (sin volver a ejecutar nada).
+"""Recalcula las tablas del artículo 1 a partir de los CSV guardados (sin volver a ejecutar nada).
 
-    python scripts/tablas_articulo1.py [RESULTADOS] [--salida results/tablas_articulo1]
+    python scripts/tablas_articulo1.py [RESULTADOS] [--salida CARPETA] [--tablas T2 T8]
 
-Cada tabla se imprime y se guarda como CSV. Numeración de la versión v8 del manuscrito:
-    T1 tab:equiv       RAC frente a RACER con un hilo (D0b)
-    T2 tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (F1, F2)
-    T3 tab:granular    elección de K (D7a, D6, D6b, D7b)
-    T4 tab:rcwk        mejor de k arranques del RCW en X (D1c)
-    T5 tab:eqtime      igual tiempo de construcción en XXL (D6b)
-    T6 tab:pub         construcción en las XXL belgas: columnas propias (D6, D6b)
-    T7 tab:verypy      constructores clásicos de VeRyPy (V1)
-    T8 tab:warm        arranque en caliente de PyVRP-ILS en X (D4) y XL (F6)
-    T9 tab:engine      mismo motor, distintos constructores (D2, F5, F3, F4)
-    T10 tab:routelen   gap final por longitud de ruta (F5, F3, F4)
-Las pruebas de Wilcoxon son pareadas por instancia × réplica salvo que se diga otra cosa.
-"""
+Cada experimento se busca en RESULTADOS (por defecto results_v090) y, si no está, en results/; las carpetas del servidor,
+que llevan fecha y máquina en el nombre, se encuentran por el principio. Numeración de la versión v3 del manuscrito:
+    T2  tab:equiv       RAC frente a RACER con un hilo (D0b); con 16 hilos, T2b (D0)
+    T3  tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (F1, F2)
+    T3b                 lo mismo con el número de simulaciones, que no depende de la máquina (F2)
+    T4  tab:rcwk        mejor de k arranques de los ahorros aleatorizados en X (D1c); T4b, a igual tiempo que RACER
+    T5  tab:eqtime      igual tiempo de construcción en las belgas (D6b)
+    T6  tab:pub         construcción en las belgas (D6, D6b)
+    T7  tab:verypy      constructores clásicos de VeRyPy (V1)
+    T8  tab:final       solución final con PyVRP (F10, F6, F7) y FILO2 (F8, F9), por solución inicial
+    A1  tab:granular    elección de K (D7a, D6, D6b)
+Wilcoxon por instancia: primero se promedian las réplicas."""
 import argparse
+import glob
+import json
 import os
 import re
 
@@ -24,18 +25,34 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-R = "results"
+R = "results_v090"
 GAP = "Gap (mín. coste)"
 
 
+def carpeta(exp):
+    """Carpeta del experimento, primero en R y después en results/. Si hay campañas del servidor («exp__fecha__máquina»), la
+    última; si no, la del nombre exacto (en results/, las de octubre con la versión 0.8.8)."""
+    for r in dict.fromkeys((R, "results")):
+        c = [d for d in sorted(glob.glob(os.path.join(r, exp + "__*"))) if os.path.exists(os.path.join(d, "ejecuciones.csv"))
+             or os.path.exists(os.path.join(d, "curvas.csv"))]
+        if c:
+            return c[-1]
+        if os.path.isdir(os.path.join(r, exp)):
+            return os.path.join(r, exp)
+    raise FileNotFoundError(exp)
+
+
 def _csv(exp, f="ejecuciones.csv"):
-    return pd.read_csv(os.path.join(R, exp, f))
+    return pd.read_csv(os.path.join(carpeta(exp), f))
 
 
 def _ok(d):
-    """Filas válidas: réplicas numéricas (descarta 'omitido'/'error')."""
+    """Filas válidas: réplicas numéricas y ejecuciones terminadas (descarta 'omitido'/'error')."""
     rep = pd.to_numeric(d["rep"], errors="coerce")
-    return d[rep.notna()].assign(rep=rep[rep.notna()].astype(int))
+    ok = rep.notna()
+    if "Estado" in d:
+        ok &= d["Estado"].astype(str) == "ok"
+    return d[ok].assign(rep=rep[ok].astype(int))
 
 
 def _wil(x):
@@ -59,9 +76,9 @@ def n_por_ruta(inst, n):
     return n / k
 
 
-# ----------------------------------------------------------------------------------------------- T1
-def t1_equiv():
-    d = _ok(_csv("D0b_rac_vs_racer_1hilo"))
+# ----------------------------------------------------------------------------------------------- T2
+def t2_equiv(exp="D0b_rac_vs_racer_1hilo"):
+    d = _ok(_csv(exp))
     t = d.pivot_table(index=["Instancia", "n"], columns="Constructor", values="Tiempo (s)", aggfunc="median") * 1000
     e = d.pivot_table(index=["Instancia", "n"], columns="Constructor", values="Evaluaciones", aggfunc="first")
     out = pd.DataFrame({"RAC (ms)": t["RAC-control"], "RACER (ms)": t["RACER"],
@@ -74,25 +91,29 @@ def t1_equiv():
     return pd.concat([out, pie])
 
 
-# ----------------------------------------------------------------------------------------------- T2
-def t2_complexity():
+# ----------------------------------------------------------------------------------------------- T3
+def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("F2_complejidad_16hilos", "16 hilos"))):
     filas = []
-    for exp, col in (("F1_complejidad_1hilo", "1 hilo"), ("F2_complejidad_16hilos", "16 hilos")):
+    for exp, tit in exps:
         d = _ok(_csv(exp))
         d["L"] = d.Instancia.str.extract(r"-L(\d+)")[0].astype(int)
-        for (c, L), g in d.groupby(["Constructor", "L"]):
-            g = g.groupby("n")["Tiempo (s)"].median()
+        for (c, L), g in d.dropna(subset=[col]).groupby(["Constructor", "L"]):
+            g = g.groupby("n")[col].median()
             g2 = g[g.index >= 1000]
             r = stats.linregress(np.log(g2.index), np.log(g2.values))
             hw = stats.t.ppf(0.975, len(g2) - 2) * r.stderr
-            filas.append(dict(Experimento=col, L=L, Constructor=c, b=r.slope, semianchura=hw, n_max=g.index.max(),
-                              t_nmax=g.iloc[-1]))
+            filas.append({"Experimento": tit, "L": L, "Constructor": c, "b": r.slope, "semianchura": hw,
+                          "n_max": g.index.max(), "en n_max": g.iloc[-1]})
     return pd.DataFrame(filas).pivot_table(index="Constructor", columns=["Experimento", "L"],
-                                            values=["b", "semianchura", "t_nmax", "n_max"]).round(2)
+                                            values=["b", "semianchura", "en n_max", "n_max"]).round(2)
 
 
-# ----------------------------------------------------------------------------------------------- T3
-def t3_granular():
+def t3b_simulaciones():
+    return t3_complexity("Evaluaciones", (("F2_complejidad_16hilos", "simulaciones"),))
+
+
+# ----------------------------------------------------------------------------------------------- A1
+def a1_granular():
     d = _ok(_csv("D7a_granular_K"))
     d["Conjunto"] = np.where(d.Instancia.str.startswith("XL"), "XL",
                              np.where(d.Instancia.str.startswith("X-"), "X", "XXL4"))
@@ -106,10 +127,6 @@ def t3_granular():
     r6.loc["RACERg50"] = [r50["Gap (%)"], r50["Tiempo (s)"]]
     out[("gap", "XXL10")] = r6["gap"]
     out[("tiempo", "XXL10")] = r6["tiempo"]
-    d7 = _ok(_csv("D7b_granular_completo_XL"))
-    f = d7.groupby("Método")[GAP].mean()
-    f.index = [i.split("+")[0] for i in f.index]
-    out[("gap", "XL final (D7b)")] = f
     return out.round(2)
 
 
@@ -120,6 +137,21 @@ def t4_rcwk():
     c = c[c.Arranques.isin(k)]
     return c.groupby(["RCW", "Arranques"]).agg(gap=("Gap mejor (%)", "mean"),
                                                tiempo=("Tiempo estimado (s)", "mean")).unstack(1).round(3)
+
+
+def t4b_eqtime_x():
+    """Ahorros aleatorizados en el tiempo de RACER en cada instancia X (interpolando su curva)."""
+    c, ref = _csv("D1c_rcw_arranques", "curvas.csv"), _csv("D1c_rcw_arranques", "referencias.csv")
+    ref = ref[ref.Constructor == "RACER"].set_index("Instancia")
+    filas = []
+    for (v, i), g in c.groupby(["RCW", "Instancia"]):
+        g = g.groupby("Arranques").agg(gap=("Gap mejor (%)", "mean"), t=("Tiempo estimado (s)", "mean"))
+        t = ref.loc[i, "Tiempo (s)"]
+        filas.append({"RCW": v, "Instancia": i, "RACER": ref.loc[i, "Gap (%)"], "s": t, "gap RCW": np.interp(t, g.t, g.gap),
+                      "k": np.interp(t, g.t, g.index)})
+    f = pd.DataFrame(filas).assign(dif=lambda x: x.RACER - x["gap RCW"])
+    return f.groupby("RCW").agg(RACER=("RACER", "mean"), s=("s", "mean"), RCW=("gap RCW", "mean"), k=("k", "mean"),
+                                mejor=("dif", lambda x: int((x < 0).sum())), p=("dif", _wil))
 
 
 # ----------------------------------------------------------------------------------------------- T5
@@ -162,7 +194,7 @@ def t6_pub():
 
 # ----------------------------------------------------------------------------------------------- T7
 def t7_verypy():
-    d = pd.read_csv(os.path.join(R, "V1_verypy_X", "ejecuciones.csv"))
+    d = _csv("V1_verypy_X")
     d = d[d.Estado == "ok"]
     g = d.groupby(["Instancia", "Método"])[["Gap", "Gap +3opt"]].mean()
     G, G3 = g["Gap"].unstack(), g["Gap +3opt"].unstack()
@@ -182,72 +214,65 @@ def t7_verypy():
 
 
 # ----------------------------------------------------------------------------------------------- T8
-def t8_warm():
-    salida = {}
-    for exp, ref in (("D4_arranque_pyvrp", "RACER+PyVRP-ILS"), ("F6_arranque_pyvrp_XL", "RACERg50+PyVRP-ILS")):
-        d = _ok(_csv(exp))
-        p = d.pivot_table(index=["Instancia", "rep"], columns="Método", values=GAP)
-        filas = []
-        for m in p.columns:
-            x = p[ref] - p[m]
-            gi = x.groupby(level=0).mean()
-            filas.append({"Método": m, "Gap medio": p[m].mean(),
-                          "Instancias con RACER mejor": f"{int((gi < 0).sum())}/{len(gi)}" if m != ref else "",
-                          "Δ RACER − método": x.mean() if m != ref else np.nan,
-                          "p": _wil(x) if m != ref else np.nan})
-        salida[exp] = pd.DataFrame(filas).set_index("Método")
-    return pd.concat(salida)
+BELGAS = tuple(K_XXL)
+INICIAL = {"": "Own", "CW": "CW", "RCW": "Savings", "RCWg200": "Savings", "RACER": "RACER", "RACERg50": "RACER"}
+FINAL = {"PyVRP": ("F10_arranque_pyvrp_X", "F6_arranque_pyvrp_XL", "F7_arranque_pyvrp_XXL"),
+         "FILO2": ("F8_arranque_filo2", "F9_arranque_filo2_grandes", "F9b_arranque_filo2_Flanders2")}
 
 
-# ----------------------------------------------------------------------------------------------- T9
-MOTOR = {"D2_decisivo_X": ("RACER+EP-ILS-RVNDi", "RCW+EP-ILS-RVNDi"),
-         "F5_motor_XL": ("RACERg50+EP-ILS-RVNDi", "RCWg200+EP-ILS-RVNDi"),
-         "F3_motor_XXL": ("RACERg50+EP-ILS-RVNDi", "RCWg200+EP-ILS-RVNDi"),
-         "F4_motor_XXL_grandes": ("RACERg50+EP-ILS-RVNDi", "RCWg200+EP-ILS-RVNDi")}
+def _grupo(i, n):
+    return ("X" if i.startswith("X-") else "XL" if i.startswith("XL-") else
+            "Belgas 3000-7000" if n <= 7000 else "Belgas 10000-30000")
 
 
-def t9_engine():
+def final_por_instancia():
+    """Gap final medio por método de mejora, instancia y solución inicial (los experimentos que falten se saltan)."""
+    partes = []
+    for motor, exps in FINAL.items():
+        for exp in exps:
+            try:
+                d = _ok(_csv(exp))
+                v = json.load(open(os.path.join(carpeta(exp), "meta.json"), encoding="utf-8"))["entorno"].get("racer", "")
+            except FileNotFoundError:
+                print(f"  (falta {exp})")
+                continue
+            if str(v) < "0.9":          # los de octubre (v0.8.8) no son de este artículo
+                print(f"  ({exp}: sólo está el de la versión {v})")
+                continue
+            d["Inicial"] = [INICIAL[m.split("+")[0] if "+" in m else ""] for m in d["Método"]]
+            g = d.pivot_table(index=["Instancia", "n"], columns="Inicial", values=GAP, aggfunc="mean").reset_index()
+            g["Rutas"] = [n / n_por_ruta(i, n) for i, n in zip(g.Instancia, g.n)]
+            partes.append(g.assign(Motor=motor, Grupo=[_grupo(i, n) for i, n in zip(g.Instancia, g.n)]))
+    f = pd.concat(partes, ignore_index=True)      # F9 se cortó en Flanders2: valen los de F9b, que la repite entera
+    f = f.drop_duplicates(["Motor", "Instancia"], keep="last")
+    return f[f["RACER"].notna()].reset_index(drop=True)
+
+
+def t8_final():
+    f = final_por_instancia()
     filas = []
-    for exp, (a, b) in MOTOR.items():
-        d = _ok(_csv(exp))
-        p = d.pivot_table(index=["Instancia", "rep"], columns="Método", values=GAP)
-        fila = {"Experimento": exp, "Instancias": p.index.get_level_values(0).nunique()}
-        for m in p.columns:
-            fila[m.replace("+EP-ILS-RVNDi", "")] = p[m].mean()
-        x = p[a] - p[b]
-        fila["Δ"] = x.mean()
-        fila["p"] = _wil(x)
-        fila["pares RACER mejor"] = f"{int((x < 0).sum())}/{len(x)}"
-        fila["instancias RACER mejor"] = f"{int((x.groupby(level=0).mean() < 0).sum())}/{fila['Instancias']}"
-        filas.append(fila)
-    cols = ["Experimento", "Instancias", "CW", "RCW", "RCWg200", "RACER", "RACERg50", "PyVRP-ILS", "Δ", "p",
-            "pares RACER mejor", "instancias RACER mejor"]
-    out = pd.DataFrame(filas)
-    return out[[c for c in cols if c in out]].set_index("Experimento")
+    for motor, fm in f.groupby("Motor", sort=False):
+        grupos = [(k, g) for k, g in fm.groupby("Grupo", sort=False)] + [("Más de 1000", fm[fm.Grupo != "X"])]
+        for k, g in grupos:
+            fila = {"Motor": motor, "Grupo": k, "Inst.": len(g)}
+            fila.update({c: g[c].mean() for c in ("Own", "CW", "Savings", "RACER") if c in g and g[c].notna().any()})
+            for c in ("Own", "CW", "Savings"):
+                if c in fila:
+                    x = (g.RACER - g[c]).values
+                    fila.update({f"dif {c}": x.mean(), f"mejor {c}": f"{int((x < 0).sum())}/{len(x)}",
+                                 f"p {c}": _wil(x) if len(x) > 5 else np.nan})
+            filas.append(fila)
+    return pd.DataFrame(filas).set_index(["Motor", "Grupo"])
 
 
-# ----------------------------------------------------------------------------------------------- T10
-def t10_routelen(umbral=44):
-    filas = []
-    for exp in ("F5_motor_XL", "F3_motor_XXL", "F4_motor_XXL_grandes"):
-        d = _ok(_csv(exp))
-        d["larga"] = [n_por_ruta(i, n) >= umbral for i, n in zip(d.Instancia, d.n)]
-        a, b = MOTOR[exp]
-        for larga, g in d.groupby("larga"):
-            p = g.pivot_table(index="Instancia", columns="Método", values=GAP, aggfunc="mean")
-            filas.append({"Experimento": exp, "Rutas": "largas" if larga else "cortas", "Instancias": len(p),
-                          "RCWg200": p[b].mean(), "RACERg50": p[a].mean()})
-    return pd.DataFrame(filas).set_index(["Experimento", "Rutas"]).round(2)
-
-
-TABLAS = dict(T1=t1_equiv, T2=t2_complexity, T3=t3_granular, T4=t4_rcwk, T5=t5_eqtime, T6=t6_pub, T7=t7_verypy,
-              T8=t8_warm, T9=t9_engine, T10=t10_routelen)
+TABLAS = dict(T2=t2_equiv, T2b=lambda: t2_equiv("D0_rac_vs_racer"), T3=t3_complexity, T3b=t3b_simulaciones, T4=t4_rcwk,
+              T4b=t4b_eqtime_x, T5=t5_eqtime, T6=t6_pub, T7=t7_verypy, T8=t8_final, A1=a1_granular)
 
 
 def main():
     global R
     ap = argparse.ArgumentParser()
-    ap.add_argument("resultados", nargs="?", default="results")
+    ap.add_argument("resultados", nargs="?", default=R)
     ap.add_argument("--salida", default=None)
     ap.add_argument("--tablas", nargs="*", default=list(TABLAS))
     a = ap.parse_args()
@@ -258,9 +283,9 @@ def main():
     pd.set_option("display.max_columns", 40)
     for k in a.tablas:
         t = TABLAS[k]()
-        print(f"\n=== {k} ({TABLAS[k].__name__}) ===")
+        print(f"\n=== {k} ===")
         print(t.to_string(float_format=lambda v: f"{v:.3g}" if abs(v) < 1e-3 and v != 0 else f"{v:.3f}"))
-        t.to_csv(os.path.join(out, f"{k}_{TABLAS[k].__name__}.csv"))
+        t.to_csv(os.path.join(out, f"{k}.csv"))
     print(f"\n-> {out}")
 
 

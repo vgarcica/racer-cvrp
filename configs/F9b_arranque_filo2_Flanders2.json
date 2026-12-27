@@ -1,0 +1,23 @@
+{
+  "tipo": "completo",
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "replicas": 3,
+  "_comentario": "Termina F9: Flanders2 (30 000 clientes) desde los tres arranques, 3 réplicas. F9 se cortó ahí porque el puente leía mal los costes de más de un millón que escribe FILO2. ~1,7 h.",
+  "instancias": [
+    "Flanders2"
+  ],
+  "metodos": [
+    "FILO2",
+    "RCWg200+FILO2",
+    "RACERg50+FILO2"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "nombre": "F9b_arranque_filo2_Flanders2",
+  "liberar": true
+}

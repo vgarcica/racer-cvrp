@@ -20,7 +20,7 @@ import numpy as np
 from . import config as cfg
 from .instances import check_solution, routes_cost
 
-_INICIAL = re.compile(r"Initial solution: obj = (\d+(?:\.\d+)?)")
+_INICIAL = re.compile(r"Initial solution: obj = ([0-9.]+(?:e[+-]?\d+)?)")   # 6 cifras: desde 10^6, «4.73566e+06»
 
 
 def binario():
@@ -47,7 +47,7 @@ def _una(b, vrp, segundos, semilla, inicial, coste_inicial, limite):
         if p.returncode != 0 or not os.path.isfile(fsol):
             raise RuntimeError(f"FILO2 sin solución (código {p.returncode}): {p.stdout[-800:]}{p.stderr[-800:]}")
         m = _INICIAL.search(p.stdout)
-        if inicial is not None and (m is None or abs(float(m.group(1)) - coste_inicial) > 0.5):
+        if inicial is not None and (m is None or abs(float(m.group(1)) - coste_inicial) > 0.5 + 1e-5 * coste_inicial):
             raise RuntimeError(f"FILO2 no ha arrancado desde la solución dada (coste {coste_inicial}, informa "
                                f"{m.group(1) if m else None}): ¿binario sin el parche?")
         with open(fsol) as fh:
