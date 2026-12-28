@@ -1,0 +1,41 @@
+{
+    "tipo": "constructores",
+    "_comentario": "Complejidad empírica (K = 50, código v0.9.0) con 1 hilo: sintéticas n = 500-8000, rutas de ~20 y ~100. Orden de la tabla: CW, CWg200, RCWg200 (64 arranques), RAC, RACER, RACERg30, RACERg50. t_max 600 s. 3 réplicas (mediana), en el servidor, porque en el portátil la velocidad cambiaba durante la medida. ~3 h.",
+    "instancias": [
+        "S-n500-L20-s0",
+        "S-n500-L100-s0",
+        "S-n1000-L20-s0",
+        "S-n1000-L100-s0",
+        "S-n1500-L20-s0",
+        "S-n1500-L100-s0",
+        "S-n2000-L20-s0",
+        "S-n2000-L100-s0",
+        "S-n3000-L20-s0",
+        "S-n3000-L100-s0",
+        "S-n4000-L20-s0",
+        "S-n4000-L100-s0",
+        "S-n6000-L20-s0",
+        "S-n6000-L100-s0",
+        "S-n8000-L20-s0",
+        "S-n8000-L100-s0"
+    ],
+    "constructores": [
+        "CW",
+        "CWg200",
+        "RCWg200",
+        "RAC-control",
+        "RACER",
+        "RACERg30",
+        "RACERg50"
+    ],
+    "replicas": 3,
+    "replicas_deterministas": 3,
+    "rcw": {
+        "max_arranques": 64
+    },
+    "t_max": 600,
+    "liberar": true,
+    "hilos": 12,
+    "float32": true,
+    "nombre": "F1_complejidad_1hilo__20261228T010720Z__xeon-e5-2695-v4-36c-12cpu-31.25g"
+}

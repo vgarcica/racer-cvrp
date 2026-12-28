@@ -16,3 +16,5 @@ Método     FILO2  RCWg200+FILO2  RACERg50+FILO2
 Flanders2   1.09           1.37            1.01
 Media       1.09           1.37            1.01
 === F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 5859 s -> /var/www/html/racer-cvrp/results/F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en 913e3d3 y subido a GitHub (origin/main). (2026-12-28 01:07:19 UTC) ===
