@@ -488,3 +488,5 @@ S-n12000-L100-s0  15.486   2.577    5.450          NaN  376.565     9.790     9.
 S-n16000-L20-s0   27.907   4.088    8.533          NaN  288.602    34.911    34.235
 S-n16000-L100-s0  28.572   3.729    8.420          NaN  719.693    19.731    20.837
 === F2b_complejidad_12hilos__20261228T203055Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 9412 s -> /var/www/html/racer-cvrp/results/F2b_complejidad_12hilos__20261228T203055Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en e83613b y subido a GitHub (origin/main). (2026-12-28 23:07:51 UTC) ===
