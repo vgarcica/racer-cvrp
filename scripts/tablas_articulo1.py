@@ -243,8 +243,9 @@ def final_por_instancia():
             g = d.pivot_table(index=["Instancia", "n"], columns="Inicial", values=GAP, aggfunc="mean").reset_index()
             g["Rutas"] = [n / n_por_ruta(i, n) for i, n in zip(g.Instancia, g.n)]
             partes.append(g.assign(Motor=motor, Grupo=[_grupo(i, n) for i, n in zip(g.Instancia, g.n)]))
-    f = pd.concat(partes, ignore_index=True)      # F9 se cortó en Flanders2: valen los de F9b, que la repite entera
-    f = f.drop_duplicates(["Motor", "Instancia"], keep="last")
+    f = pd.concat(partes, ignore_index=True)
+    # Flanders2 está en F9 (terminado con --reanudar) y en F9b, que la repite entera. Vale F9, la campaña prevista; F9b, de control
+    f = f.drop_duplicates(["Motor", "Instancia"], keep="first")
     return f[f["RACER"].notna()].reset_index(drop=True)
 
 
