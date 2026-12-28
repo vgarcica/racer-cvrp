@@ -1,0 +1,18 @@
+
+=== [Panel HPC] Lanzamiento F9b_arranque_filo2_Flanders2 | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=0,2,6,8,10,12,14,16,24,26,32,34 (auto) | semaforo=omitido (tarea 3 s) | host=a483f363fa34 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-27 23:29:37 UTC ===
+
+=== /var/www/html/racer-cvrp/results/F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+  Flanders2     FILO2                      rep 0 | mín. coste   1.14% (256 r) | mín. rutas   1.14% (256 r) |  600.09 s (límite 600.0)
+  Flanders2     RCWg200+FILO2              rep 0 | mín. coste   1.32% (256 r) | mín. rutas   1.32% (256 r) |  599.75 s (límite 600.0) | RCW 828 arr.
+  Flanders2     RACERg50+FILO2             rep 0 | mín. coste   0.97% (256 r) | mín. rutas   0.97% (256 r) |  600.24 s (límite 600.0)
+  Flanders2     FILO2                      rep 1 | mín. coste   1.00% (256 r) | mín. rutas   1.00% (256 r) |  600.11 s (límite 600.0)
+  Flanders2     RCWg200+FILO2              rep 1 | mín. coste   1.37% (256 r) | mín. rutas   1.37% (256 r) |  599.78 s (límite 600.0) | RCW 840 arr.
+  Flanders2     RACERg50+FILO2             rep 1 | mín. coste   1.04% (256 r) | mín. rutas   1.04% (256 r) |  600.46 s (límite 600.0)
+  Flanders2     FILO2                      rep 2 | mín. coste   1.12% (256 r) | mín. rutas   1.12% (256 r) |  600.12 s (límite 600.0)
+  Flanders2     RCWg200+FILO2              rep 2 | mín. coste   1.41% (256 r) | mín. rutas   1.41% (256 r) |  600.37 s (límite 600.0) | RCW 840 arr.
+  Flanders2     RACERg50+FILO2             rep 2 | mín. coste   1.03% (256 r) | mín. rutas   1.03% (256 r) |  599.69 s (límite 600.0)
+Método     FILO2  RCWg200+FILO2  RACERg50+FILO2
+Flanders2   1.09           1.37            1.01
+Media       1.09           1.37            1.01
+=== F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 5859 s -> /var/www/html/racer-cvrp/results/F9b_arranque_filo2_Flanders2__20261227T232937Z__xeon-e5-2695-v4-36c-12cpu-31.25g
