@@ -392,3 +392,5 @@ S-n6000-L100-s0  3.285   0.704    2.320      414.105   67.397     2.168     2.38
 S-n8000-L20-s0   6.148   1.340    3.426      801.001   48.601     5.804     5.783
 S-n8000-L100-s0  6.028   1.233    3.490          NaN  147.418     4.002     4.280
 === F1_complejidad_1hilo__20261228T010720Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 5386 s -> /var/www/html/racer-cvrp/results/F1_complejidad_1hilo__20261228T010720Z__xeon-e5-2695-v4-36c-12cpu-31.25g
+
+=== [Panel HPC] Auto-push al terminar la campaña (salida 0): OK — Cambios locales confirmados en a2a8396 y subido a GitHub (origin/main). (2026-12-28 02:37:10 UTC) ===

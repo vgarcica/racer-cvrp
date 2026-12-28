@@ -67,3 +67,23 @@ Traceback (most recent call last):
                        f"{m.group(1) if m else None}): ¿binario sin el parche?")
 RuntimeError: FILO2 no ha arrancado desde la solución dada (coste 4735657.0, informa 4.73566): ¿binario sin el parche?
 === F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g: ERROR; se sigue con la siguiente configuración (relanzar con --reanudar).
+
+=== [Panel HPC] Lanzamiento F9_arranque_filo2_grandes | modo=resume | paralelo=1 | hilos=12 | nucleos=12 | cpus=1,3,11,13,21,23,25,27,29,31,33,35 (auto) | semaforo=omitido (tarea 3 s) | host=a483f363fa34 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-28 07:19:52 UTC ===
+
+=== /var/www/html/racer-cvrp/results/F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+  Flanders2     RCWg200+FILO2              rep 0 | mín. coste   1.30% (257 r) | mín. rutas   1.30% (257 r) |  599.98 s (límite 600.0) | RCW 840 arr.
+  Flanders2     RACERg50+FILO2             rep 0 | mín. coste   0.98% (256 r) | mín. rutas   0.98% (256 r) |  599.60 s (límite 600.0)
+  Flanders2     FILO2                      rep 1 | mín. coste   1.16% (256 r) | mín. rutas   1.16% (256 r) |  600.09 s (límite 600.0)
+  Flanders2     RCWg200+FILO2              rep 1 | mín. coste   1.35% (256 r) | mín. rutas   1.35% (256 r) |  600.14 s (límite 600.0) | RCW 852 arr.
+  Flanders2     RACERg50+FILO2             rep 1 | mín. coste   1.08% (256 r) | mín. rutas   1.08% (256 r) |  600.45 s (límite 600.0)
+  Flanders2     FILO2                      rep 2 | mín. coste   1.12% (256 r) | mín. rutas   1.12% (256 r) |  600.13 s (límite 600.0)
+  Flanders2     RCWg200+FILO2              rep 2 | mín. coste   1.46% (257 r) | mín. rutas   1.46% (257 r) |  600.33 s (límite 600.0) | RCW 852 arr.
+  Flanders2     RACERg50+FILO2             rep 2 | mín. coste   1.05% (256 r) | mín. rutas   1.05% (256 r) |  599.46 s (límite 600.0)
+Método     FILO2  RCWg200+FILO2  RACERg50+FILO2
+Ghent1      0.51           0.51            0.56
+Ghent2      0.99           1.25            0.97
+Brussels2   1.16           1.31            1.00
+Flanders2   1.09           1.37            1.04
+Media       0.94           1.11            0.89
+=== F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 5284 s -> /var/www/html/racer-cvrp/results/F9_arranque_filo2_grandes__20261227T064528Z__xeon-e5-2695-v4-36c-12cpu-31.25g
