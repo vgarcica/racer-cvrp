@@ -1,0 +1,394 @@
+
+=== [Panel HPC] Lanzamiento F1_complejidad_1hilo | modo=fresh | paralelo=1 | hilos=1 | nucleos=1 | cpus=2 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-29 00:51:15 UTC ===
+
+=== /var/www/html/racer-cvrp/results/F1_complejidad_1hilo__20261229T005115Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> F1_complejidad_1hilo__20261229T005115Z__xeon-e5-2695-v4-36c-12cpu-31.25g (constructores)
+[F1_complejidad_1hilo__20261229T005115Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 1 hilos | D float32 | RCW {'max_arranques': 64, 't_s': None, 't_s100': None, 'fraccion': 0.05, 'beta': 0.3, 'lam': (0.1, 2.0), 'mu': (0.0, 1.0), 'nu': (0.0, 1.0), 'semilla': 12345}
+  S-n500-L20-s0: n = 500, D float32 0.00 GB, lectura 0.1 s, memoria pico 0.25 GB
+  S-n500-L20-s0 CW               rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.015 s
+  S-n500-L20-s0 CW               rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.014 s
+  S-n500-L20-s0 CW               rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.014 s
+  S-n500-L20-s0 CWg200           rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.036 s
+  S-n500-L20-s0 CWg200           rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.031 s
+  S-n500-L20-s0 CWg200           rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.031 s
+  S-n500-L20-s0 RCWg200          rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.840 s | 64 arranques
+  S-n500-L20-s0 RCWg200          rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.865 s | 64 arranques
+  S-n500-L20-s0 RCWg200          rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.836 s | 64 arranques
+  S-n500-L20-s0 RAC-control      rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.853 s
+  S-n500-L20-s0 RAC-control      rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.833 s
+  S-n500-L20-s0 RAC-control      rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.815 s
+  S-n500-L20-s0 RACER            rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.105 s
+  S-n500-L20-s0 RACER            rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.107 s
+  S-n500-L20-s0 RACER            rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.105 s
+  S-n500-L20-s0 RACERg30         rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.058 s
+  S-n500-L20-s0 RACERg30         rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.055 s
+  S-n500-L20-s0 RACERg30         rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.056 s
+  S-n500-L20-s0 RACERg50         rep 0 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.062 s
+  S-n500-L20-s0 RACERg50         rep 1 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.062 s
+  S-n500-L20-s0 RACERg50         rep 2 | gap    nan% (25 r) | mín. rutas 25 r    nan% |    0.059 s
+  S-n500-L100-s0: n = 500, D float32 0.00 GB, lectura 0.1 s, memoria pico 0.26 GB
+  S-n500-L100-s0 CW               rep 0 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.014 s
+  S-n500-L100-s0 CW               rep 1 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.012 s
+  S-n500-L100-s0 CW               rep 2 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.013 s
+  S-n500-L100-s0 CWg200           rep 0 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.033 s
+  S-n500-L100-s0 CWg200           rep 1 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.032 s
+  S-n500-L100-s0 CWg200           rep 2 | gap    nan% (5 r) | mín. rutas 5 r    nan% |    0.031 s
+  S-n500-L100-s0 RCWg200          rep 0 | gap    nan% (6 r) | mín. rutas 6 r    nan% |    0.832 s | 64 arranques
+  S-n500-L100-s0 RCWg200          rep 1 | gap    nan% (6 r) | mín. rutas 6 r    nan% |    0.879 s | 64 arranques
+  S-n500-L100-s0 RCWg200          rep 2 | gap    nan% (6 r) | mín. rutas 6 r    nan% |    0.846 s | 64 arranques
+  S-n500-L100-s0 RAC-control      rep 0 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    1.013 s
+  S-n500-L100-s0 RAC-control      rep 1 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    1.008 s
+  S-n500-L100-s0 RAC-control      rep 2 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    1.015 s
+  S-n500-L100-s0 RACER            rep 0 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    0.153 s
+  S-n500-L100-s0 RACER            rep 1 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    0.149 s
+  S-n500-L100-s0 RACER            rep 2 | gap    nan% (7 r) | mín. rutas 5 r    nan% |    0.160 s
+  S-n500-L100-s0 RACERg30         rep 0 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.054 s
+  S-n500-L100-s0 RACERg30         rep 1 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.054 s
+  S-n500-L100-s0 RACERg30         rep 2 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.054 s
+  S-n500-L100-s0 RACERg50         rep 0 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.069 s
+  S-n500-L100-s0 RACERg50         rep 1 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.070 s
+  S-n500-L100-s0 RACERg50         rep 2 | gap    nan% (6 r) | mín. rutas 5 r    nan% |    0.070 s
+  S-n1000-L20-s0: n = 1000, D float32 0.00 GB, lectura 0.1 s, memoria pico 0.30 GB
+  S-n1000-L20-s0 CW               rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.053 s
+  S-n1000-L20-s0 CW               rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.054 s
+  S-n1000-L20-s0 CW               rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.056 s
+  S-n1000-L20-s0 CWg200           rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.073 s
+  S-n1000-L20-s0 CWg200           rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.070 s
+  S-n1000-L20-s0 CWg200           rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.069 s
+  S-n1000-L20-s0 RCWg200          rep 0 | gap    nan% (52 r) | mín. rutas 52 r    nan% |    1.629 s | 64 arranques
+  S-n1000-L20-s0 RCWg200          rep 1 | gap    nan% (52 r) | mín. rutas 52 r    nan% |    1.635 s | 64 arranques
+  S-n1000-L20-s0 RCWg200          rep 2 | gap    nan% (52 r) | mín. rutas 52 r    nan% |    1.612 s | 64 arranques
+  S-n1000-L20-s0 RAC-control      rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    6.184 s
+  S-n1000-L20-s0 RAC-control      rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    6.129 s
+  S-n1000-L20-s0 RAC-control      rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    6.187 s
+  S-n1000-L20-s0 RACER            rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.510 s
+  S-n1000-L20-s0 RACER            rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.518 s
+  S-n1000-L20-s0 RACER            rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.527 s
+  S-n1000-L20-s0 RACERg30         rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.229 s
+  S-n1000-L20-s0 RACERg30         rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.138 s
+  S-n1000-L20-s0 RACERg30         rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.138 s
+  S-n1000-L20-s0 RACERg50         rep 0 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.153 s
+  S-n1000-L20-s0 RACERg50         rep 1 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.153 s
+  S-n1000-L20-s0 RACERg50         rep 2 | gap    nan% (51 r) | mín. rutas 51 r    nan% |    0.155 s
+  S-n1000-L100-s0: n = 1000, D float32 0.00 GB, lectura 0.1 s, memoria pico 0.31 GB
+  S-n1000-L100-s0 CW               rep 0 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.054 s
+  S-n1000-L100-s0 CW               rep 1 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.051 s
+  S-n1000-L100-s0 CW               rep 2 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.051 s
+  S-n1000-L100-s0 CWg200           rep 0 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.068 s
+  S-n1000-L100-s0 CWg200           rep 1 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.067 s
+  S-n1000-L100-s0 CWg200           rep 2 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    0.069 s
+  S-n1000-L100-s0 RCWg200          rep 0 | gap    nan% (10 r) | mín. rutas 10 r    nan% |    1.664 s | 64 arranques
+  S-n1000-L100-s0 RCWg200          rep 1 | gap    nan% (11 r) | mín. rutas 11 r    nan% |    1.776 s | 64 arranques
+  S-n1000-L100-s0 RCWg200          rep 2 | gap    nan% (11 r) | mín. rutas 11 r    nan% |    1.742 s | 64 arranques
+  S-n1000-L100-s0 RAC-control      rep 0 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    7.387 s
+  S-n1000-L100-s0 RAC-control      rep 1 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    7.384 s
+  S-n1000-L100-s0 RAC-control      rep 2 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    7.378 s
+  S-n1000-L100-s0 RACER            rep 0 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.828 s
+  S-n1000-L100-s0 RACER            rep 1 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.826 s
+  S-n1000-L100-s0 RACER            rep 2 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.809 s
+  S-n1000-L100-s0 RACERg30         rep 0 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.145 s
+  S-n1000-L100-s0 RACERg30         rep 1 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.146 s
+  S-n1000-L100-s0 RACERg30         rep 2 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.155 s
+  S-n1000-L100-s0 RACERg50         rep 0 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.196 s
+  S-n1000-L100-s0 RACERg50         rep 1 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.189 s
+  S-n1000-L100-s0 RACERg50         rep 2 | gap    nan% (12 r) | mín. rutas 10 r    nan% |    0.184 s
+  S-n1500-L20-s0: n = 1500, D float32 0.01 GB, lectura 0.2 s, memoria pico 0.34 GB
+  S-n1500-L20-s0 CW               rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.128 s
+  S-n1500-L20-s0 CW               rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.131 s
+  S-n1500-L20-s0 CW               rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.129 s
+  S-n1500-L20-s0 CWg200           rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.113 s
+  S-n1500-L20-s0 CWg200           rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.117 s
+  S-n1500-L20-s0 CWg200           rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.114 s
+  S-n1500-L20-s0 RCWg200          rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    2.465 s | 64 arranques
+  S-n1500-L20-s0 RCWg200          rep 1 | gap    nan% (78 r) | mín. rutas 78 r    nan% |    2.474 s | 64 arranques
+  S-n1500-L20-s0 RCWg200          rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    2.740 s | 64 arranques
+  S-n1500-L20-s0 RAC-control      rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |   20.390 s
+  S-n1500-L20-s0 RAC-control      rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |   19.045 s
+  S-n1500-L20-s0 RAC-control      rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |   19.176 s
+  S-n1500-L20-s0 RACER            rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    1.194 s
+  S-n1500-L20-s0 RACER            rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    1.187 s
+  S-n1500-L20-s0 RACER            rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    1.215 s
+  S-n1500-L20-s0 RACERg30         rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.286 s
+  S-n1500-L20-s0 RACERg30         rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.286 s
+  S-n1500-L20-s0 RACERg30         rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.271 s
+  S-n1500-L20-s0 RACERg50         rep 0 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.297 s
+  S-n1500-L20-s0 RACERg50         rep 1 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.304 s
+  S-n1500-L20-s0 RACERg50         rep 2 | gap    nan% (77 r) | mín. rutas 77 r    nan% |    0.298 s
+  S-n1500-L100-s0: n = 1500, D float32 0.01 GB, lectura 0.2 s, memoria pico 0.35 GB
+  S-n1500-L100-s0 CW               rep 0 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.140 s
+  S-n1500-L100-s0 CW               rep 1 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.129 s
+  S-n1500-L100-s0 CW               rep 2 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.131 s
+  S-n1500-L100-s0 CWg200           rep 0 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.113 s
+  S-n1500-L100-s0 CWg200           rep 1 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.120 s
+  S-n1500-L100-s0 CWg200           rep 2 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    0.117 s
+  S-n1500-L100-s0 RCWg200          rep 0 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    2.594 s | 64 arranques
+  S-n1500-L100-s0 RCWg200          rep 1 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    2.595 s | 64 arranques
+  S-n1500-L100-s0 RCWg200          rep 2 | gap    nan% (16 r) | mín. rutas 16 r    nan% |    2.607 s | 64 arranques
+  S-n1500-L100-s0 RAC-control      rep 0 | gap    nan% (17 r) | mín. rutas 16 r    nan% |   27.388 s
+  S-n1500-L100-s0 RAC-control      rep 1 | gap    nan% (17 r) | mín. rutas 16 r    nan% |   25.818 s
+  S-n1500-L100-s0 RAC-control      rep 2 | gap    nan% (17 r) | mín. rutas 16 r    nan% |   25.549 s
+  S-n1500-L100-s0 RACER            rep 0 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    2.361 s
+  S-n1500-L100-s0 RACER            rep 1 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    2.344 s
+  S-n1500-L100-s0 RACER            rep 2 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    2.337 s
+  S-n1500-L100-s0 RACERg30         rep 0 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.285 s
+  S-n1500-L100-s0 RACERg30         rep 1 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.291 s
+  S-n1500-L100-s0 RACERg30         rep 2 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.289 s
+  S-n1500-L100-s0 RACERg50         rep 0 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.351 s
+  S-n1500-L100-s0 RACERg50         rep 1 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.348 s
+  S-n1500-L100-s0 RACERg50         rep 2 | gap    nan% (17 r) | mín. rutas 16 r    nan% |    0.351 s
+  S-n2000-L20-s0: n = 2000, D float32 0.01 GB, lectura 0.3 s, memoria pico 0.38 GB
+  S-n2000-L20-s0 CW               rep 0 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.268 s
+  S-n2000-L20-s0 CW               rep 1 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.264 s
+  S-n2000-L20-s0 CW               rep 2 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.278 s
+  S-n2000-L20-s0 CWg200           rep 0 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.169 s
+  S-n2000-L20-s0 CWg200           rep 1 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.158 s
+  S-n2000-L20-s0 CWg200           rep 2 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.171 s
+  S-n2000-L20-s0 RCWg200          rep 0 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    3.403 s | 64 arranques
+  S-n2000-L20-s0 RCWg200          rep 1 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    3.369 s | 64 arranques
+  S-n2000-L20-s0 RCWg200          rep 2 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    3.394 s | 64 arranques
+  S-n2000-L20-s0 RAC-control      rep 0 | gap    nan% (101 r) | mín. rutas 100 r    nan% |   50.392 s
+  S-n2000-L20-s0 RAC-control      rep 1 | gap    nan% (101 r) | mín. rutas 100 r    nan% |   49.853 s
+  S-n2000-L20-s0 RAC-control      rep 2 | gap    nan% (101 r) | mín. rutas 100 r    nan% |   48.397 s
+  S-n2000-L20-s0 RACER            rep 0 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    2.702 s
+  S-n2000-L20-s0 RACER            rep 1 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    2.701 s
+  S-n2000-L20-s0 RACER            rep 2 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    2.639 s
+  S-n2000-L20-s0 RACERg30         rep 0 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.505 s
+  S-n2000-L20-s0 RACERg30         rep 1 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.481 s
+  S-n2000-L20-s0 RACERg30         rep 2 | gap    nan% (101 r) | mín. rutas 101 r    nan% |    0.483 s
+  S-n2000-L20-s0 RACERg50         rep 0 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    0.534 s
+  S-n2000-L20-s0 RACERg50         rep 1 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    0.543 s
+  S-n2000-L20-s0 RACERg50         rep 2 | gap    nan% (101 r) | mín. rutas 100 r    nan% |    0.538 s
+  S-n2000-L100-s0: n = 2000, D float32 0.01 GB, lectura 0.3 s, memoria pico 0.39 GB
+  S-n2000-L100-s0 CW               rep 0 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.266 s
+  S-n2000-L100-s0 CW               rep 1 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.258 s
+  S-n2000-L100-s0 CW               rep 2 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.252 s
+  S-n2000-L100-s0 CWg200           rep 0 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.157 s
+  S-n2000-L100-s0 CWg200           rep 1 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.154 s
+  S-n2000-L100-s0 CWg200           rep 2 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    0.157 s
+  S-n2000-L100-s0 RCWg200          rep 0 | gap    nan% (20 r) | mín. rutas 20 r    nan% |    3.547 s | 64 arranques
+  S-n2000-L100-s0 RCWg200          rep 1 | gap    nan% (20 r) | mín. rutas 20 r    nan% |    3.642 s | 64 arranques
+  S-n2000-L100-s0 RCWg200          rep 2 | gap    nan% (21 r) | mín. rutas 21 r    nan% |    3.546 s | 64 arranques
+  S-n2000-L100-s0 RAC-control      rep 0 | gap    nan% (22 r) | mín. rutas 20 r    nan% |   67.431 s
+  S-n2000-L100-s0 RAC-control      rep 1 | gap    nan% (22 r) | mín. rutas 20 r    nan% |   68.265 s
+  S-n2000-L100-s0 RAC-control      rep 2 | gap    nan% (22 r) | mín. rutas 20 r    nan% |   66.736 s
+  S-n2000-L100-s0 RACER            rep 0 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    5.012 s
+  S-n2000-L100-s0 RACER            rep 1 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    5.068 s
+  S-n2000-L100-s0 RACER            rep 2 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    5.039 s
+  S-n2000-L100-s0 RACERg30         rep 0 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    0.498 s
+  S-n2000-L100-s0 RACERg30         rep 1 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    0.511 s
+  S-n2000-L100-s0 RACERg30         rep 2 | gap    nan% (22 r) | mín. rutas 20 r    nan% |    0.489 s
+  S-n2000-L100-s0 RACERg50         rep 0 | gap    nan% (21 r) | mín. rutas 20 r    nan% |    0.602 s
+  S-n2000-L100-s0 RACERg50         rep 1 | gap    nan% (21 r) | mín. rutas 20 r    nan% |    0.619 s
+  S-n2000-L100-s0 RACERg50         rep 2 | gap    nan% (21 r) | mín. rutas 20 r    nan% |    0.616 s
+  S-n3000-L20-s0: n = 3000, D float32 0.03 GB, lectura 0.5 s, memoria pico 0.49 GB
+  S-n3000-L20-s0 CW               rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.703 s
+  S-n3000-L20-s0 CW               rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.703 s
+  S-n3000-L20-s0 CW               rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.707 s
+  S-n3000-L20-s0 CWg200           rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.261 s
+  S-n3000-L20-s0 CWg200           rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.258 s
+  S-n3000-L20-s0 CWg200           rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    0.255 s
+  S-n3000-L20-s0 RCWg200          rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    5.249 s | 64 arranques
+  S-n3000-L20-s0 RCWg200          rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    5.234 s | 64 arranques
+  S-n3000-L20-s0 RCWg200          rep 2 | gap    nan% (151 r) | mín. rutas 151 r    nan% |    5.200 s | 64 arranques
+  S-n3000-L20-s0 RAC-control      rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |  213.726 s
+  S-n3000-L20-s0 RAC-control      rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |  212.770 s
+  S-n3000-L20-s0 RAC-control      rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |  211.675 s
+  S-n3000-L20-s0 RACER            rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    9.692 s
+  S-n3000-L20-s0 RACER            rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    9.163 s
+  S-n3000-L20-s0 RACER            rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    8.623 s
+  S-n3000-L20-s0 RACERg30         rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.176 s
+  S-n3000-L20-s0 RACERg30         rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.228 s
+  S-n3000-L20-s0 RACERg30         rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.207 s
+  S-n3000-L20-s0 RACERg50         rep 0 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.211 s
+  S-n3000-L20-s0 RACERg50         rep 1 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.216 s
+  S-n3000-L20-s0 RACERg50         rep 2 | gap    nan% (150 r) | mín. rutas 150 r    nan% |    1.225 s
+  S-n3000-L100-s0: n = 3000, D float32 0.03 GB, lectura 0.5 s, memoria pico 0.54 GB
+  S-n3000-L100-s0 CW               rep 0 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.709 s
+  S-n3000-L100-s0 CW               rep 1 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.703 s
+  S-n3000-L100-s0 CW               rep 2 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.700 s
+  S-n3000-L100-s0 CWg200           rep 0 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.256 s
+  S-n3000-L100-s0 CWg200           rep 1 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.253 s
+  S-n3000-L100-s0 CWg200           rep 2 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    0.250 s
+  S-n3000-L100-s0 RCWg200          rep 0 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    5.409 s | 64 arranques
+  S-n3000-L100-s0 RCWg200          rep 1 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    5.394 s | 64 arranques
+  S-n3000-L100-s0 RCWg200          rep 2 | gap    nan% (31 r) | mín. rutas 31 r    nan% |    5.428 s | 64 arranques
+  S-n3000-L100-s0 RAC-control      rep 0 | gap    nan% (31 r) | mín. rutas 30 r    nan% |  286.925 s
+  S-n3000-L100-s0 RAC-control      rep 1 | gap    nan% (31 r) | mín. rutas 30 r    nan% |  290.702 s
+  S-n3000-L100-s0 RAC-control      rep 2 | gap    nan% (31 r) | mín. rutas 30 r    nan% |  288.799 s
+  S-n3000-L100-s0 RACER            rep 0 | gap    nan% (31 r) | mín. rutas 30 r    nan% |   16.499 s
+  S-n3000-L100-s0 RACER            rep 1 | gap    nan% (31 r) | mín. rutas 30 r    nan% |   16.555 s
+  S-n3000-L100-s0 RACER            rep 2 | gap    nan% (31 r) | mín. rutas 30 r    nan% |   18.107 s
+  S-n3000-L100-s0 RACERg30         rep 0 | gap    nan% (31 r) | mín. rutas 30 r    nan% |    1.089 s
+  S-n3000-L100-s0 RACERg30         rep 1 | gap    nan% (31 r) | mín. rutas 30 r    nan% |    1.106 s
+  S-n3000-L100-s0 RACERg30         rep 2 | gap    nan% (31 r) | mín. rutas 30 r    nan% |    1.045 s
+  S-n3000-L100-s0 RACERg50         rep 0 | gap    nan% (32 r) | mín. rutas 30 r    nan% |    1.236 s
+  S-n3000-L100-s0 RACERg50         rep 1 | gap    nan% (32 r) | mín. rutas 30 r    nan% |    1.253 s
+  S-n3000-L100-s0 RACERg50         rep 2 | gap    nan% (32 r) | mín. rutas 30 r    nan% |    1.232 s
+  S-n4000-L20-s0: n = 4000, D float32 0.06 GB, lectura 0.9 s, memoria pico 0.60 GB
+  S-n4000-L20-s0 CW               rep 0 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    1.353 s
+  S-n4000-L20-s0 CW               rep 1 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    1.371 s
+  S-n4000-L20-s0 CW               rep 2 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    1.351 s
+  S-n4000-L20-s0 CWg200           rep 0 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    0.388 s
+  S-n4000-L20-s0 CWg200           rep 1 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    0.416 s
+  S-n4000-L20-s0 CWg200           rep 2 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    0.390 s
+  S-n4000-L20-s0 RCWg200          rep 0 | gap    nan% (203 r) | mín. rutas 203 r    nan% |    7.353 s | 64 arranques
+  S-n4000-L20-s0 RCWg200          rep 1 | gap    nan% (203 r) | mín. rutas 203 r    nan% |    7.336 s | 64 arranques
+  S-n4000-L20-s0 RCWg200          rep 2 | gap    nan% (204 r) | mín. rutas 204 r    nan% |    7.276 s | 64 arranques
+  S-n4000-L20-s0 RAC-control      rep 0 | gap    nan% (202 r) | mín. rutas 202 r    nan% |  614.213 s
+  S-n4000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n4000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n4000-L20-s0 RACER            rep 0 | gap    nan% (202 r) | mín. rutas 202 r    nan% |   21.355 s
+  S-n4000-L20-s0 RACER            rep 1 | gap    nan% (202 r) | mín. rutas 202 r    nan% |   20.523 s
+  S-n4000-L20-s0 RACER            rep 2 | gap    nan% (202 r) | mín. rutas 202 r    nan% |   22.264 s
+  S-n4000-L20-s0 RACERg30         rep 0 | gap    nan% (203 r) | mín. rutas 202 r    nan% |    2.501 s
+  S-n4000-L20-s0 RACERg30         rep 1 | gap    nan% (203 r) | mín. rutas 202 r    nan% |    2.583 s
+  S-n4000-L20-s0 RACERg30         rep 2 | gap    nan% (203 r) | mín. rutas 202 r    nan% |    2.463 s
+  S-n4000-L20-s0 RACERg50         rep 0 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    2.474 s
+  S-n4000-L20-s0 RACERg50         rep 1 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    2.526 s
+  S-n4000-L20-s0 RACERg50         rep 2 | gap    nan% (202 r) | mín. rutas 202 r    nan% |    2.563 s
+  S-n4000-L100-s0: n = 4000, D float32 0.06 GB, lectura 0.9 s, memoria pico 0.63 GB
+  S-n4000-L100-s0 CW               rep 0 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    1.333 s
+  S-n4000-L100-s0 CW               rep 1 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    1.318 s
+  S-n4000-L100-s0 CW               rep 2 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    1.318 s
+  S-n4000-L100-s0 CWg200           rep 0 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    0.380 s
+  S-n4000-L100-s0 CWg200           rep 1 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    0.383 s
+  S-n4000-L100-s0 CWg200           rep 2 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    0.376 s
+  S-n4000-L100-s0 RCWg200          rep 0 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    7.702 s | 64 arranques
+  S-n4000-L100-s0 RCWg200          rep 1 | gap    nan% (41 r) | mín. rutas 41 r    nan% |    7.794 s | 64 arranques
+  S-n4000-L100-s0 RCWg200          rep 2 | gap    nan% (42 r) | mín. rutas 42 r    nan% |    7.545 s | 64 arranques
+  S-n4000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n4000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n4000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n4000-L100-s0 RACER            rep 0 | gap    nan% (42 r) | mín. rutas 40 r    nan% |   42.692 s
+  S-n4000-L100-s0 RACER            rep 1 | gap    nan% (42 r) | mín. rutas 40 r    nan% |   41.054 s
+  S-n4000-L100-s0 RACER            rep 2 | gap    nan% (42 r) | mín. rutas 40 r    nan% |   42.928 s
+  S-n4000-L100-s0 RACERg30         rep 0 | gap    nan% (42 r) | mín. rutas 40 r    nan% |    1.716 s
+  S-n4000-L100-s0 RACERg30         rep 1 | gap    nan% (42 r) | mín. rutas 40 r    nan% |    1.710 s
+  S-n4000-L100-s0 RACERg30         rep 2 | gap    nan% (42 r) | mín. rutas 40 r    nan% |    1.734 s
+  S-n4000-L100-s0 RACERg50         rep 0 | gap    nan% (41 r) | mín. rutas 40 r    nan% |    2.124 s
+  S-n4000-L100-s0 RACERg50         rep 1 | gap    nan% (41 r) | mín. rutas 40 r    nan% |    2.135 s
+  S-n4000-L100-s0 RACERg50         rep 2 | gap    nan% (41 r) | mín. rutas 40 r    nan% |    2.011 s
+  S-n6000-L20-s0: n = 6000, D float32 0.13 GB, lectura 2.1 s, memoria pico 0.74 GB
+  S-n6000-L20-s0 CW               rep 0 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    3.401 s
+  S-n6000-L20-s0 CW               rep 1 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    3.461 s
+  S-n6000-L20-s0 CW               rep 2 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    3.378 s
+  S-n6000-L20-s0 CWg200           rep 0 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    0.797 s
+  S-n6000-L20-s0 CWg200           rep 1 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    0.716 s
+  S-n6000-L20-s0 CWg200           rep 2 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    0.717 s
+  S-n6000-L20-s0 RCWg200          rep 0 | gap    nan% (303 r) | mín. rutas 303 r    nan% |   12.032 s | 64 arranques
+  S-n6000-L20-s0 RCWg200          rep 1 | gap    nan% (301 r) | mín. rutas 301 r    nan% |   11.885 s | 64 arranques
+  S-n6000-L20-s0 RCWg200          rep 2 | gap    nan% (301 r) | mín. rutas 301 r    nan% |   11.956 s | 64 arranques
+  S-n6000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L20-s0 RACER            rep 0 | gap    nan% (301 r) | mín. rutas 300 r    nan% |   71.496 s
+  S-n6000-L20-s0 RACER            rep 1 | gap    nan% (301 r) | mín. rutas 300 r    nan% |   70.984 s
+  S-n6000-L20-s0 RACER            rep 2 | gap    nan% (301 r) | mín. rutas 300 r    nan% |   71.221 s
+  S-n6000-L20-s0 RACERg30         rep 0 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.764 s
+  S-n6000-L20-s0 RACERg30         rep 1 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.755 s
+  S-n6000-L20-s0 RACERg30         rep 2 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.762 s
+  S-n6000-L20-s0 RACERg50         rep 0 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.503 s
+  S-n6000-L20-s0 RACERg50         rep 1 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.482 s
+  S-n6000-L20-s0 RACERg50         rep 2 | gap    nan% (301 r) | mín. rutas 301 r    nan% |    7.540 s
+  S-n6000-L100-s0: n = 6000, D float32 0.13 GB, lectura 2.1 s, memoria pico 1.06 GB
+  S-n6000-L100-s0 CW               rep 0 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    3.358 s
+  S-n6000-L100-s0 CW               rep 1 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    3.433 s
+  S-n6000-L100-s0 CW               rep 2 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    3.278 s
+  S-n6000-L100-s0 CWg200           rep 0 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    0.739 s
+  S-n6000-L100-s0 CWg200           rep 1 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    0.941 s
+  S-n6000-L100-s0 CWg200           rep 2 | gap    nan% (60 r) | mín. rutas 60 r    nan% |    0.829 s
+  S-n6000-L100-s0 RCWg200          rep 0 | gap    nan% (61 r) | mín. rutas 61 r    nan% |   13.013 s | 64 arranques
+  S-n6000-L100-s0 RCWg200          rep 1 | gap    nan% (61 r) | mín. rutas 61 r    nan% |   12.321 s | 64 arranques
+  S-n6000-L100-s0 RCWg200          rep 2 | gap    nan% (61 r) | mín. rutas 61 r    nan% |   12.181 s | 64 arranques
+  S-n6000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n6000-L100-s0 RACER            rep 0 | gap    nan% (62 r) | mín. rutas 60 r    nan% |  125.906 s
+  S-n6000-L100-s0 RACER            rep 1 | gap    nan% (62 r) | mín. rutas 60 r    nan% |  127.122 s
+  S-n6000-L100-s0 RACER            rep 2 | gap    nan% (62 r) | mín. rutas 60 r    nan% |  125.019 s
+  S-n6000-L100-s0 RACERg30         rep 0 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.032 s
+  S-n6000-L100-s0 RACERg30         rep 1 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.006 s
+  S-n6000-L100-s0 RACERg30         rep 2 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.007 s
+  S-n6000-L100-s0 RACERg50         rep 0 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.660 s
+  S-n6000-L100-s0 RACERg50         rep 1 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.511 s
+  S-n6000-L100-s0 RACERg50         rep 2 | gap    nan% (62 r) | mín. rutas 60 r    nan% |    4.488 s
+  S-n8000-L20-s0: n = 8000, D float32 0.24 GB, lectura 4.0 s, memoria pico 1.12 GB
+  S-n8000-L20-s0 CW               rep 0 | gap    nan% (403 r) | mín. rutas 403 r    nan% |    6.511 s
+  S-n8000-L20-s0 CW               rep 1 | gap    nan% (403 r) | mín. rutas 403 r    nan% |    6.249 s
+  S-n8000-L20-s0 CW               rep 2 | gap    nan% (403 r) | mín. rutas 403 r    nan% |    6.269 s
+  S-n8000-L20-s0 CWg200           rep 0 | gap    nan% (404 r) | mín. rutas 404 r    nan% |    1.350 s
+  S-n8000-L20-s0 CWg200           rep 1 | gap    nan% (404 r) | mín. rutas 404 r    nan% |    1.060 s
+  S-n8000-L20-s0 CWg200           rep 2 | gap    nan% (404 r) | mín. rutas 404 r    nan% |    1.344 s
+  S-n8000-L20-s0 RCWg200          rep 0 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   16.301 s | 64 arranques
+  S-n8000-L20-s0 RCWg200          rep 1 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   16.399 s | 64 arranques
+  S-n8000-L20-s0 RCWg200          rep 2 | gap    nan% (405 r) | mín. rutas 405 r    nan% |   16.507 s | 64 arranques
+  S-n8000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L20-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L20-s0 RACER            rep 0 | gap    nan% (403 r) | mín. rutas 403 r    nan% |  161.432 s
+  S-n8000-L20-s0 RACER            rep 1 | gap    nan% (403 r) | mín. rutas 403 r    nan% |  161.263 s
+  S-n8000-L20-s0 RACER            rep 2 | gap    nan% (403 r) | mín. rutas 403 r    nan% |  160.989 s
+  S-n8000-L20-s0 RACERg30         rep 0 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   18.607 s
+  S-n8000-L20-s0 RACERg30         rep 1 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   18.605 s
+  S-n8000-L20-s0 RACERg30         rep 2 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   19.088 s
+  S-n8000-L20-s0 RACERg50         rep 0 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   18.938 s
+  S-n8000-L20-s0 RACERg50         rep 1 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   18.041 s
+  S-n8000-L20-s0 RACERg50         rep 2 | gap    nan% (404 r) | mín. rutas 404 r    nan% |   18.173 s
+  S-n8000-L100-s0: n = 8000, D float32 0.24 GB, lectura 3.7 s, memoria pico 1.69 GB
+  S-n8000-L100-s0 CW               rep 0 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    6.183 s
+  S-n8000-L100-s0 CW               rep 1 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    6.309 s
+  S-n8000-L100-s0 CW               rep 2 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    6.294 s
+  S-n8000-L100-s0 CWg200           rep 0 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    1.322 s
+  S-n8000-L100-s0 CWg200           rep 1 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    1.165 s
+  S-n8000-L100-s0 CWg200           rep 2 | gap    nan% (81 r) | mín. rutas 81 r    nan% |    1.302 s
+  S-n8000-L100-s0 RCWg200          rep 0 | gap    nan% (82 r) | mín. rutas 82 r    nan% |   18.328 s | 64 arranques
+  S-n8000-L100-s0 RCWg200          rep 1 | gap    nan% (81 r) | mín. rutas 81 r    nan% |   17.205 s | 64 arranques
+  S-n8000-L100-s0 RCWg200          rep 2 | gap    nan% (81 r) | mín. rutas 81 r    nan% |   17.133 s | 64 arranques
+  S-n8000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L100-s0 RAC-control      omitido: 614 s > t_max en S-n4000-L20-s0
+  S-n8000-L100-s0 RACER            rep 0 | gap    nan% (82 r) | mín. rutas 81 r    nan% |  258.595 s
+  S-n8000-L100-s0 RACER            rep 1 | gap    nan% (82 r) | mín. rutas 81 r    nan% |  265.162 s
+  S-n8000-L100-s0 RACER            rep 2 | gap    nan% (82 r) | mín. rutas 81 r    nan% |  256.301 s
+  S-n8000-L100-s0 RACERg30         rep 0 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    7.724 s
+  S-n8000-L100-s0 RACERg30         rep 1 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    7.531 s
+  S-n8000-L100-s0 RACERg30         rep 2 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    7.464 s
+  S-n8000-L100-s0 RACERg50         rep 0 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    8.494 s
+  S-n8000-L100-s0 RACERg50         rep 1 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    8.405 s
+  S-n8000-L100-s0 RACERg50         rep 2 | gap    nan% (83 r) | mín. rutas 81 r    nan% |    8.398 s
+Constructor      CW  CWg200  RCWg200  RAC-control  RACER  RACERg30  RACERg50
+S-n500-L20-s0   NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n500-L100-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n1000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n1000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n1500-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n1500-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n2000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n2000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n3000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n3000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n4000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n4000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n6000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n6000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n8000-L20-s0  NaN     NaN      NaN          NaN    NaN       NaN       NaN
+S-n8000-L100-s0 NaN     NaN      NaN          NaN    NaN       NaN       NaN
+Media           NaN     NaN      NaN          NaN    NaN       NaN       NaN
+Constructor         CW  CWg200  RCWg200  RAC-control    RACER  RACERg30  RACERg50
+Instancia                                                                        
+S-n500-L20-s0    0.014   0.033    0.847        0.833    0.106     0.056     0.061
+S-n500-L100-s0   0.013   0.032    0.852        1.012    0.154     0.054     0.070
+S-n1000-L20-s0   0.054   0.070    1.625        6.167    0.518     0.169     0.154
+S-n1000-L100-s0  0.052   0.068    1.727        7.383    0.821     0.149     0.190
+S-n1500-L20-s0   0.130   0.115    2.560       19.537    1.199     0.281     0.300
+S-n1500-L100-s0  0.134   0.117    2.599       26.252    2.347     0.288     0.350
+S-n2000-L20-s0   0.270   0.166    3.389       49.547    2.680     0.489     0.538
+S-n2000-L100-s0  0.259   0.156    3.578       67.478    5.040     0.499     0.612
+S-n3000-L20-s0   0.704   0.258    5.228      212.724    9.159     1.204     1.217
+S-n3000-L100-s0  0.704   0.253    5.410      288.809   17.054     1.080     1.240
+S-n4000-L20-s0   1.358   0.398    7.321      614.213   21.381     2.516     2.521
+S-n4000-L100-s0  1.323   0.380    7.681          NaN   42.225     1.720     2.090
+S-n6000-L20-s0   3.413   0.743   11.958          NaN   71.234     7.760     7.508
+S-n6000-L100-s0  3.356   0.836   12.505          NaN  126.016     4.015     4.553
+S-n8000-L20-s0   6.343   1.252   16.402          NaN  161.228    18.767    18.384
+S-n8000-L100-s0  6.262   1.263   17.555          NaN  260.020     7.573     8.433
+=== F1_complejidad_1hilo__20261229T005115Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 5521 s -> /var/www/html/racer-cvrp/results/F1_complejidad_1hilo__20261229T005115Z__xeon-e5-2695-v4-36c-12cpu-31.25g
