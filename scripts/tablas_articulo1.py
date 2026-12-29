@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Recalcula las tablas del artículo 1 a partir de los CSV guardados (sin volver a ejecutar nada).
+"""Recalcula las tablas del artículo a partir de los CSV guardados (sin volver a ejecutar nada).
 
-    python scripts/tablas_articulo1.py [RESULTADOS] [--salida CARPETA] [--tablas T2 T8]
+    python scripts/tablas_articulo1.py [--salida CARPETA] [--tablas T2 T8]
 
-Cada experimento se busca en RESULTADOS (por defecto results_v090) y, si no está, en results/; las carpetas del servidor,
-que llevan fecha y máquina en el nombre, se encuentran por el principio. Numeración de la versión v3 del manuscrito:
-    T2  tab:equiv       RAC frente a RACER con un hilo (D0b); con 16 hilos, T2b (D0)
-    T3  tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (F1 y F2b, servidor)
-    T3b                 lo mismo con el número de simulaciones, que no depende de la máquina (F2b)
-    T4  tab:rcwk        mejor de k arranques de los ahorros aleatorizados en X (D1c); T4b, a igual tiempo que RACER
-    T5  tab:eqtime      igual tiempo de construcción en las belgas (D6b)
-    T6  tab:pub         construcción en las belgas (D6, D6b)
-    T7  tab:verypy      constructores clásicos de VeRyPy (V1)
-    T8  tab:final       solución final con PyVRP (F10, F6, F7) y FILO2 (F8, F9), por solución inicial
-    A1  tab:granular    elección de K (D7a, D6, D6b)
-Wilcoxon por instancia: primero se promedian las réplicas."""
+Cada tabla lee la carpeta de results/ que se llama como su experimento de configs/:
+    T2  tab:equiv       RAC frente a RACER con un hilo (rac_racer_X_1h); con 12 hilos, T2b (rac_racer_X_12h)
+    T3  tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (complejidad_1h y complejidad_12h)
+    T3b                 lo mismo con el número de simulaciones, que no depende de la máquina
+    T4  tab:rcwk        mejor de k arranques de los ahorros aleatorizados en X (ahorros_X); T4b, a igual tiempo que RACER
+    T5  tab:eqtime      igual tiempo de construcción en las belgas (ahorros_XXL); T5b, en las XL (ahorros_XL)
+    T6  tab:pub         construcción en las belgas (constructores_XXL, cw_XXL)
+    T7  tab:verypy      constructores clásicos de VeRyPy (verypy_X)
+    T8  tab:final       solución final con PyVRP (pyvrp_*) y FILO2 (filo2_*), por solución inicial; T8b, por lote y longitud de ruta
+    T9  tab:shape       forma de las rutas (forma_rutas, que genera experiments/forma_rutas.py)
+    A1  tab:granular    elección de K (vecinos_K, constructores_XXL)
+Los gaps se calculan con las mejores soluciones conocidas de instances/bks.csv. Wilcoxon por instancia: primero se promedian
+las réplicas."""
 import argparse
 import glob
-import json
 import os
 import re
 
@@ -25,25 +25,41 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-R = "results_v090"
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+R = os.path.join(RAIZ, "results")
 GAP = "Gap (mín. coste)"
+# Mientras no estén las campañas nuevas del servidor, se usan las que había (portátil y VeRyPy)
+PROVISIONAL = {"rac_racer_X_1h": "results_v090/D0b_rac_vs_racer_1hilo", "rac_racer_X_12h": "results_v090/D0_rac_vs_racer",
+               "constructores_X": "results_v090/D1_constructores", "ahorros_X": "results_v090/D1c_rcw_arranques",
+               "constructores_XXL": "results_v090/D6_limite_constructores", "ahorros_XXL": "results_v090/D6b_rcw_curva_XXL",
+               "vecinos_K": "results_v090/D7a_granular_K", "verypy_X": "results/V1_verypy_X"}
 
 
 def carpeta(exp):
-    """Carpeta del experimento, primero en R y después en results/. Si hay campañas del servidor («exp__fecha__máquina»), la
-    última; si no, la del nombre exacto (en results/, las de octubre con la versión 0.8.8)."""
-    for r in dict.fromkeys((R, "results")):
-        c = [d for d in sorted(glob.glob(os.path.join(r, exp + "__*"))) if os.path.exists(os.path.join(d, "ejecuciones.csv"))
-             or os.path.exists(os.path.join(d, "curvas.csv"))]
-        if c:
-            return c[-1]
-        if os.path.isdir(os.path.join(r, exp)):
-            return os.path.join(r, exp)
+    """Carpeta del experimento: la del nombre exacto o, si sólo está la del panel («exp__fecha__máquina»), la última."""
+    c = [os.path.join(R, exp)] + sorted(glob.glob(os.path.join(R, exp + "__*")), reverse=True)
+    if exp in PROVISIONAL:
+        c.append(os.path.join(RAIZ, PROVISIONAL[exp]))
+    for d in c:
+        if any(os.path.exists(os.path.join(d, f)) for f in ("ejecuciones.csv", "curvas.csv")):
+            return d
     raise FileNotFoundError(exp)
 
 
+def _bks():
+    return pd.read_csv(os.path.join(RAIZ, "instances", "bks.csv")).set_index("instancia")["bks"]
+
+
 def _csv(exp, f="ejecuciones.csv"):
-    return pd.read_csv(os.path.join(carpeta(exp), f))
+    """CSV del experimento, con los gaps referidos a instances/bks.csv (alguna BKS ha mejorado después de una campaña)."""
+    d = pd.read_csv(os.path.join(carpeta(exp), f))
+    if "BKS" in d:
+        hoy = d["Instancia"].map(_bks()).fillna(d["BKS"])
+        for c in [c for c in d.columns if c.startswith("Gap")]:
+            g = pd.to_numeric(d[c], errors="coerce")
+            d[c] = np.where(hoy == d["BKS"], g, 100 * ((1 + g / 100) * d["BKS"] / hoy - 1))
+        d["BKS"] = hoy
+    return d
 
 
 def _ok(d):
@@ -77,7 +93,7 @@ def n_por_ruta(inst, n):
 
 
 # ----------------------------------------------------------------------------------------------- T2
-def t2_equiv(exp="D0b_rac_vs_racer_1hilo"):
+def t2_equiv(exp="rac_racer_X_1h"):
     d = _ok(_csv(exp))
     t = d.pivot_table(index=["Instancia", "n"], columns="Constructor", values="Tiempo (s)", aggfunc="median") * 1000
     e = d.pivot_table(index=["Instancia", "n"], columns="Constructor", values="Evaluaciones", aggfunc="first")
@@ -87,12 +103,12 @@ def t2_equiv(exp="D0b_rac_vs_racer_1hilo"):
     out = out.reset_index().sort_values("n").set_index("Instancia")
     pie = pd.DataFrame({"S": [out.S.mean(), f"{out.S.min():.1f}-{out.S.max():.1f}"],
                         "Ratio": [out.Ratio.mean(), f"{out.Ratio.min():.1f}-{out.Ratio.max():.1f}"]},
-                       index=["Media (22)", "Rango (22)"])
+                       index=[f"Media ({len(out)})", f"Rango ({len(out)})"])
     return pd.concat([out, pie])
 
 
 # ----------------------------------------------------------------------------------------------- T3
-def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("F2b_complejidad_12hilos", "12 hilos"))):
+def t3_complexity(col="Tiempo (s)", exps=(("complejidad_1h", "1 hilo"), ("complejidad_12h", "12 hilos"))):
     filas = []
     for exp, tit in exps:
         d = _ok(_csv(exp))
@@ -109,22 +125,34 @@ def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("
 
 
 def t3b_simulaciones():
-    return t3_complexity("Evaluaciones", (("F2b_complejidad_12hilos", "simulaciones"),))
+    return t3_complexity("Evaluaciones", (("complejidad_12h", "simulaciones"),))
+
+
+def _belgas():
+    """Constructores en las 10 belgas: constructores_XXL y cw_XXL. En la campaña del portátil CW iba en la misma carpeta y
+    RACERg50 estaba en la de los arranques."""
+    d = _ok(_csv("constructores_XXL"))
+    if "RACERg50" not in set(d.Constructor):
+        r = _csv("ahorros_XXL", "referencias.csv")
+        r = r[r.Constructor == "RACERg50"].rename(columns={"Gap (%)": GAP})
+        d = pd.concat([d, r[["Instancia", "Constructor", GAP, "Tiempo (s)"]].assign(rep=0)], ignore_index=True)
+    try:
+        d = pd.concat([d, _ok(_csv("cw_XXL"))], ignore_index=True)
+    except FileNotFoundError:
+        pass
+    return d
 
 
 # ----------------------------------------------------------------------------------------------- A1
 def a1_granular():
-    d = _ok(_csv("D7a_granular_K"))
+    d = _ok(_csv("vecinos_K"))
     d["Conjunto"] = np.where(d.Instancia.str.startswith("XL"), "XL",
                              np.where(d.Instancia.str.startswith("X-"), "X", "XXL4"))
     g = d.groupby(["Conjunto", "Constructor", "Instancia"]).agg(gap=(GAP, "mean"), t=("Tiempo (s)", "median"))
     out = g.groupby(["Conjunto", "Constructor"]).agg(gap=("gap", "mean"), tiempo=("t", "sum")).unstack(0)
-    d6 = _ok(_csv("D6_limite_constructores"))
-    r6 = d6[d6.Constructor.isin(["RACER", "RACERg30", "RACERg100"])].groupby("Constructor").agg(
-        gap=(GAP, "mean"), tiempo=("Tiempo (s)", "sum"))
-    ref = _csv("D6b_rcw_curva_XXL", "referencias.csv")
-    r50 = ref[ref.Constructor == "RACERg50"].agg({"Gap (%)": "mean", "Tiempo (s)": "sum"})
-    r6.loc["RACERg50"] = [r50["Gap (%)"], r50["Tiempo (s)"]]
+    d6 = _belgas()
+    r6 = d6[d6.Constructor.isin(["RACER", "RACERg30", "RACERg50", "RACERg100"])].groupby(["Constructor", "Instancia"]).agg(
+        gap=(GAP, "mean"), tiempo=("Tiempo (s)", "median")).groupby("Constructor").agg(gap=("gap", "mean"), tiempo=("tiempo", "sum"))
     out[("gap", "XXL10")] = r6["gap"]
     out[("tiempo", "XXL10")] = r6["tiempo"]
     return out.round(2)
@@ -132,7 +160,7 @@ def a1_granular():
 
 # ----------------------------------------------------------------------------------------------- T4
 def t4_rcwk():
-    c = _csv("D1c_rcw_arranques", "curvas.csv")
+    c = _csv("ahorros_X", "curvas.csv")
     k = [1, 16, 32, 64, 256, 1024]
     c = c[c.Arranques.isin(k)]
     return c.groupby(["RCW", "Arranques"]).agg(gap=("Gap mejor (%)", "mean"),
@@ -141,7 +169,7 @@ def t4_rcwk():
 
 def t4b_eqtime_x():
     """Ahorros aleatorizados en el tiempo de RACER en cada instancia X (interpolando su curva)."""
-    c, ref = _csv("D1c_rcw_arranques", "curvas.csv"), _csv("D1c_rcw_arranques", "referencias.csv")
+    c, ref = _csv("ahorros_X", "curvas.csv"), _csv("ahorros_X", "referencias.csv")
     ref = ref[ref.Constructor == "RACER"].set_index("Instancia")
     filas = []
     for (v, i), g in c.groupby(["RCW", "Instancia"]):
@@ -155,9 +183,8 @@ def t4b_eqtime_x():
 
 
 # ----------------------------------------------------------------------------------------------- T5
-def t5_eqtime():
-    c = _csv("D6b_rcw_curva_XXL", "curvas.csv")
-    ref = _csv("D6b_rcw_curva_XXL", "referencias.csv")
+def t5_eqtime(exp="ahorros_XXL"):
+    c, ref = _csv(exp, "curvas.csv"), _csv(exp, "referencias.csv")
     ref = ref[ref.Constructor == "RACERg50"].set_index("Instancia")
     filas = []
     for inst in dict.fromkeys(c.Instancia):
@@ -179,22 +206,31 @@ def t5_eqtime():
     return out.round(2)
 
 
+def t5b_eqtime_xl():
+    """Lo mismo en las XL, resumido por longitud de ruta."""
+    t = t5_eqtime("ahorros_XL").drop(index="Media")
+    t["dif"] = t["RACERg50 gap"] - t["RCW mismo tiempo gap"]
+    t["Rutas"] = [_tramo(n_por_ruta(i, int(re.search(r"-n(\d+)", i).group(1)) - 1)) for i in t.index]
+    t = pd.concat([t.assign(Rutas="todas"), t])
+    return t.groupby("Rutas", sort=False).agg(inst=("dif", "size"), RACER=("RACERg50 gap", "mean"), RCW=("RCW mismo tiempo gap", "mean"),
+                                              RCW1024=("RCW 1024 gap", "mean"), mejor=("dif", lambda x: int((x < 0).sum())),
+                                              p=("dif", _wil))
+
+
 # ----------------------------------------------------------------------------------------------- T6
 def t6_pub():
-    d6 = _ok(_csv("D6_limite_constructores"))
+    d6 = _belgas()
     g = d6.pivot_table(index="Instancia", columns="Constructor", values=GAP, aggfunc="mean")
     t = d6.pivot_table(index="Instancia", columns="Constructor", values="Tiempo (s)", aggfunc="median")
-    ref = _csv("D6b_rcw_curva_XXL", "referencias.csv")
-    r50 = ref[ref.Constructor == "RACERg50"].set_index("Instancia")
     out = pd.DataFrame({"CW (ours)": g["CW"].fillna(g["CWg200"]), "CW granular (†)": g["CW"].isna(),
-                        "RCWg200": g["RCWg200"], "RACERg50": r50["Gap (%)"], "RACERg100": g["RACERg100"],
-                        "t_RCW": t["RCWg200"], "t_g50": r50["Tiempo (s)"]})
+                        "RCWg200": g["RCWg200"], "RACERg50": g["RACERg50"], "RACERg100": g["RACERg100"],
+                        "t_RCW": t["RCWg200"], "t_g50": t["RACERg50"]})
     return out.loc[list(K_XXL)].round(2)
 
 
 # ----------------------------------------------------------------------------------------------- T7
 def t7_verypy():
-    d = _csv("V1_verypy_X")
+    d = _csv("verypy_X")
     d = d[d.Estado == "ok"]
     g = d.groupby(["Instancia", "Método"])[["Gap", "Gap +3opt"]].mean()
     G, G3 = g["Gap"].unstack(), g["Gap +3opt"].unstack()
@@ -216,8 +252,13 @@ def t7_verypy():
 # ----------------------------------------------------------------------------------------------- T8
 BELGAS = tuple(K_XXL)
 INICIAL = {"": "Own", "CW": "CW", "RCW": "Savings", "RCWg200": "Savings", "RACER": "RACER", "RACERg50": "RACER"}
-FINAL = {"PyVRP": ("F10_arranque_pyvrp_X", "F6_arranque_pyvrp_XL", "F7_arranque_pyvrp_XXL"),
-         "FILO2": ("F8_arranque_filo2", "F9_arranque_filo2_grandes", "F9b_arranque_filo2_Flanders2")}
+FINAL = {"PyVRP": ("pyvrp_X_1", "pyvrp_X_2", "pyvrp_XL_1", "pyvrp_XL_2", "pyvrp_XL_3", "pyvrp_XXL"),
+         "FILO2": ("filo2_XL_1", "filo2_XL_2", "filo2_XL_3", "filo2_XXL")}
+
+
+def _tramo(x):
+    """Longitud de ruta (clientes por ruta) en tres tramos, los mismos en todas las tablas."""
+    return "menos de 20" if x < 20 else "20 a 40" if x < 40 else "40 o más"
 
 
 def _grupo(i, n):
@@ -232,42 +273,75 @@ def final_por_instancia():
         for exp in exps:
             try:
                 d = _ok(_csv(exp))
-                v = json.load(open(os.path.join(carpeta(exp), "meta.json"), encoding="utf-8"))["entorno"].get("racer", "")
             except FileNotFoundError:
                 print(f"  (falta {exp})")
-                continue
-            if str(v) < "0.9":          # los de octubre (v0.8.8) no son de este artículo
-                print(f"  ({exp}: sólo está el de la versión {v})")
                 continue
             d["Inicial"] = [INICIAL[m.split("+")[0] if "+" in m else ""] for m in d["Método"]]
             g = d.pivot_table(index=["Instancia", "n"], columns="Inicial", values=GAP, aggfunc="mean").reset_index()
             g["Rutas"] = [n / n_por_ruta(i, n) for i, n in zip(g.Instancia, g.n)]
-            partes.append(g.assign(Motor=motor, Grupo=[_grupo(i, n) for i, n in zip(g.Instancia, g.n)]))
+            partes.append(g.assign(Motor=motor, Lote=exp, Grupo=[_grupo(i, n) for i, n in zip(g.Instancia, g.n)]))
     f = pd.concat(partes, ignore_index=True)
-    # Flanders2 está en F9 (terminado con --reanudar) y en F9b, que la repite entera. Vale F9, la campaña prevista; F9b, de control
-    f = f.drop_duplicates(["Motor", "Instancia"], keep="first")
     return f[f["RACER"].notna()].reset_index(drop=True)
+
+
+def _comparar(g):
+    fila = {"Inst.": len(g)}
+    fila.update({c: g[c].mean() for c in ("Own", "CW", "Savings", "RACER") if c in g and g[c].notna().any()})
+    for c in ("Own", "CW", "Savings"):
+        if c in fila:
+            x = (g.RACER - g[c]).values
+            fila.update({f"dif {c}": x.mean(), f"mejor {c}": f"{int((x < 0).sum())}/{len(x)}",
+                         f"p {c}": _wil(x) if len(x) > 5 else np.nan})
+    return fila
 
 
 def t8_final():
     f = final_por_instancia()
     filas = []
     for motor, fm in f.groupby("Motor", sort=False):
-        grupos = [(k, g) for k, g in fm.groupby("Grupo", sort=False)] + [("Más de 1000", fm[fm.Grupo != "X"])]
-        for k, g in grupos:
-            fila = {"Motor": motor, "Grupo": k, "Inst.": len(g)}
-            fila.update({c: g[c].mean() for c in ("Own", "CW", "Savings", "RACER") if c in g and g[c].notna().any()})
-            for c in ("Own", "CW", "Savings"):
-                if c in fila:
-                    x = (g.RACER - g[c]).values
-                    fila.update({f"dif {c}": x.mean(), f"mejor {c}": f"{int((x < 0).sum())}/{len(x)}",
-                                 f"p {c}": _wil(x) if len(x) > 5 else np.nan})
-            filas.append(fila)
+        for k, g in [(k, g) for k, g in fm.groupby("Grupo", sort=False)] + [("Más de 1000", fm[fm.Grupo != "X"])]:
+            filas.append({"Motor": motor, "Grupo": k, **_comparar(g)})
     return pd.DataFrame(filas).set_index(["Motor", "Grupo"])
 
 
-TABLAS = dict(T2=t2_equiv, T2b=lambda: t2_equiv("D0_rac_vs_racer"), T3=t3_complexity, T3b=t3b_simulaciones, T4=t4_rcwk,
-              T4b=t4b_eqtime_x, T5=t5_eqtime, T6=t6_pub, T7=t7_verypy, T8=t8_final, A1=a1_granular)
+def t8b_desglose():
+    """Las mismas comparaciones en las instancias con las que se desarrolló el método y en las nuevas (lotes _2 y _3), y por
+    longitud de ruta."""
+    f = final_por_instancia()
+    f["Tam"] = np.where(f.Grupo == "X", "X", "Más de 1000")
+    f["Nuevas"] = np.where(f.Lote.str.contains(r"_[23]$"), "nuevas", "desarrollo")
+    f["Largas"] = [_tramo(x) for x in f.n / f.Rutas]
+    filas = []
+    for (motor, tam), fm in f.groupby(["Motor", "Tam"], sort=False):
+        for c in ("Nuevas", "Largas"):
+            filas += [{"Motor": motor, "Tamaño": tam, "Grupo": k, **_comparar(g)} for k, g in fm.groupby(c, sort=False)]
+    return pd.DataFrame(filas).set_index(["Motor", "Tamaño", "Grupo"])
+
+
+# ----------------------------------------------------------------------------------------------- T9
+def t9_forma():
+    """Gap, arcos del depósito y anchura antes y después de la misma búsqueda local, y pruebas entre RACER y los ahorros."""
+    d = _csv("forma_rutas")
+    med = ["Gap (%)", "Arcos del depósito (%)", "Anchura (%)"]
+    out = d.groupby(["Constructor", "Fase"])[med].mean().unstack(1)
+    p = d.pivot_table(index="Instancia", columns=["Constructor", "Fase"], values=med)
+    for m in med:
+        for f in ("antes", "después"):
+            x = p[m]["RACER"][f] - p[m]["RCW"][f]
+            print(f"  RACER - ahorros, {m} {f}: {x.mean():+.2f}, menor en {(x < 0).sum()}/{len(x)}, p = {_wil(x):.2g}")
+    L = d.drop_duplicates("Instancia").set_index("Instancia")["Clientes por ruta"]
+    x = p["Gap (%)"]["RACER"]["después"] - p["Gap (%)"]["RCW"]["después"]
+    print("  Por clientes por ruta, RACER - ahorros después de la búsqueda local:")
+    for k, y in x.groupby([_tramo(v) for v in L[x.index]], sort=False):
+        print(f"    {k}: {y.mean():+.2f}, mejor en {(y < 0).sum()}/{len(y)}, p = {_wil(y):.2g}")
+    ancho = p["Anchura (%)"]["RACER"]["antes"] / p["Anchura (%)"]["RCW"]["antes"]
+    r = stats.spearmanr(ancho, p["Gap (%)"]["RACER"]["después"] - p["Gap (%)"]["RCW"]["después"])
+    print(f"  Spearman entre anchura relativa y diferencia final de gap: {r.statistic:.2f} (p = {r.pvalue:.2g})")
+    return out
+
+
+TABLAS = dict(T2=t2_equiv, T2b=lambda: t2_equiv("rac_racer_X_12h"), T3=t3_complexity, T3b=t3b_simulaciones, T4=t4_rcwk,
+              T4b=t4b_eqtime_x, T5=t5_eqtime, T5b=t5b_eqtime_xl, T6=t6_pub, T7=t7_verypy, T8=t8_final, T8b=t8b_desglose, T9=t9_forma, A1=a1_granular)
 
 
 def main():
@@ -283,7 +357,11 @@ def main():
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     for k in a.tablas:
-        t = TABLAS[k]()
+        try:
+            t = TABLAS[k]()
+        except FileNotFoundError as e:
+            print(f"\n=== {k} ===\n  (falta {e})")
+            continue
         print(f"\n=== {k} ===")
         print(t.to_string(float_format=lambda v: f"{v:.3g}" if abs(v) < 1e-3 and v != 0 else f"{v:.3f}"))
         t.to_csv(os.path.join(out, f"{k}.csv"))

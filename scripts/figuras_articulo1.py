@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Figuras del artículo 1 (versión v3 del manuscrito) a partir de los resultados guardados.
+"""Figuras del artículo a partir de los resultados guardados.
 
-    python scripts/figuras_articulo1.py [RESULTADOS] [SALIDA]      # por defecto, results_v090 y figs
-SALIDA recibe fig_curvas.pdf (D6b), fig_complejidad.pdf (F2b, servidor) y fig_final.pdf (F10, F6, F7, F8 y F9; con los que haya)."""
+    python scripts/figuras_articulo1.py [RESULTADOS] [SALIDA]      # por defecto, results y figs
+SALIDA recibe fig_curvas.pdf (ahorros_XXL), fig_complejidad.pdf (complejidad_12h) y fig_final.pdf (pyvrp_* y filo2_*, con los que haya)."""
 import os
 import sys
 
@@ -29,7 +29,7 @@ def rejilla(ax):
 
 def curvas():
     """Mejor de k arranques de los ahorros aleatorizados frente a RACER (K = 50) en las belgas."""
-    c, r = T._csv("D6b_rcw_curva_XXL", "curvas.csv"), T._csv("D6b_rcw_curva_XXL", "referencias.csv")
+    c, r = T._csv("ahorros_XXL", "curvas.csv"), T._csv("ahorros_XXL", "referencias.csv")
     insts = list(dict.fromkeys(c["Instancia"]))
     orden = [i for i in insts if i.endswith("1")] + [i for i in insts if i.endswith("2")]    # rutas cortas arriba, largas abajo
     fig, axs = plt.subplots(2, 5, figsize=(7.2, 3.4), constrained_layout=True)
@@ -50,7 +50,7 @@ def curvas():
     fig.savefig(os.path.join(OUT, "fig_curvas.pdf"))
 
 
-def complejidad(exp="F2b_complejidad_12hilos"):
+def complejidad(exp="complejidad_12h"):
     orden = [("RAC-control", "RAC", C_RAC, "-", "s"), ("RACER", "RACER, full scan", C_RACER, "-", "o"),
              ("RACERg50", "RACER, $K=50$", C_RACER, "--", "D"), ("CW", "Clarke–Wright", C_CW, "-", "^"),
              ("RCWg200", "Rand. savings, 64 starts", C_RCW, "--", "v"), ("CWg200", "Clarke–Wright, 200 neighbours", C_CW, ":", "x")]

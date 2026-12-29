@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Constructores clásicos de VeRyPy (Rasku et al. 2019) frente a CW, RCW y RACER en las 22 X.
+"""Constructores clásicos de VeRyPy (Rasku et al. 2019) frente a CW, RCW y RACER en las 100 X.
 
 Heurísticas de VeRyPy (implementaciones fieles de los originales, deterministas):
     VRP:PS      Clarke & Wright paralelo (control: debe coincidir con nuestro CW)
@@ -14,24 +14,21 @@ A cada solución se le aplica además 3-opt intra-ruta de VeRyPy (columna «+3op
 CMT lo incluyen en su definición original: así la comparación con y sin post-optimización es la misma
 para todos. Los tiempos de VeRyPy (Python puro) no son comparables con los nuestros (numba).
 
-Requisitos: pip install --no-deps git+https://github.com/yorak/VeRyPy   (sólo usa numpy y scipy)
-Uso:        python experiments/baselines_verypy.py [--reps 10] [--limite 1800] [--salida results/V1_verypy_X]
-            [--instancias X-n101-k25 ...] [--reanudar]
+Cada método se ejecuta en su propio proceso, con su límite de tiempo, y «hilos» es el número de procesos a la vez.
+
+Requisitos: pip install --no-deps git+https://github.com/yorak/VeRyPy@8698f91   (sólo usa numpy y scipy)
+Uso:        python scripts/experimento.py configs/verypy_X.json [--reanudar] [--hilos 12]
 """
-import argparse
-import csv
+import json
 import logging
 import multiprocessing as mp
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
-X22 = ["X-n101-k25", "X-n106-k14", "X-n120-k6", "X-n148-k46", "X-n157-k13", "X-n200-k36", "X-n219-k73",
-       "X-n247-k50", "X-n266-k58", "X-n303-k21", "X-n331-k15", "X-n393-k38", "X-n401-k29", "X-n469-k138",
-       "X-n502-k39", "X-n586-k159", "X-n655-k131", "X-n701-k44", "X-n801-k40", "X-n856-k95",
-       "X-n916-k207", "X-n1001-k43"]
 VERYPY = ["VRP:PS", "VRP:Pa88", "VRP:Ga67", "VRP:HP76", "VRP:CMT79", "VRP:GM74"]
 NUESTROS = ["CW", "RCW", "RACER"]
 CAMPOS = ["Instancia", "n", "BKS", "Método", "rep", "Coste", "Rutas", "Gap", "Tiempo (s)",
@@ -52,10 +49,12 @@ def _sol(rutas):
 
 
 def _trabajo(args):
-    """Ejecuta un método sobre una instancia (en un proceso hijo). Devuelve (rutas, tiempo)."""
-    nombre, metodo, rep = args
+    """Ejecuta un método sobre una instancia y después el 3-opt (en un proceso hijo). Devuelve la fila del CSV."""
+    nombre, metodo, rep, data_dir = args
     logging.disable(logging.CRITICAL)
-    from racer.instances import get_instance
+    import racer
+    from racer.instances import check_solution, get_instance, routes_cost
+    racer.configurar(hilos=1, data_dir=data_dir)
     I = get_instance(nombre)
     D, Q = I["D"], float(I["capacity"])
     d = [float(x) for x in I["demand"]]
@@ -87,7 +86,17 @@ def _trabajo(args):
         from racer.constructores import construir
         C = construir(metodo, I, rep=rep, rcw=dict(max_arranques=64, fraccion=None), hilos=1)
         rutas = [list(r) for r in C["min_coste"][1]]
-    return rutas, time.perf_counter() - t0
+    t = time.perf_counter() - t0
+    ok, err = check_solution(rutas, I["demand"], I["capacity"])
+    if not ok:
+        return dict(Estado="no factible: " + "; ".join(err)[:200])
+    bks, c = I["bks"], routes_cost(rutas, D)
+    t0 = time.perf_counter()
+    r3 = _tres_opt(rutas, D, d, Q)
+    t3, c3 = time.perf_counter() - t0, routes_cost(r3, D)
+    return {"n": len(d) - 1, "BKS": bks, "Coste": round(c), "Rutas": len(rutas), "Gap": round(100 * (c / bks - 1), 3),
+            "Tiempo (s)": round(t, 3), "Coste +3opt": round(c3), "Rutas +3opt": len(r3),
+            "Gap +3opt": round(100 * (c3 / bks - 1), 3), "Tiempo 3opt (s)": round(t3, 2), "Estado": "ok"}
 
 
 def _tres_opt(rutas, D, d, Q):
@@ -98,72 +107,66 @@ def _tres_opt(rutas, D, d, Q):
     return _rutas(without_empty_routes(s))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--reps", type=int, default=10, help="réplicas del RCW (los deterministas, 1)")
-    ap.add_argument("--limite", type=float, default=1800, help="segundos máximos por método e instancia")
-    ap.add_argument("--salida", default="results/V1_verypy_X")
-    ap.add_argument("--instancias", nargs="*", default=X22)
-    ap.add_argument("--metodos", nargs="*", default=VERYPY + NUESTROS)
-    ap.add_argument("--reanudar", action="store_true")
-    a = ap.parse_args()
+def experimento_verypy(instancias, metodos=tuple(VERYPY + NUESTROS), replicas=10, limite=3600, limites=None, hilos=0,
+                       nombre="verypy_X", salida="results", reanudar=False, **_):
+    """Métodos × instancias, cada uno en su proceso; RCW con las réplicas pedidas. Guarda ejecuciones.csv y resumen.csv.
+
+    limite: segundos por método e instancia (contando el arranque del proceso); limites: {método: segundos} para excepciones."""
     try:
         import verypy  # noqa: F401
     except ImportError:
-        sys.exit("Falta VeRyPy: pip install --no-deps git+https://github.com/yorak/VeRyPy")
-    logging.disable(logging.CRITICAL)
-    from racer.instances import check_solution, get_instance, routes_cost
+        raise SystemExit("Falta VeRyPy: pip install --no-deps git+https://github.com/yorak/VeRyPy@8698f91")
+    import pandas as pd
+    from racer import banco, config as cfg
+    from racer.instances import get_instance
+    d = os.path.join(salida, nombre)
+    os.makedirs(d, exist_ok=True)
+    procesos = hilos or os.cpu_count()
+    conf = dict(tipo="verypy", instancias=list(instancias), metodos=list(metodos), replicas=replicas, limite=limite,
+                limites=limites or {}, hilos=procesos)
+    with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as fh:
+        json.dump(dict(config=conf, entorno=banco.entorno()), fh, indent=2, ensure_ascii=False, default=str)
+    f = os.path.join(d, "ejecuciones.csv")
+    hechas = set()
+    if reanudar and os.path.exists(f):
+        v = pd.read_csv(f)
+        hechas = set(zip(v["Instancia"], v["Método"], v["rep"].astype(int)))
+    else:
+        pd.DataFrame(columns=CAMPOS).to_csv(f, index=False)
+    tareas = [(i, m, r) for i in instancias for m in metodos for r in range(replicas if m.startswith("RCW") else 1)
+              if (i, m, r) not in hechas]
+    print(f"[{nombre}] {len(tareas)} ejecuciones, {procesos} procesos", flush=True)
+    ctx, data_dir = mp.get_context("spawn"), cfg.DATA_DIR
 
-    os.makedirs(a.salida, exist_ok=True)
-    f = os.path.join(a.salida, "ejecuciones.csv")
-    hechos = set()
-    if a.reanudar and os.path.exists(f):
-        with open(f, encoding="utf-8") as fh:
-            hechos = {(r["Instancia"], r["Método"], int(r["rep"])) for r in csv.DictReader(fh)}
-    nuevo = not os.path.exists(f) or not a.reanudar
-    fh = open(f, "w" if nuevo else "a", newline="", encoding="utf-8")
-    w = csv.DictWriter(fh, fieldnames=CAMPOS)
-    if nuevo:
-        w.writeheader()
-    ctx = mp.get_context("spawn")
-    for nombre in a.instancias:
-        I = get_instance(nombre)
-        D, Q, bks = I["D"], float(I["capacity"]), I["bks"]
-        d = [float(x) for x in I["demand"]]
-        for m in a.metodos:
-            for rep in range(a.reps if m == "RCW" else 1):
-                if (os.path.basename(nombre).removesuffix(".vrp"), m, rep) in hechos:
-                    continue
-                fila = dict(Instancia=os.path.basename(nombre).removesuffix(".vrp"), n=len(d) - 1, BKS=bks, Método=m, rep=rep)
-                with ctx.Pool(1) as pool:
-                    res = pool.apply_async(_trabajo, ((nombre, m, rep),))
-                    try:
-                        rutas, t = res.get(timeout=a.limite)
-                    except mp.TimeoutError:
-                        pool.terminate()
-                        fila.update(Estado=f"límite {a.limite:.0f} s")
-                        w.writerow(fila); fh.flush()
-                        print(f"{nombre:12s} {m:10s} límite de tiempo", flush=True)
-                        continue
-                ok, err = check_solution(rutas, I["demand"], I["capacity"])
-                if not ok:
-                    fila.update(Estado="no factible: " + "; ".join(err)[:200])
-                    w.writerow(fila); fh.flush()
-                    continue
-                c = routes_cost(rutas, D)
-                t3 = time.perf_counter()
-                r3 = _tres_opt(rutas, D, d, Q)
-                t3 = time.perf_counter() - t3
-                c3 = routes_cost(r3, D)
-                fila.update(Coste=round(c), Rutas=len(rutas), Gap=round(100 * (c / bks - 1), 3),
-                            **{"Tiempo (s)": round(t, 3), "Coste +3opt": round(c3), "Rutas +3opt": len(r3),
-                               "Gap +3opt": round(100 * (c3 / bks - 1), 3), "Tiempo 3opt (s)": round(t3, 2)},
-                            Estado="ok")
-                w.writerow(fila); fh.flush()
-                print(f"{nombre:12s} {m:10s} rep {rep}: gap {fila['Gap']:6.2f}  +3opt {fila['Gap +3opt']:6.2f}"
-                      f"  ({t:.1f} s)", flush=True)
-    fh.close()
+    def una(tarea):
+        i, m, r = tarea
+        lim = (limites or {}).get(m, limite)
+        with ctx.Pool(1) as pool:
+            try:
+                fila = pool.apply_async(_trabajo, ((i, m, r, data_dir),)).get(timeout=lim)
+            except mp.TimeoutError:
+                pool.terminate()
+                I = get_instance(i)
+                fila = {"n": len(I["demand"]) - 1, "BKS": I["bks"], "Estado": f"límite {lim:.0f} s"}
+        return {"Instancia": i, "Método": m, "rep": r, **fila}
+
+    with ThreadPoolExecutor(procesos) as ex:
+        for q in as_completed([ex.submit(una, t) for t in tareas]):
+            fila = q.result()
+            pd.DataFrame([fila]).reindex(columns=CAMPOS).to_csv(f, mode="a", header=False, index=False)
+            print(f"{fila['Instancia']:13s} {fila['Método']:10s} rep {fila['rep']}: "
+                  + (f"gap {fila['Gap']:6.2f}  +3opt {fila['Gap +3opt']:6.2f}  ({fila['Tiempo (s)']:.1f} s)"
+                     if fila["Estado"] == "ok" else fila["Estado"]), flush=True)
+    v = pd.read_csv(f)
+    orden = {(i, m): k for k, (i, m) in enumerate((i, m) for i in instancias for m in metodos)}
+    v = v.iloc[sorted(range(len(v)), key=lambda k: (orden.get((v["Instancia"].iloc[k], v["Método"].iloc[k]), 1e9),
+                                                    v["rep"].iloc[k]))]
+    v.to_csv(f, index=False)
+    res = v[v["Estado"] == "ok"].groupby(["Método", "Instancia"])[["Gap", "Gap +3opt", "Rutas"]].mean().groupby("Método")
+    res = res.mean().assign(Instancias=res.size()).sort_values("Gap")
+    res.to_csv(os.path.join(d, "resumen.csv"))
+    return res
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit("Usa: python scripts/experimento.py configs/verypy_X.json")

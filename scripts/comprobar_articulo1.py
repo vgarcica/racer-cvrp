@@ -4,12 +4,12 @@
 Vuelve a ejecutar los constructores deterministas (CW, RAC-control, RACER, RACERg50) y compara coste, número
 de rutas y número de simulaciones de candidatos con los CSV guardados en results/:
 
-    X     22 instancias X  · CW y RACER (D1), RAC-control y RACER con evaluaciones (D0b, Tabla 1)
-    SINT  sintéticas F1    · CW, RAC-control, RACER y RACERg50 con n <= N_MAX_SINT (Tabla 2)
-    XL    13 XL            · CW y RACERg50: coste del constructor de F5 (Tablas 7-9)
-    XXL   Leuven1, Leuven2 · RACERg50: coste del constructor de F3
+    X     instancias X     · CW y RACER (constructores_X), RAC-control y RACER con evaluaciones (rac_racer_X_1h)
+    SINT  sintéticas       · CW, RAC-control, RACER y RACERg50 con n <= N_MAX_SINT (complejidad_1h)
+    XL    13 XL            · CW y RACERg50: coste de la construcción en pyvrp_XL_1
+    XXL   Leuven1, Leuven2 · RACERg50: coste de la construcción en pyvrp_XXL
 
-Los tiempos y los resultados con mejora (EP + ILS, PyVRP) dependen de la máquina y no se comparan.
+Los tiempos y los resultados con mejora (PyVRP, FILO2) dependen de la máquina y no se comparan.
 
 Uso:  python scripts/comprobar_articulo1.py [--conjuntos X SINT XL XXL] [--salida results/comprobacion_articulo1.csv]
 Desde el notebook: from comprobar_articulo1 import comprobar; df = comprobar(["X"])
@@ -23,36 +23,39 @@ sys.path.insert(0, os.path.join(RAIZ, "src"))
 
 import pandas as pd  # noqa: E402
 
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+from tablas_articulo1 import carpeta  # noqa: E402
+
 N_MAX_SINT = 2000
 XXL = ["Leuven1", "Leuven2"]
 
 
 def _ref(experimento):
-    return pd.read_csv(os.path.join(RAIZ, "results", experimento, "ejecuciones.csv"))
+    return pd.read_csv(os.path.join(carpeta(experimento), "ejecuciones.csv"))
 
 
 def _tareas(conjuntos):
     """Lista de (conjunto, instancia, constructor, fila de referencia) a reproducir."""
     t = []
     if "X" in conjuntos:
-        d1, d0 = _ref("D1_constructores"), _ref("D0b_rac_vs_racer_1hilo")
+        d1, d0 = _ref("constructores_X"), _ref("rac_racer_X_1h")
         for c, ref in (("CW", d1), ("RACER", d1), ("RAC-control", d0)):
             r = ref[(ref.Constructor == c) & (ref.rep == 0)]
             t += [("X", f["Instancia"], c, f) for f in r.to_dict("records")]
         r = d0[(d0.Constructor == "RACER") & (d0.rep == 0)]            # evaluaciones de la Tabla 1
         t += [("X", f["Instancia"], "RACER", f) for f in r.to_dict("records")]
     if "SINT" in conjuntos:
-        f1 = _ref("F1_complejidad_1hilo")
+        f1 = _ref("complejidad_1h")
         r = f1[f1.Constructor.isin(["CW", "RAC-control", "RACER", "RACERg50"]) & (f1.n <= N_MAX_SINT)
                & (f1.rep.astype(str) == "0")]
         t += [("SINT", f["Instancia"], f["Constructor"], f) for f in r.to_dict("records")]
-    for nombre, exp, insts in (("XL", "F5_motor_XL", None), ("XXL", "F3_motor_XXL", XXL)):
+    for nombre, exp, insts in (("XL", "pyvrp_XL_1", None), ("XXL", "pyvrp_XXL", XXL)):
         if nombre not in conjuntos:
             continue
         f = _ref(exp)
         cons = ("CW", "RACERg50") if nombre == "XL" else ("RACERg50",)
         for c in cons:
-            r = f[(f["Método"] == f"{c}+EP-ILS-RVNDi") & (f.rep == 0)]
+            r = f[(f["Método"] == f"{c}+PyVRP-ILS") & (f.rep == 0)]
             if insts:
                 r = r[r.Instancia.isin(insts)]
             t += [(nombre, x["Instancia"], c, x) for x in r.to_dict("records")]

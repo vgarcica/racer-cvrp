@@ -3,7 +3,7 @@
   "id": "racer-cvrp",
   "name": "RACER CVRP",
   "type": "campaign_generic",
-  "description": "Campañas RACER-CVRP: constructores, RCW multiarranque y motor completo con rivales y trazas",
+  "description": "Campañas RACER-CVRP: constructores, ahorros aleatorizados y soluciones finales con PyVRP y FILO2",
   "configs_dir": "configs",
   "results_dir": "results",
   "data_dir": "instances",
@@ -32,6 +32,12 @@
       "methods": "rcws",
       "seeds": "replicas",
       "progress": {"file": "curvas.csv", "group_cols": ["Instancia", "RCW", "rep"]}
+    },
+    "verypy": {
+      "methods": "metodos",
+      "seeds": "replicas",
+      "seeds_deterministic": "replicas_deterministas",
+      "stochastic_regex": "^RCW"
     }
   },
   "results": {

@@ -5,7 +5,7 @@ abstract: >-
   RACER is a constructive heuristic for the capacitated vehicle routing problem that starts from one route per
   customer and repeatedly dissolves the route whose customers can be reinserted into the other routes at minimum
   total cost, re-simulating only the candidates that the last absorption can affect (exact lazy re-evaluation).
-  The package includes the baselines, the improvement engine (ejection pool and iterated local search), the
+  The package includes the reference constructors, the bridges to PyVRP and FILO2, the
   configurations and raw results of the experiments, and the scripts that produce the tables and figures of the
   accompanying paper.
 type: software

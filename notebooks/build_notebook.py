@@ -19,7 +19,7 @@ Notebook interactivo del paquete **`racer`** (carpeta `../src`). Usa **el mismo 
 
 **Celdas**: 1 configuración global · 2 experimento de **constructores** · 3 experimento **completo** (construcción + mejora, con curvas de evolución) · 4 **comparación por pares** · 5 cargar y dibujar resultados de una campaña de consola · 6 **comprobación con el artículo 1** (el código actual reproduce los resultados deterministas guardados). Hay que ejecutar la 1; las demás son independientes.
 
-**Artículo 1** (v0.8.8): la granularidad elegida es **K = 50** (`RACERg50`); por debajo de 1000 clientes se usa `RACER` exhaustivo. Las campañas del artículo están en `configs/F1`–`F6` (campaña final) y `configs/D*` (desarrollo), y sus resultados en `results/`."""
+**Artículo**: la granularidad elegida es **K = 50** (`RACERg50`); hasta 1000 clientes se usa `RACER` con el recorrido completo. Qué experimento de `configs/` da cada tabla está en el README; las tablas se recalculan con `python scripts/tablas_articulo1.py`."""
 
 cfg = """# ------------------------------------------------------------------ CONFIGURACIÓN GLOBAL
 import os, sys
@@ -151,9 +151,9 @@ for a, b in PARES:
 
 md_carga = """## 4. Resultados de una campaña de consola
 
-`python scripts/experimento.py configs/F5_motor_XL.json` guarda en `results/F5_motor_XL/`. Aquí se cargan sus CSV para ver tablas y redibujar las curvas con otra selección de métodos."""
+`python scripts/experimento.py configs/pyvrp_XL_1.json` guarda en `results/pyvrp_XL_1/`. Aquí se cargan sus CSV para ver tablas y redibujar las curvas con otra selección de métodos."""
 
-cfg_carga = """CAMPAÑA = "F5_motor_XL"     # carpeta dentro de SALIDA (F3, F4, F5, F6: campaña final del artículo 1)
+cfg_carga = """CAMPAÑA = "pyvrp_XL_1"      # carpeta dentro de SALIDA (nombres de configs/)
 GRAFICAR_C = None           # métodos a dibujar (None = todos)
 OBJETIVO_C = "coste"
 # -----------------------------------------------------------------------------------------------------
@@ -175,10 +175,10 @@ Vuelve a ejecutar los constructores **deterministas** (CW, RAC-control, RACER, R
 
 | Conjunto | Qué compara |
 |---|---|
-| `X` | 22 X: CW y RACER (D1), RAC-control y RACER con evaluaciones (D0b, Tabla 1) |
-| `SINT` | sintéticas de F1 con n ≤ 2000: CW, RAC-control, RACER y RACERg50 (Tabla 2) |
-| `XL` | 13 XL: coste del constructor CW y RACERg50 en F5 |
-| `XXL` | Leuven1 y Leuven2: coste del constructor RACERg50 en F3 |
+| `X` | X: CW y RACER (`constructores_X`), RAC-control y RACER con evaluaciones (`rac_racer_X_1h`) |
+| `SINT` | sintéticas de `complejidad_1h` con n ≤ 2000: CW, RAC-control, RACER y RACERg50 |
+| `XL` | 13 XL: coste de la construcción de CW y RACERg50 en `pyvrp_XL_1` |
+| `XXL` | Leuven1 y Leuven2: coste de la construcción de RACERg50 en `pyvrp_XXL` |
 
 Lo mismo desde la consola: `python scripts/comprobar_articulo1.py` (unos minutos con 16 hilos)."""
 

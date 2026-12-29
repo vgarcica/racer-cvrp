@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Ejecuta un experimento definido en un JSON de configs/ (o varios, en orden).
 
-    python scripts/experimento.py configs/D1_constructores.json
-    python scripts/experimento.py configs/D2_decisivo_X.json --reanudar --hilos 16
-    python scripts/experimento.py configs/D*.json --prueba        # ejecución mínima para comprobar
+    python scripts/experimento.py configs/constructores_X.json
+    python scripts/experimento.py configs/pyvrp_X_2.json --reanudar --hilos 16
+    python scripts/experimento.py configs/*_X.json --prueba       # ejecución mínima para comprobar
 
-Claves del JSON: "tipo" = "constructores" | "completo" | "rcw_arranques", "nombre", y los parámetros de
+Claves del JSON: "tipo" = "constructores" | "completo" | "rcw_arranques" | "verypy", "nombre", y los parámetros de
 racer.banco.experimento_constructores / experimento_completo / experimento_rcw_arranques (instancias, constructores o metodos,
-replicas, tiempo_s, s_100, objetivo, rcw, mejora, hilos, float32, procesos_pyvrp, graficar, ...).
+replicas, tiempo_s, s_100, objetivo, rcw, mejora, hilos, float32, procesos_pyvrp, graficar, ...) o, para "verypy", de
+experiments/baselines_verypy.py. "hilos_fijos": n obliga a usar n hilos aunque se pase --hilos (medidas con un solo hilo).
 Resultados en <salida>/<nombre>/ (CSV, resumen, meta.json, figuras/*.png).
 """
 import argparse
@@ -52,8 +53,13 @@ def main():
         c = {k: v for k, v in c.items() if not k.startswith("_")}       # "_comentario", etc.
         tipo = c.pop("tipo")
         c.setdefault("nombre", os.path.splitext(os.path.basename(f))[0])
+        fijos = c.pop("hilos_fijos", None)
         if a.hilos is not None:
             c["hilos"] = a.hilos
+        if fijos is not None:                       # manda sobre --hilos: el panel del servidor siempre lo pasa
+            if a.hilos not in (None, fijos):
+                print(f"{c['nombre']}: se ignora --hilos {a.hilos}; este experimento se mide con {fijos}.", flush=True)
+            c["hilos"] = fijos
         if a.float64:
             c["float32"] = False
         if a.prueba:
@@ -65,6 +71,8 @@ def main():
             if tipo == "completo":
                 c.update(s_100=0.2, tiempo_s=None)
                 c["metodos"] = [m for m in c["metodos"] if m != "PyVRP-HGS"]
+            if tipo == "verypy":
+                c["limite"], c["limites"] = 30, {}
         print(f"\n=== {f} -> {c['nombre']} ({tipo})", flush=True)
         t0 = time.time()
         try:
@@ -114,6 +122,11 @@ def _ejecutar(banco, tipo, c, a, f):
     elif tipo == "completo":
         df, dt = banco.experimento_completo(salida=a.salida, reanudar=a.reanudar, **c)
         print(banco.pivote(df, "Gap (mín. coste)", "Método").round(2).to_string())
+    elif tipo == "verypy":
+        sys.path.insert(0, os.path.join(AQUI, "..", "experiments"))
+        from baselines_verypy import experimento_verypy
+        res = experimento_verypy(salida=a.salida, reanudar=a.reanudar, **c)
+        print(res.round(2).to_string())
     else:
         raise ValueError(f"{f}: tipo desconocido {tipo!r}")
 

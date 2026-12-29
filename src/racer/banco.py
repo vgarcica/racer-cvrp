@@ -337,7 +337,7 @@ def experimento_constructores(instancias, constructores, replicas=3, replicas_de
     if figura and len(df):
         fig = grafico_constructores(df)
         if out.dir:
-            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre}.png")), dpi=150)
+            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre.split('__')[0]}.png")), dpi=150)
     return df, res
 
 
@@ -401,7 +401,7 @@ def experimento_rcw_arranques(instancias, rcws=("RCW", "RCWg200"), referencias=(
     if figura and len(dc):
         fig = grafico_rcw_arranques(dc, dr)
         if out.dir:
-            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre}.png")), dpi=150)
+            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre.split('__')[0]}.png")), dpi=150)
     return dc, dr
 
 
@@ -542,7 +542,7 @@ def experimento_completo(instancias, metodos, replicas=3, tiempo_s=None, s_100=2
                                "rutas" if objetivo == "rutas" else "coste",
                                eje="s" if tiempo_s is not None else "s/100")
         if out.dir:
-            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre}_evolucion.png")), dpi=150)
+            fig.savefig(out.ruta(os.path.join("figuras", f"{nombre.split('__')[0]}_evolucion.png")), dpi=150)
     return df, dt
 
 

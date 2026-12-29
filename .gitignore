@@ -16,9 +16,6 @@ dist/
 
 # --- Instances: X, XL and XXL are versioned; synthetic S-* are generated from their names ---
 instances/S-*
-# downloaded but not used in the paper (the paper uses 13 XL instances, listed in configs/F5_motor_XL.json)
-instances/XL-n1514-k106.*
-instances/XL-n2494-k194.*
 
 # --- Results: the CSV/JSON of every experiment are versioned; logs, delivery packs and scratch runs are not ---
 results/*.log

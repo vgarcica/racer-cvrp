@@ -1,0 +1,42 @@
+{
+  "_comentario": "Crecimiento del tiempo con un hilo: sintéticas de 500 a 8000 clientes con unos 20 y unos 100 clientes por ruta. t_max 600 s, mediana de 3 ejecuciones.",
+  "tipo": "constructores",
+  "nombre": "complejidad_1h",
+  "instancias": [
+    "S-n500-L20-s0",
+    "S-n500-L100-s0",
+    "S-n1000-L20-s0",
+    "S-n1000-L100-s0",
+    "S-n1500-L20-s0",
+    "S-n1500-L100-s0",
+    "S-n2000-L20-s0",
+    "S-n2000-L100-s0",
+    "S-n3000-L20-s0",
+    "S-n3000-L100-s0",
+    "S-n4000-L20-s0",
+    "S-n4000-L100-s0",
+    "S-n6000-L20-s0",
+    "S-n6000-L100-s0",
+    "S-n8000-L20-s0",
+    "S-n8000-L100-s0"
+  ],
+  "constructores": [
+    "CW",
+    "CWg200",
+    "RCWg200",
+    "RAC-control",
+    "RACER",
+    "RACERg30",
+    "RACERg50"
+  ],
+  "replicas": 3,
+  "replicas_deterministas": 3,
+  "rcw": {
+    "max_arranques": 64
+  },
+  "t_max": 600,
+  "liberar": true,
+  "hilos": 1,
+  "float32": true,
+  "hilos_fijos": 1
+}

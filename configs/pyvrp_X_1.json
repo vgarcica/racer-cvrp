@@ -1,0 +1,44 @@
+{
+  "_comentario": "PyVRP desde cuatro soluciones iniciales en 22 X (primer lote). 2 s por 100 clientes en total, construcción incluida; los ahorros aleatorizados reciben el tiempo de construcción de RACER. 5 réplicas.",
+  "tipo": "completo",
+  "nombre": "pyvrp_X_1",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "instancias": [
+    "X-n101-k25",
+    "X-n106-k14",
+    "X-n120-k6",
+    "X-n148-k46",
+    "X-n157-k13",
+    "X-n200-k36",
+    "X-n219-k73",
+    "X-n247-k50",
+    "X-n266-k58",
+    "X-n303-k21",
+    "X-n331-k15",
+    "X-n393-k38",
+    "X-n401-k29",
+    "X-n469-k138",
+    "X-n502-k39",
+    "X-n586-k159",
+    "X-n655-k131",
+    "X-n701-k44",
+    "X-n801-k40",
+    "X-n856-k95",
+    "X-n916-k207",
+    "X-n1001-k43"
+  ],
+  "metodos": [
+    "PyVRP-ILS",
+    "CW+PyVRP-ILS",
+    "RCWg200+PyVRP-ILS",
+    "RACER+PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACER"
+  }
+}

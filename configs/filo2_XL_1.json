@@ -1,0 +1,39 @@
+{
+  "_comentario": "FILO2 desde tres soluciones iniciales en las 13 XL del primer lote y las 4 belgas de 3000 a 7000 clientes. 2 s por 100 clientes en total, construcción incluida; los ahorros aleatorizados reciben el tiempo de construcción de RACER. 5 réplicas.",
+  "tipo": "completo",
+  "nombre": "filo2_XL_1",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "instancias": [
+    "XL-n1048-k237",
+    "XL-n1094-k157",
+    "XL-n1281-k29",
+    "XL-n1328-k19",
+    "XL-n1654-k11",
+    "XL-n1701-k562",
+    "XL-n1981-k13",
+    "XL-n2028-k617",
+    "XL-n2214-k131",
+    "XL-n2541-k121",
+    "XL-n2634-k17",
+    "XL-n2961-k55",
+    "XL-n3287-k30",
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "metodos": [
+    "FILO2",
+    "RCWg200+FILO2",
+    "RACERg50+FILO2"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "liberar": true
+}

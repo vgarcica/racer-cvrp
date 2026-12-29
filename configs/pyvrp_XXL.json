@@ -1,0 +1,27 @@
+{
+  "_comentario": "PyVRP desde cuatro soluciones iniciales en las 4 belgas de 3000 a 7000 clientes. 2 s por 100 clientes en total, construcción incluida; los ahorros aleatorizados reciben el tiempo de construcción de RACER. 5 réplicas.",
+  "tipo": "completo",
+  "nombre": "pyvrp_XXL",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2"
+  ],
+  "metodos": [
+    "PyVRP-ILS",
+    "CW+PyVRP-ILS",
+    "RCWg200+PyVRP-ILS",
+    "RACERg50+PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "liberar": true
+}

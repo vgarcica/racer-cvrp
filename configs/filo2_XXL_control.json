@@ -1,0 +1,23 @@
+{
+  "_comentario": "Repetición de Flanders2 (control de filo2_XXL, que se interrumpió y se terminó con --reanudar). No entra en las tablas.",
+  "tipo": "completo",
+  "nombre": "filo2_XXL_control",
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "replicas": 3,
+  "instancias": [
+    "Flanders2"
+  ],
+  "metodos": [
+    "FILO2",
+    "RCWg200+FILO2",
+    "RACERg50+FILO2"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "liberar": true
+}

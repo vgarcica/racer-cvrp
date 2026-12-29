@@ -1,0 +1,21 @@
+{
+  "_comentario": "CW con la lista de ahorros completa en las seis belgas en las que cabe en memoria.",
+  "tipo": "constructores",
+  "nombre": "cw_XXL",
+  "instancias": [
+    "Leuven1",
+    "Leuven2",
+    "Antwerp1",
+    "Antwerp2",
+    "Ghent1",
+    "Ghent2"
+  ],
+  "constructores": [
+    "CW"
+  ],
+  "replicas": 1,
+  "replicas_deterministas": 3,
+  "liberar": true,
+  "hilos": 0,
+  "float32": true
+}

@@ -541,6 +541,7 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
     traj_R = np.zeros(Rtot + 1, dtype=np.int64)
     traj_c = np.zeros(Rtot + 1)
     traj_e = np.zeros(Rtot + 1, dtype=np.int64)
+    traj_m = np.zeros(Rtot + 1, dtype=np.int64)
     traj_R[0] = R
     traj_c[0] = cost
     best_cost = cost
@@ -952,7 +953,8 @@ def _lazy_core(D, xy, d_mode, dem, Q, first, last, succ, pred, route_of, load, s
         traj_R[it] = R
         traj_c[it] = cost
         traj_e[it] = nd
-    return (order[:R].copy(), cost, it, n_evals, traj_R[:it + 1].copy(), traj_c[:it + 1].copy(), traj_e[:it + 1].copy(), best_cost, best_order, best_first, best_succ, n_mismatch)
+        traj_m[it] = m
+    return (order[:R].copy(), cost, it, n_evals, traj_R[:it + 1].copy(), traj_c[:it + 1].copy(), traj_e[:it + 1].copy(), traj_m[:it + 1].copy(), best_cost, best_order, best_first, best_succ, n_mismatch)
 
 
 def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
@@ -1019,7 +1021,7 @@ def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
         seq_threshold = 0
     t0 = time.time()
     (
-    order, cost, it, n_evals, tR, tc, te,
+    order, cost, it, n_evals, tR, tc, te, tm,
     best_cost, best_order, best_first, best_succ, n_mismatch,
     ) = _lazy_core(
         D_arr, xy_arr, int(d_mode), dem, int(Q), first, last, succ, pred, route_of,
@@ -1034,7 +1036,7 @@ def reduce_routes_lazy(D, demand, Q, routes=None, exact=True, granular_k=None,
     if exact and n_mismatch:
         raise RuntimeError(f'lazy-exacta: {n_mismatch} discrepancias caché/fresco (no debería ocurrir)')
     sol = _routes_list(order, first, succ)
-    info = dict(trajectory=list(zip(tR.tolist(), tc.tolist())), evals_per_iter=te,
+    info = dict(trajectory=list(zip(tR.tolist(), tc.tolist())), evals_per_iter=te, moved_per_iter=tm,
                 iterations=int(it), n_evals=int(n_evals), time=time.time() - t0,
                 insertion_policy=insertion_policy, regret_k=int(regret_k) if regret else None,
                 n_apply_mismatch=int(n_mismatch))
