@@ -2,6 +2,7 @@
   "_comentario": "Calidad, número de vehículos y tiempo de los constructores en las 100 X. Ahorros aleatorizados con 64 arranques y 10 réplicas.",
   "tipo": "constructores",
   "nombre": "constructores_X",
+  "_horas_estimadas": 0.2,
   "instancias": [
     "X-n101-k25",
     "X-n106-k14",

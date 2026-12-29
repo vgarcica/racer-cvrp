@@ -2,6 +2,7 @@
   "_comentario": "Mejor de k arranques de los ahorros aleatorizados (k = 1...1024) frente al tiempo en las 10 belgas, con RACER (K = 50) como referencia. 3 réplicas.",
   "tipo": "rcw_arranques",
   "nombre": "ahorros_XXL",
+  "_horas_estimadas": 0.6,
   "instancias": [
     "Leuven1",
     "Leuven2",

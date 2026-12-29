@@ -2,6 +2,7 @@
   "_comentario": "Como rac_racer_X_1h, con todos los hilos del servidor.",
   "tipo": "constructores",
   "nombre": "rac_racer_X_12h",
+  "_horas_estimadas": 0.1,
   "instancias": [
     "X-n101-k25",
     "X-n106-k14",

@@ -2,6 +2,7 @@
   "_comentario": "CW con la lista de ahorros completa en las seis belgas en las que cabe en memoria.",
   "tipo": "constructores",
   "nombre": "cw_XXL",
+  "_horas_estimadas": 0.1,
   "instancias": [
     "Leuven1",
     "Leuven2",

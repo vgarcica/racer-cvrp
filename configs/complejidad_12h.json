@@ -2,6 +2,7 @@
   "_comentario": "Como complejidad_1h, con los 12 hilos del servidor y hasta 16 000 clientes.",
   "tipo": "constructores",
   "nombre": "complejidad_12h",
+  "_horas_estimadas": 2.6,
   "instancias": [
     "S-n500-L20-s0",
     "S-n500-L100-s0",

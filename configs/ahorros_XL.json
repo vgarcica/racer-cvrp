@@ -2,6 +2,7 @@
   "_comentario": "Mejor de k arranques de los ahorros aleatorizados (k = 1...1024) frente al tiempo en las 100 XL, con RACER (K = 50) como referencia. 3 réplicas.",
   "tipo": "rcw_arranques",
   "nombre": "ahorros_XL",
+  "_horas_estimadas": 2.5,
   "instancias": [
     "XL-n1048-k237",
     "XL-n1094-k157",

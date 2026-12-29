@@ -2,6 +2,7 @@
   "_comentario": "Crecimiento del tiempo con un hilo: sintéticas de 500 a 8000 clientes con unos 20 y unos 100 clientes por ruta. t_max 600 s, mediana de 3 ejecuciones.",
   "tipo": "constructores",
   "nombre": "complejidad_1h",
+  "_horas_estimadas": 1.5,
   "instancias": [
     "S-n500-L20-s0",
     "S-n500-L100-s0",

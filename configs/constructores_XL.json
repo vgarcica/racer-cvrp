@@ -2,6 +2,7 @@
   "_comentario": "Constructores en las 100 XL. Ahorros aleatorizados con 64 arranques y 5 réplicas.",
   "tipo": "constructores",
   "nombre": "constructores_XL",
+  "_horas_estimadas": 2,
   "instancias": [
     "XL-n1048-k237",
     "XL-n1094-k157",

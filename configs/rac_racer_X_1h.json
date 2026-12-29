@@ -2,6 +2,7 @@
   "_comentario": "RAC frente a RACER con el mismo código en las 100 X, con un hilo. 3 ejecuciones para el tiempo.",
   "tipo": "constructores",
   "nombre": "rac_racer_X_1h",
+  "_horas_estimadas": 0.1,
   "instancias": [
     "X-n101-k25",
     "X-n106-k14",

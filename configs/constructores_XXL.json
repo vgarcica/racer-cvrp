@@ -2,6 +2,7 @@
   "_comentario": "Constructores en las 10 belgas (3000-30 000 clientes), de menor a mayor. CW con lista completa va aparte (cw_XXL) porque no cabe en memoria a partir de 15 000.",
   "tipo": "constructores",
   "nombre": "constructores_XXL",
+  "_horas_estimadas": 2,
   "instancias": [
     "Leuven1",
     "Leuven2",
