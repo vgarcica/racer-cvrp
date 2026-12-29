@@ -2,7 +2,7 @@
 """Figuras del artículo 1 (versión v3 del manuscrito) a partir de los resultados guardados.
 
     python scripts/figuras_articulo1.py [RESULTADOS] [SALIDA]      # por defecto, results_v090 y figs
-SALIDA recibe fig_curvas.pdf (D6b), fig_complejidad.pdf (F2) y fig_final.pdf (F10, F6, F7, F8 y F9; con los que haya)."""
+SALIDA recibe fig_curvas.pdf (D6b), fig_complejidad.pdf (F2b, servidor) y fig_final.pdf (F10, F6, F7, F8 y F9; con los que haya)."""
 import os
 import sys
 
@@ -50,7 +50,7 @@ def curvas():
     fig.savefig(os.path.join(OUT, "fig_curvas.pdf"))
 
 
-def complejidad(exp="F2_complejidad_16hilos"):
+def complejidad(exp="F2b_complejidad_12hilos"):
     orden = [("RAC-control", "RAC", C_RAC, "-", "s"), ("RACER", "RACER, full scan", C_RACER, "-", "o"),
              ("RACERg50", "RACER, $K=50$", C_RACER, "--", "D"), ("CW", "Clarke–Wright", C_CW, "-", "^"),
              ("RCWg200", "Rand. savings, 64 starts", C_RCW, "--", "v"), ("CWg200", "Clarke–Wright, 200 neighbours", C_CW, ":", "x")]
@@ -78,7 +78,7 @@ def final():
     """Diferencia final RACER - ahorros aleatorizados frente a clientes por ruta, un panel por método de mejora."""
     f = T.final_por_instancia()
     fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.6), constrained_layout=True, sharey=True, sharex=True)
-    est = {"X": ("X", "o", C_CW), "XL": ("XL", "s", C_RCW), "Belgas": ("Belgian", "D", C_RACER)}
+    est = {"X": ("X", "o", C_CW), "XL": ("XL", "s", C_RCW), "Belgas": ("XXL (Belgian)", "D", C_RACER)}
     for ax, m, a in zip(axs, ("PyVRP", "FILO2"), "ab"):
         g = f[f.Motor == m]
         for k, (lab, mk, col) in est.items():

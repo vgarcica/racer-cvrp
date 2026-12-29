@@ -6,8 +6,8 @@
 Cada experimento se busca en RESULTADOS (por defecto results_v090) y, si no está, en results/; las carpetas del servidor,
 que llevan fecha y máquina en el nombre, se encuentran por el principio. Numeración de la versión v3 del manuscrito:
     T2  tab:equiv       RAC frente a RACER con un hilo (D0b); con 16 hilos, T2b (D0)
-    T3  tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (F1, F2)
-    T3b                 lo mismo con el número de simulaciones, que no depende de la máquina (F2)
+    T3  tab:complexity  pendiente b de log t frente a log n y tiempo en el tamaño mayor (F1 y F2b, servidor)
+    T3b                 lo mismo con el número de simulaciones, que no depende de la máquina (F2b)
     T4  tab:rcwk        mejor de k arranques de los ahorros aleatorizados en X (D1c); T4b, a igual tiempo que RACER
     T5  tab:eqtime      igual tiempo de construcción en las belgas (D6b)
     T6  tab:pub         construcción en las belgas (D6, D6b)
@@ -92,7 +92,7 @@ def t2_equiv(exp="D0b_rac_vs_racer_1hilo"):
 
 
 # ----------------------------------------------------------------------------------------------- T3
-def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("F2_complejidad_16hilos", "16 hilos"))):
+def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("F2b_complejidad_12hilos", "12 hilos"))):
     filas = []
     for exp, tit in exps:
         d = _ok(_csv(exp))
@@ -109,7 +109,7 @@ def t3_complexity(col="Tiempo (s)", exps=(("F1_complejidad_1hilo", "1 hilo"), ("
 
 
 def t3b_simulaciones():
-    return t3_complexity("Evaluaciones", (("F2_complejidad_16hilos", "simulaciones"),))
+    return t3_complexity("Evaluaciones", (("F2b_complejidad_12hilos", "simulaciones"),))
 
 
 # ----------------------------------------------------------------------------------------------- A1
