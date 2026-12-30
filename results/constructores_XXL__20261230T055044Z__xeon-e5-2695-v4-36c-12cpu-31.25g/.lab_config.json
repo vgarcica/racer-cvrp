@@ -1,0 +1,35 @@
+{
+    "_comentario": "Constructores en las 10 belgas (3000-30 000 clientes), de menor a mayor. CW con lista completa va aparte (cw_XXL) porque no cabe en memoria a partir de 15 000.",
+    "tipo": "constructores",
+    "nombre": "constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g",
+    "_horas_estimadas": 2,
+    "instancias": [
+        "Leuven1",
+        "Leuven2",
+        "Antwerp1",
+        "Antwerp2",
+        "Ghent1",
+        "Ghent2",
+        "Brussels1",
+        "Brussels2",
+        "Flanders1",
+        "Flanders2"
+    ],
+    "constructores": [
+        "CWg200",
+        "RCWg200",
+        "RACERg30",
+        "RACERg50",
+        "RACERg100",
+        "RACER"
+    ],
+    "replicas": 5,
+    "replicas_deterministas": 1,
+    "rcw": {
+        "max_arranques": 64
+    },
+    "t_max": 5400,
+    "liberar": true,
+    "hilos": 12,
+    "float32": true
+}

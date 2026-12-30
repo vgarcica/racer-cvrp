@@ -1,0 +1,140 @@
+
+=== [Panel HPC] Lanzamiento constructores_XXL | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=1,3,5,7,11,13,15,17,21,23,25,27 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-30 05:50:44 UTC ===
+
+=== /var/www/html/racer-cvrp/results/constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g (constructores)
+[constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | RCW {'max_arranques': 64, 't_s': None, 't_s100': None, 'fraccion': 0.05, 'beta': 0.3, 'lam': (0.1, 2.0), 'mu': (0.0, 1.0), 'nu': (0.0, 1.0), 'semilla': 12345}
+  Leuven1: n = 3000, D float32 0.03 GB, lectura 0.6 s, memoria pico 0.40 GB
+  Leuven1       CWg200           rep 0 | gap   3.84% (203 r) | mín. rutas 203 r   3.84% |    0.348 s
+  Leuven1       RCWg200          rep 0 | gap   3.30% (204 r) | mín. rutas 204 r   3.30% |    1.006 s | 64 arranques
+  Leuven1       RCWg200          rep 1 | gap   3.44% (203 r) | mín. rutas 203 r   3.44% |    1.022 s | 64 arranques
+  Leuven1       RCWg200          rep 2 | gap   3.47% (204 r) | mín. rutas 204 r   3.47% |    1.032 s | 64 arranques
+  Leuven1       RCWg200          rep 3 | gap   3.40% (204 r) | mín. rutas 204 r   3.40% |    1.141 s | 64 arranques
+  Leuven1       RCWg200          rep 4 | gap   3.42% (204 r) | mín. rutas 204 r   3.42% |    1.044 s | 64 arranques
+  Leuven1       RACERg30         rep 0 | gap   3.39% (203 r) | mín. rutas 203 r   3.39% |    0.951 s
+  Leuven1       RACERg50         rep 0 | gap   3.35% (203 r) | mín. rutas 203 r   3.35% |    0.783 s
+  Leuven1       RACERg100        rep 0 | gap   3.37% (203 r) | mín. rutas 203 r   3.37% |    0.842 s
+  Leuven1       RACER            rep 0 | gap   3.32% (203 r) | mín. rutas 203 r   3.32% |    2.799 s
+  Leuven2: n = 4000, D float32 0.06 GB, lectura 0.9 s, memoria pico 0.82 GB
+  Leuven2       CWg200           rep 0 | gap  12.71% (47 r) | mín. rutas 47 r  12.71% |    0.376 s
+  Leuven2       RCWg200          rep 0 | gap  10.44% (46 r) | mín. rutas 46 r  10.44% |    1.546 s | 64 arranques
+  Leuven2       RCWg200          rep 1 | gap  10.03% (46 r) | mín. rutas 46 r  10.03% |    1.800 s | 64 arranques
+  Leuven2       RCWg200          rep 2 | gap   9.71% (46 r) | mín. rutas 46 r   9.71% |    1.506 s | 64 arranques
+  Leuven2       RCWg200          rep 3 | gap   9.93% (46 r) | mín. rutas 46 r   9.93% |    1.618 s | 64 arranques
+  Leuven2       RCWg200          rep 4 | gap  10.57% (47 r) | mín. rutas 47 r  10.57% |    1.505 s | 64 arranques
+  Leuven2       RACERg30         rep 0 | gap  10.21% (46 r) | mín. rutas 46 r  10.21% |    1.640 s
+  Leuven2       RACERg50         rep 0 | gap   9.35% (46 r) | mín. rutas 46 r   9.35% |    1.511 s
+  Leuven2       RACERg100        rep 0 | gap   9.27% (46 r) | mín. rutas 46 r   9.27% |    1.711 s
+  Leuven2       RACER            rep 0 | gap  10.23% (46 r) | mín. rutas 46 r  10.23% |   27.347 s
+  Antwerp1: n = 6000, D float32 0.13 GB, lectura 1.9 s, memoria pico 1.03 GB
+  Antwerp1      CWg200           rep 0 | gap   4.32% (343 r) | mín. rutas 343 r   4.32% |    0.720 s
+  Antwerp1      RCWg200          rep 0 | gap   3.38% (344 r) | mín. rutas 344 r   3.38% |    2.612 s | 64 arranques
+  Antwerp1      RCWg200          rep 1 | gap   3.33% (343 r) | mín. rutas 343 r   3.33% |    2.387 s | 64 arranques
+  Antwerp1      RCWg200          rep 2 | gap   3.45% (344 r) | mín. rutas 344 r   3.45% |    2.937 s | 64 arranques
+  Antwerp1      RCWg200          rep 3 | gap   3.33% (343 r) | mín. rutas 343 r   3.33% |    2.729 s | 64 arranques
+  Antwerp1      RCWg200          rep 4 | gap   3.42% (344 r) | mín. rutas 344 r   3.42% |    2.730 s | 64 arranques
+  Antwerp1      RACERg30         rep 0 | gap   3.40% (343 r) | mín. rutas 343 r   3.40% |    3.118 s
+  Antwerp1      RACERg50         rep 0 | gap   3.55% (343 r) | mín. rutas 343 r   3.55% |    2.695 s
+  Antwerp1      RACERg100        rep 0 | gap   3.55% (343 r) | mín. rutas 343 r   3.55% |    2.770 s
+  Antwerp1      RACER            rep 0 | gap   3.50% (343 r) | mín. rutas 343 r   3.50% |   18.143 s
+  Antwerp2: n = 7000, D float32 0.18 GB, lectura 2.7 s, memoria pico 1.45 GB
+  Antwerp2      CWg200           rep 0 | gap  11.02% (120 r) | mín. rutas 120 r  11.02% |    1.000 s
+  Antwerp2      RCWg200          rep 0 | gap   8.24% (120 r) | mín. rutas 120 r   8.24% |    2.866 s | 64 arranques
+  Antwerp2      RCWg200          rep 1 | gap   8.60% (120 r) | mín. rutas 120 r   8.60% |    3.178 s | 64 arranques
+  Antwerp2      RCWg200          rep 2 | gap   8.28% (120 r) | mín. rutas 120 r   8.28% |    3.504 s | 64 arranques
+  Antwerp2      RCWg200          rep 3 | gap   8.33% (121 r) | mín. rutas 121 r   8.33% |    3.439 s | 64 arranques
+  Antwerp2      RCWg200          rep 4 | gap   8.47% (121 r) | mín. rutas 121 r   8.47% |    3.446 s | 64 arranques
+  Antwerp2      RACERg30         rep 0 | gap   8.06% (121 r) | mín. rutas 120 r   8.07% |    5.164 s
+  Antwerp2      RACERg50         rep 0 | gap   7.78% (120 r) | mín. rutas 120 r   7.78% |    4.865 s
+  Antwerp2      RACERg100        rep 0 | gap   7.50% (120 r) | mín. rutas 120 r   7.50% |    5.599 s
+  Antwerp2      RACER            rep 0 | gap   7.85% (122 r) | mín. rutas 120 r   7.86% |  113.364 s
+  Ghent1: n = 10000, D float32 0.37 GB, lectura 5.7 s, memoria pico 1.86 GB
+  Ghent1        CWg200           rep 0 | gap   4.36% (485 r) | mín. rutas 485 r   4.36% |    1.865 s
+  Ghent1        RCWg200          rep 0 | gap   3.38% (486 r) | mín. rutas 486 r   3.38% |    4.783 s | 64 arranques
+  Ghent1        RCWg200          rep 1 | gap   3.51% (486 r) | mín. rutas 486 r   3.51% |    4.776 s | 64 arranques
+  Ghent1        RCWg200          rep 2 | gap   3.30% (486 r) | mín. rutas 486 r   3.30% |    4.739 s | 64 arranques
+  Ghent1        RCWg200          rep 3 | gap   3.35% (486 r) | mín. rutas 486 r   3.35% |    4.558 s | 64 arranques
+  Ghent1        RCWg200          rep 4 | gap   3.53% (486 r) | mín. rutas 486 r   3.53% |    4.953 s | 64 arranques
+  Ghent1        RACERg30         rep 0 | gap   3.63% (485 r) | mín. rutas 485 r   3.63% |   12.899 s
+  Ghent1        RACERg50         rep 0 | gap   3.51% (485 r) | mín. rutas 485 r   3.51% |   12.097 s
+  Ghent1        RACERg100        rep 0 | gap   3.51% (485 r) | mín. rutas 485 r   3.51% |   13.121 s
+  Ghent1        RACER            rep 0 | gap   3.67% (485 r) | mín. rutas 485 r   3.67% |  108.633 s
+  Ghent2: n = 11000, D float32 0.45 GB, lectura 7.0 s, memoria pico 2.32 GB
+  Ghent2        CWg200           rep 0 | gap  11.58% (111 r) | mín. rutas 111 r  11.58% |    2.191 s
+  Ghent2        RCWg200          rep 0 | gap   9.61% (110 r) | mín. rutas 110 r   9.61% |    5.279 s | 64 arranques
+  Ghent2        RCWg200          rep 1 | gap   9.67% (111 r) | mín. rutas 111 r   9.67% |    5.807 s | 64 arranques
+  Ghent2        RCWg200          rep 2 | gap   9.05% (111 r) | mín. rutas 111 r   9.05% |    5.180 s | 64 arranques
+  Ghent2        RCWg200          rep 3 | gap   9.52% (110 r) | mín. rutas 110 r   9.52% |    5.801 s | 64 arranques
+  Ghent2        RCWg200          rep 4 | gap   9.74% (110 r) | mín. rutas 110 r   9.74% |    5.305 s | 64 arranques
+  Ghent2        RACERg30         rep 0 | gap   8.34% (110 r) | mín. rutas 110 r   8.34% |   11.843 s
+  Ghent2        RACERg50         rep 0 | gap   7.98% (111 r) | mín. rutas 110 r   8.03% |   11.682 s
+  Ghent2        RACERg100        rep 0 | gap   7.79% (111 r) | mín. rutas 110 r   7.88% |   14.145 s
+  Ghent2        RACER            rep 0 | gap   7.92% (111 r) | mín. rutas 110 r   8.06% |  351.071 s
+  Brussels1: n = 15000, D float32 0.84 GB, lectura 12.5 s, memoria pico 2.90 GB
+  Brussels1     CWg200           rep 0 | gap   6.09% (512 r) | mín. rutas 512 r   6.09% |    3.761 s
+  Brussels1     RCWg200          rep 0 | gap   5.00% (512 r) | mín. rutas 512 r   5.00% |    8.267 s | 64 arranques
+  Brussels1     RCWg200          rep 1 | gap   5.13% (512 r) | mín. rutas 512 r   5.13% |    8.723 s | 64 arranques
+  Brussels1     RCWg200          rep 2 | gap   4.77% (513 r) | mín. rutas 513 r   4.77% |    8.506 s | 64 arranques
+  Brussels1     RCWg200          rep 3 | gap   4.90% (512 r) | mín. rutas 512 r   4.90% |    8.320 s | 64 arranques
+  Brussels1     RCWg200          rep 4 | gap   4.84% (513 r) | mín. rutas 513 r   4.84% |    8.802 s | 64 arranques
+  Brussels1     RACERg30         rep 0 | gap   4.87% (512 r) | mín. rutas 512 r   4.87% |   28.778 s
+  Brussels1     RACERg50         rep 0 | gap   4.88% (512 r) | mín. rutas 512 r   4.88% |   27.353 s
+  Brussels1     RACERg100        rep 0 | gap   4.87% (512 r) | mín. rutas 512 r   4.87% |   29.728 s
+  Brussels1     RACER            rep 0 | gap   4.95% (512 r) | mín. rutas 512 r   4.95% |  341.761 s
+  Brussels2: n = 16000, D float32 0.95 GB, lectura 14.1 s, memoria pico 3.38 GB
+  Brussels2     CWg200           rep 0 | gap  11.04% (182 r) | mín. rutas 182 r  11.04% |    4.629 s
+  Brussels2     RCWg200          rep 0 | gap   9.45% (183 r) | mín. rutas 183 r   9.45% |    8.496 s | 64 arranques
+  Brussels2     RCWg200          rep 1 | gap   9.55% (183 r) | mín. rutas 183 r   9.55% |    9.492 s | 64 arranques
+  Brussels2     RCWg200          rep 2 | gap   9.32% (182 r) | mín. rutas 182 r   9.32% |    8.812 s | 64 arranques
+  Brussels2     RCWg200          rep 3 | gap   9.39% (184 r) | mín. rutas 184 r   9.39% |    9.216 s | 64 arranques
+  Brussels2     RCWg200          rep 4 | gap   9.54% (182 r) | mín. rutas 182 r   9.54% |    9.542 s | 64 arranques
+  Brussels2     RACERg30         rep 0 | gap   7.79% (183 r) | mín. rutas 182 r   7.82% |   33.619 s
+  Brussels2     RACERg50         rep 0 | gap   7.55% (183 r) | mín. rutas 182 r   7.64% |   34.120 s
+  Brussels2     RACERg100        rep 0 | gap   7.52% (183 r) | mín. rutas 182 r   7.58% |   38.530 s
+  Brussels2     RACER            rep 0 | gap   8.15% (183 r) | mín. rutas 182 r   8.23% |  824.339 s
+  Flanders1: n = 20000, D float32 1.49 GB, lectura 22.3 s, memoria pico 4.27 GB
+  Flanders1     CWg200           rep 0 | gap   3.75% (684 r) | mín. rutas 684 r   3.75% |    6.401 s
+  Flanders1     RCWg200          rep 0 | gap   3.11% (685 r) | mín. rutas 685 r   3.11% |   12.275 s | 64 arranques
+  Flanders1     RCWg200          rep 1 | gap   3.12% (684 r) | mín. rutas 684 r   3.12% |   12.162 s | 64 arranques
+  Flanders1     RCWg200          rep 2 | gap   3.18% (684 r) | mín. rutas 684 r   3.18% |   12.752 s | 64 arranques
+  Flanders1     RCWg200          rep 3 | gap   3.13% (685 r) | mín. rutas 685 r   3.13% |   11.917 s | 64 arranques
+  Flanders1     RCWg200          rep 4 | gap   3.23% (684 r) | mín. rutas 684 r   3.23% |   12.636 s | 64 arranques
+  Flanders1     RACERg30         rep 0 | gap   3.28% (684 r) | mín. rutas 684 r   3.28% |   68.267 s
+  Flanders1     RACERg50         rep 0 | gap   3.20% (684 r) | mín. rutas 684 r   3.20% |   57.392 s
+  Flanders1     RACERg100        rep 0 | gap   3.22% (684 r) | mín. rutas 684 r   3.22% |   59.465 s
+  Flanders1     RACER            rep 0 | gap   3.26% (684 r) | mín. rutas 684 r   3.26% |  600.282 s
+  Flanders2: n = 30000, D float32 3.35 GB, lectura 50.8 s, memoria pico 7.12 GB
+  Flanders2     CWg200           rep 0 | gap   9.54% (256 r) | mín. rutas 256 r   9.54% |   13.676 s
+  Flanders2     RCWg200          rep 0 | gap   8.42% (256 r) | mín. rutas 256 r   8.42% |   22.270 s | 64 arranques
+  Flanders2     RCWg200          rep 1 | gap   8.48% (257 r) | mín. rutas 257 r   8.48% |   22.913 s | 64 arranques
+  Flanders2     RCWg200          rep 2 | gap   8.32% (257 r) | mín. rutas 257 r   8.32% |   22.063 s | 64 arranques
+  Flanders2     RCWg200          rep 3 | gap   8.28% (257 r) | mín. rutas 257 r   8.28% |   23.047 s | 64 arranques
+  Flanders2     RCWg200          rep 4 | gap   8.60% (258 r) | mín. rutas 258 r   8.60% |   22.904 s | 64 arranques
+  Flanders2     RACERg30         rep 0 | gap   7.58% (256 r) | mín. rutas 256 r   7.58% |  128.238 s
+  Flanders2     RACERg50         rep 0 | gap   7.25% (256 r) | mín. rutas 256 r   7.25% |  129.950 s
+  Flanders2     RACERg100        rep 0 | gap   7.23% (257 r) | mín. rutas 256 r   7.23% |  144.075 s
+  Flanders2     RACER            rep 0 | gap   7.20% (258 r) | mín. rutas 256 r   7.34% | 3678.219 s
+Constructor  CWg200  RCWg200  RACERg30  RACERg50  RACERg100  RACER
+Leuven1        3.84     3.40      3.39      3.35       3.37   3.32
+Leuven2       12.71    10.14     10.21      9.35       9.27  10.23
+Antwerp1       4.32     3.38      3.40      3.55       3.55   3.50
+Antwerp2      11.02     8.38      8.06      7.78       7.50   7.85
+Ghent1         4.36     3.41      3.63      3.51       3.51   3.67
+Ghent2        11.58     9.52      8.34      7.98       7.79   7.92
+Brussels1      6.09     4.93      4.87      4.88       4.87   4.95
+Brussels2     11.04     9.45      7.79      7.55       7.52   8.15
+Flanders1      3.75     3.15      3.28      3.20       3.22   3.26
+Flanders2      9.54     8.42      7.58      7.25       7.23   7.20
+Media          7.83     6.42      6.06      5.84       5.78   6.01
+Constructor  CWg200  RCWg200  RACERg30  RACERg50  RACERg100     RACER
+Instancia                                                            
+Leuven1       0.348    1.049     0.951     0.783      0.842     2.799
+Leuven2       0.376    1.595     1.640     1.511      1.711    27.347
+Antwerp1      0.720    2.679     3.118     2.695      2.770    18.143
+Antwerp2      1.000    3.287     5.164     4.865      5.599   113.364
+Ghent1        1.865    4.762    12.899    12.097     13.121   108.633
+Ghent2        2.191    5.474    11.843    11.682     14.145   351.071
+Brussels1     3.761    8.524    28.778    27.353     29.728   341.761
+Brussels2     4.629    9.112    33.619    34.120     38.530   824.339
+Flanders1     6.401   12.348    68.267    57.392     59.465   600.282
+Flanders2    13.676   22.639   128.238   129.950    144.075  3678.219
+=== constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 7469 s -> /var/www/html/racer-cvrp/results/constructores_XXL__20261230T055044Z__xeon-e5-2695-v4-36c-12cpu-31.25g
