@@ -1,0 +1,911 @@
+
+=== [Panel HPC] Lanzamiento rac_racer_X_1h | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=0,2,4,6,8,12,18,24,26,28,30,34 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-30 00:46:02 UTC ===
+rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g: se ignora --hilos 12; este experimento se mide con 1.
+
+=== /var/www/html/racer-cvrp/results/rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g (constructores)
+[rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 1 hilos | D float32 | RCW {'max_arranques': 64, 't_s': None, 't_s100': None, 'fraccion': 0.05, 'beta': 0.3, 'lam': (0.1, 2.0), 'mu': (0.0, 1.0), 'nu': (0.0, 1.0), 'semilla': 12345}
+  X-n101-k25: n = 100, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.31 GB
+  X-n101-k25    RAC-control      rep 0 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.010 s
+  X-n101-k25    RAC-control      rep 1 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.009 s
+  X-n101-k25    RAC-control      rep 2 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.010 s
+  X-n101-k25    RACER            rep 0 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.003 s
+  X-n101-k25    RACER            rep 1 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.003 s
+  X-n101-k25    RACER            rep 2 | gap   4.67% (28 r) | mín. rutas 28 r   4.67% |    0.003 s
+  X-n106-k14: n = 105, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n106-k14    RAC-control      rep 0 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.011 s
+  X-n106-k14    RAC-control      rep 1 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.011 s
+  X-n106-k14    RAC-control      rep 2 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.011 s
+  X-n106-k14    RACER            rep 0 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.005 s
+  X-n106-k14    RACER            rep 1 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.006 s
+  X-n106-k14    RACER            rep 2 | gap   3.21% (14 r) | mín. rutas 14 r   3.21% |    0.005 s
+  X-n110-k13: n = 109, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n110-k13    RAC-control      rep 0 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.014 s
+  X-n110-k13    RAC-control      rep 1 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.014 s
+  X-n110-k13    RAC-control      rep 2 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.013 s
+  X-n110-k13    RACER            rep 0 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.004 s
+  X-n110-k13    RACER            rep 1 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.004 s
+  X-n110-k13    RACER            rep 2 | gap   4.07% (13 r) | mín. rutas 13 r   4.07% |    0.004 s
+  X-n115-k10: n = 114, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n115-k10    RAC-control      rep 0 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.015 s
+  X-n115-k10    RAC-control      rep 1 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.016 s
+  X-n115-k10    RAC-control      rep 2 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.018 s
+  X-n115-k10    RACER            rep 0 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.005 s
+  X-n115-k10    RACER            rep 1 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.005 s
+  X-n115-k10    RACER            rep 2 | gap   5.92% (11 r) | mín. rutas 10 r   7.99% |    0.005 s
+  X-n120-k6: n = 119, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n120-k6     RAC-control      rep 0 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.016 s
+  X-n120-k6     RAC-control      rep 1 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.016 s
+  X-n120-k6     RAC-control      rep 2 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.017 s
+  X-n120-k6     RACER            rep 0 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.007 s
+  X-n120-k6     RACER            rep 1 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.007 s
+  X-n120-k6     RACER            rep 2 | gap   8.18% (6 r) | mín. rutas 6 r   8.18% |    0.007 s
+  X-n125-k30: n = 124, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n125-k30    RAC-control      rep 0 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.015 s
+  X-n125-k30    RAC-control      rep 1 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.016 s
+  X-n125-k30    RAC-control      rep 2 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.016 s
+  X-n125-k30    RACER            rep 0 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.006 s
+  X-n125-k30    RACER            rep 1 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.005 s
+  X-n125-k30    RACER            rep 2 | gap   3.85% (31 r) | mín. rutas 31 r   3.85% |    0.005 s
+  X-n129-k18: n = 128, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n129-k18    RAC-control      rep 0 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.020 s
+  X-n129-k18    RAC-control      rep 1 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.018 s
+  X-n129-k18    RAC-control      rep 2 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.019 s
+  X-n129-k18    RACER            rep 0 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.007 s
+  X-n129-k18    RACER            rep 1 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.008 s
+  X-n129-k18    RACER            rep 2 | gap   2.87% (18 r) | mín. rutas 18 r   2.87% |    0.007 s
+  X-n134-k13: n = 133, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n134-k13    RAC-control      rep 0 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.022 s
+  X-n134-k13    RAC-control      rep 1 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.021 s
+  X-n134-k13    RAC-control      rep 2 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.021 s
+  X-n134-k13    RACER            rep 0 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.009 s
+  X-n134-k13    RACER            rep 1 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.008 s
+  X-n134-k13    RACER            rep 2 | gap   6.16% (14 r) | mín. rutas 13 r  49.84% |    0.010 s
+  X-n139-k10: n = 138, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n139-k10    RAC-control      rep 0 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.024 s
+  X-n139-k10    RAC-control      rep 1 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.023 s
+  X-n139-k10    RAC-control      rep 2 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.025 s
+  X-n139-k10    RACER            rep 0 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.006 s
+  X-n139-k10    RACER            rep 1 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.008 s
+  X-n139-k10    RACER            rep 2 | gap   4.59% (10 r) | mín. rutas 10 r   4.59% |    0.008 s
+  X-n143-k7: n = 142, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n143-k7     RAC-control      rep 0 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.026 s
+  X-n143-k7     RAC-control      rep 1 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.027 s
+  X-n143-k7     RAC-control      rep 2 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.027 s
+  X-n143-k7     RACER            rep 0 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.011 s
+  X-n143-k7     RACER            rep 1 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.010 s
+  X-n143-k7     RACER            rep 2 | gap   6.78% (7 r) | mín. rutas 7 r   6.78% |    0.010 s
+  X-n148-k46: n = 147, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n148-k46    RAC-control      rep 0 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.022 s
+  X-n148-k46    RAC-control      rep 1 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.021 s
+  X-n148-k46    RAC-control      rep 2 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.022 s
+  X-n148-k46    RACER            rep 0 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.006 s
+  X-n148-k46    RACER            rep 1 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.006 s
+  X-n148-k46    RACER            rep 2 | gap   2.84% (48 r) | mín. rutas 47 r   7.60% |    0.006 s
+  X-n153-k22: n = 152, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n153-k22    RAC-control      rep 0 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.028 s
+  X-n153-k22    RAC-control      rep 1 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.028 s
+  X-n153-k22    RAC-control      rep 2 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.028 s
+  X-n153-k22    RACER            rep 0 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.009 s
+  X-n153-k22    RACER            rep 1 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.009 s
+  X-n153-k22    RACER            rep 2 | gap   4.60% (25 r) | mín. rutas 24 r   5.25% |    0.010 s
+  X-n157-k13: n = 156, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n157-k13    RAC-control      rep 0 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.033 s
+  X-n157-k13    RAC-control      rep 1 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.030 s
+  X-n157-k13    RAC-control      rep 2 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.032 s
+  X-n157-k13    RACER            rep 0 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.011 s
+  X-n157-k13    RACER            rep 1 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.012 s
+  X-n157-k13    RACER            rep 2 | gap   4.97% (13 r) | mín. rutas 13 r   4.97% |    0.011 s
+  X-n162-k11: n = 161, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n162-k11    RAC-control      rep 0 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.037 s
+  X-n162-k11    RAC-control      rep 1 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.038 s
+  X-n162-k11    RAC-control      rep 2 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.035 s
+  X-n162-k11    RACER            rep 0 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.010 s
+  X-n162-k11    RACER            rep 1 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.010 s
+  X-n162-k11    RACER            rep 2 | gap   6.87% (11 r) | mín. rutas 11 r   6.87% |    0.010 s
+  X-n167-k10: n = 166, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n167-k10    RAC-control      rep 0 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.038 s
+  X-n167-k10    RAC-control      rep 1 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.037 s
+  X-n167-k10    RAC-control      rep 2 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.038 s
+  X-n167-k10    RACER            rep 0 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.012 s
+  X-n167-k10    RACER            rep 1 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.013 s
+  X-n167-k10    RACER            rep 2 | gap   6.35% (10 r) | mín. rutas 10 r   6.35% |    0.012 s
+  X-n172-k51: n = 171, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n172-k51    RAC-control      rep 0 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.032 s
+  X-n172-k51    RAC-control      rep 1 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.032 s
+  X-n172-k51    RAC-control      rep 2 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.031 s
+  X-n172-k51    RACER            rep 0 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.008 s
+  X-n172-k51    RACER            rep 1 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.008 s
+  X-n172-k51    RACER            rep 2 | gap   3.22% (55 r) | mín. rutas 53 r  11.57% |    0.008 s
+  X-n176-k26: n = 175, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n176-k26    RAC-control      rep 0 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.043 s
+  X-n176-k26    RAC-control      rep 1 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.039 s
+  X-n176-k26    RAC-control      rep 2 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.045 s
+  X-n176-k26    RACER            rep 0 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.013 s
+  X-n176-k26    RACER            rep 1 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.012 s
+  X-n176-k26    RACER            rep 2 | gap   3.11% (27 r) | mín. rutas 27 r   3.11% |    0.013 s
+  X-n181-k23: n = 180, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n181-k23    RAC-control      rep 0 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.042 s
+  X-n181-k23    RAC-control      rep 1 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.046 s
+  X-n181-k23    RAC-control      rep 2 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.049 s
+  X-n181-k23    RACER            rep 0 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.011 s
+  X-n181-k23    RACER            rep 1 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.013 s
+  X-n181-k23    RACER            rep 2 | gap   2.40% (23 r) | mín. rutas 23 r   2.40% |    0.012 s
+  X-n186-k15: n = 185, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n186-k15    RAC-control      rep 0 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.057 s
+  X-n186-k15    RAC-control      rep 1 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.051 s
+  X-n186-k15    RAC-control      rep 2 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.052 s
+  X-n186-k15    RACER            rep 0 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.015 s
+  X-n186-k15    RACER            rep 1 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.016 s
+  X-n186-k15    RACER            rep 2 | gap   5.95% (15 r) | mín. rutas 15 r   5.95% |    0.015 s
+  X-n190-k8: n = 189, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n190-k8     RAC-control      rep 0 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.056 s
+  X-n190-k8     RAC-control      rep 1 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.056 s
+  X-n190-k8     RAC-control      rep 2 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.054 s
+  X-n190-k8     RACER            rep 0 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.023 s
+  X-n190-k8     RACER            rep 1 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.022 s
+  X-n190-k8     RACER            rep 2 | gap   4.70% (8 r) | mín. rutas 8 r   4.70% |    0.022 s
+  X-n195-k51: n = 194, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n195-k51    RAC-control      rep 0 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.046 s
+  X-n195-k51    RAC-control      rep 1 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.047 s
+  X-n195-k51    RAC-control      rep 2 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.046 s
+  X-n195-k51    RACER            rep 0 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.009 s
+  X-n195-k51    RACER            rep 1 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.013 s
+  X-n195-k51    RACER            rep 2 | gap   2.51% (54 r) | mín. rutas 53 r   3.45% |    0.011 s
+  X-n200-k36: n = 199, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n200-k36    RAC-control      rep 0 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.055 s
+  X-n200-k36    RAC-control      rep 1 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.052 s
+  X-n200-k36    RAC-control      rep 2 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.050 s
+  X-n200-k36    RACER            rep 0 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.013 s
+  X-n200-k36    RACER            rep 1 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.013 s
+  X-n200-k36    RACER            rep 2 | gap   3.77% (37 r) | mín. rutas 37 r   3.77% |    0.013 s
+  X-n204-k19: n = 203, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n204-k19    RAC-control      rep 0 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.060 s
+  X-n204-k19    RAC-control      rep 1 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.060 s
+  X-n204-k19    RAC-control      rep 2 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.064 s
+  X-n204-k19    RACER            rep 0 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.014 s
+  X-n204-k19    RACER            rep 1 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.014 s
+  X-n204-k19    RACER            rep 2 | gap   6.54% (19 r) | mín. rutas 19 r   6.54% |    0.015 s
+  X-n209-k16: n = 208, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n209-k16    RAC-control      rep 0 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.066 s
+  X-n209-k16    RAC-control      rep 1 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.067 s
+  X-n209-k16    RAC-control      rep 2 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.066 s
+  X-n209-k16    RACER            rep 0 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.019 s
+  X-n209-k16    RACER            rep 1 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.021 s
+  X-n209-k16    RACER            rep 2 | gap   5.58% (16 r) | mín. rutas 16 r   5.58% |    0.019 s
+  X-n214-k11: n = 213, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n214-k11    RAC-control      rep 0 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.072 s
+  X-n214-k11    RAC-control      rep 1 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.072 s
+  X-n214-k11    RAC-control      rep 2 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.071 s
+  X-n214-k11    RACER            rep 0 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.025 s
+  X-n214-k11    RACER            rep 1 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.023 s
+  X-n214-k11    RACER            rep 2 | gap   8.34% (12 r) | mín. rutas 11 r  18.58% |    0.023 s
+  X-n219-k73: n = 218, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n219-k73    RAC-control      rep 0 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.056 s
+  X-n219-k73    RAC-control      rep 1 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.053 s
+  X-n219-k73    RAC-control      rep 2 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.054 s
+  X-n219-k73    RACER            rep 0 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.015 s
+  X-n219-k73    RACER            rep 1 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.014 s
+  X-n219-k73    RACER            rep 2 | gap   0.59% (73 r) | mín. rutas 73 r   0.59% |    0.014 s
+  X-n223-k34: n = 222, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n223-k34    RAC-control      rep 0 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.074 s
+  X-n223-k34    RAC-control      rep 1 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.075 s
+  X-n223-k34    RAC-control      rep 2 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.077 s
+  X-n223-k34    RACER            rep 0 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.016 s
+  X-n223-k34    RACER            rep 1 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.015 s
+  X-n223-k34    RACER            rep 2 | gap   3.56% (35 r) | mín. rutas 34 r  11.26% |    0.015 s
+  X-n228-k23: n = 227, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n228-k23    RAC-control      rep 0 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.086 s
+  X-n228-k23    RAC-control      rep 1 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.083 s
+  X-n228-k23    RAC-control      rep 2 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.084 s
+  X-n228-k23    RACER            rep 0 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.018 s
+  X-n228-k23    RACER            rep 1 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.019 s
+  X-n228-k23    RACER            rep 2 | gap   4.84% (24 r) | mín. rutas 23 r   9.42% |    0.020 s
+  X-n233-k16: n = 232, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n233-k16    RAC-control      rep 0 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.094 s
+  X-n233-k16    RAC-control      rep 1 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.095 s
+  X-n233-k16    RAC-control      rep 2 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.095 s
+  X-n233-k16    RACER            rep 0 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.019 s
+  X-n233-k16    RACER            rep 1 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.023 s
+  X-n233-k16    RACER            rep 2 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.020 s
+  X-n237-k14: n = 236, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n237-k14    RAC-control      rep 0 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.097 s
+  X-n237-k14    RAC-control      rep 1 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.106 s
+  X-n237-k14    RAC-control      rep 2 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.099 s
+  X-n237-k14    RACER            rep 0 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.027 s
+  X-n237-k14    RACER            rep 1 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.029 s
+  X-n237-k14    RACER            rep 2 | gap   6.94% (14 r) | mín. rutas 14 r   6.94% |    0.029 s
+  X-n242-k48: n = 241, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n242-k48    RAC-control      rep 0 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.085 s
+  X-n242-k48    RAC-control      rep 1 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.085 s
+  X-n242-k48    RAC-control      rep 2 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.084 s
+  X-n242-k48    RACER            rep 0 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.021 s
+  X-n242-k48    RACER            rep 1 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.020 s
+  X-n242-k48    RACER            rep 2 | gap   1.28% (48 r) | mín. rutas 48 r   1.28% |    0.022 s
+  X-n247-k50: n = 246, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n247-k50    RAC-control      rep 0 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.093 s
+  X-n247-k50    RAC-control      rep 1 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.093 s
+  X-n247-k50    RAC-control      rep 2 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.092 s
+  X-n247-k50    RACER            rep 0 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.020 s
+  X-n247-k50    RACER            rep 1 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.020 s
+  X-n247-k50    RACER            rep 2 | gap   5.57% (55 r) | mín. rutas 53 r   6.44% |    0.022 s
+  X-n251-k28: n = 250, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n251-k28    RAC-control      rep 0 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.103 s
+  X-n251-k28    RAC-control      rep 1 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.104 s
+  X-n251-k28    RAC-control      rep 2 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.103 s
+  X-n251-k28    RACER            rep 0 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.023 s
+  X-n251-k28    RACER            rep 1 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.024 s
+  X-n251-k28    RACER            rep 2 | gap   4.42% (28 r) | mín. rutas 28 r   4.42% |    0.025 s
+  X-n256-k16: n = 255, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n256-k16    RAC-control      rep 0 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.127 s
+  X-n256-k16    RAC-control      rep 1 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.133 s
+  X-n256-k16    RAC-control      rep 2 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.135 s
+  X-n256-k16    RACER            rep 0 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.022 s
+  X-n256-k16    RACER            rep 1 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.022 s
+  X-n256-k16    RACER            rep 2 | gap   6.71% (17 r) | mín. rutas 17 r   6.71% |    0.023 s
+  X-n261-k13: n = 260, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n261-k13    RAC-control      rep 0 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.123 s
+  X-n261-k13    RAC-control      rep 1 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.127 s
+  X-n261-k13    RAC-control      rep 2 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.125 s
+  X-n261-k13    RACER            rep 0 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.039 s
+  X-n261-k13    RACER            rep 1 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.036 s
+  X-n261-k13    RACER            rep 2 | gap   7.78% (13 r) | mín. rutas 13 r   7.78% |    0.037 s
+  X-n266-k58: n = 265, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n266-k58    RAC-control      rep 0 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.110 s
+  X-n266-k58    RAC-control      rep 1 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.109 s
+  X-n266-k58    RAC-control      rep 2 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.108 s
+  X-n266-k58    RACER            rep 0 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.029 s
+  X-n266-k58    RACER            rep 1 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.027 s
+  X-n266-k58    RACER            rep 2 | gap   3.37% (61 r) | mín. rutas 60 r   3.44% |    0.027 s
+  X-n270-k35: n = 269, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n270-k35    RAC-control      rep 0 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.124 s
+  X-n270-k35    RAC-control      rep 1 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.130 s
+  X-n270-k35    RAC-control      rep 2 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.127 s
+  X-n270-k35    RACER            rep 0 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.022 s
+  X-n270-k35    RACER            rep 1 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.022 s
+  X-n270-k35    RACER            rep 2 | gap   3.52% (37 r) | mín. rutas 37 r   3.52% |    0.022 s
+  X-n275-k28: n = 274, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n275-k28    RAC-control      rep 0 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.136 s
+  X-n275-k28    RAC-control      rep 1 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.129 s
+  X-n275-k28    RAC-control      rep 2 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.131 s
+  X-n275-k28    RACER            rep 0 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.028 s
+  X-n275-k28    RACER            rep 1 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.029 s
+  X-n275-k28    RACER            rep 2 | gap   4.34% (28 r) | mín. rutas 28 r   4.34% |    0.033 s
+  X-n280-k17: n = 279, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n280-k17    RAC-control      rep 0 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.169 s
+  X-n280-k17    RAC-control      rep 1 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.152 s
+  X-n280-k17    RAC-control      rep 2 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.150 s
+  X-n280-k17    RACER            rep 0 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.040 s
+  X-n280-k17    RACER            rep 1 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.038 s
+  X-n280-k17    RACER            rep 2 | gap   6.27% (17 r) | mín. rutas 17 r   6.27% |    0.039 s
+  X-n284-k15: n = 283, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n284-k15    RAC-control      rep 0 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.152 s
+  X-n284-k15    RAC-control      rep 1 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.155 s
+  X-n284-k15    RAC-control      rep 2 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.151 s
+  X-n284-k15    RACER            rep 0 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.044 s
+  X-n284-k15    RACER            rep 1 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.043 s
+  X-n284-k15    RACER            rep 2 | gap   9.51% (15 r) | mín. rutas 15 r   9.51% |    0.045 s
+  X-n289-k60: n = 288, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n289-k60    RAC-control      rep 0 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.140 s
+  X-n289-k60    RAC-control      rep 1 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.140 s
+  X-n289-k60    RAC-control      rep 2 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.138 s
+  X-n289-k60    RACER            rep 0 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.034 s
+  X-n289-k60    RACER            rep 1 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.035 s
+  X-n289-k60    RACER            rep 2 | gap   3.27% (64 r) | mín. rutas 62 r   6.15% |    0.035 s
+  X-n294-k50: n = 293, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n294-k50    RAC-control      rep 0 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.163 s
+  X-n294-k50    RAC-control      rep 1 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.155 s
+  X-n294-k50    RAC-control      rep 2 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.162 s
+  X-n294-k50    RACER            rep 0 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.027 s
+  X-n294-k50    RACER            rep 1 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.026 s
+  X-n294-k50    RACER            rep 2 | gap   2.79% (52 r) | mín. rutas 51 r   3.65% |    0.027 s
+  X-n298-k31: n = 297, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n298-k31    RAC-control      rep 0 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.181 s
+  X-n298-k31    RAC-control      rep 1 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.168 s
+  X-n298-k31    RAC-control      rep 2 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.169 s
+  X-n298-k31    RACER            rep 0 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.031 s
+  X-n298-k31    RACER            rep 1 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.030 s
+  X-n298-k31    RACER            rep 2 | gap   4.60% (32 r) | mín. rutas 31 r   7.69% |    0.031 s
+  X-n303-k21: n = 302, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n303-k21    RAC-control      rep 0 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.186 s
+  X-n303-k21    RAC-control      rep 1 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.195 s
+  X-n303-k21    RAC-control      rep 2 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.192 s
+  X-n303-k21    RACER            rep 0 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.035 s
+  X-n303-k21    RACER            rep 1 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.037 s
+  X-n303-k21    RACER            rep 2 | gap   6.81% (21 r) | mín. rutas 21 r   6.81% |    0.035 s
+  X-n308-k13: n = 307, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n308-k13    RAC-control      rep 0 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.202 s
+  X-n308-k13    RAC-control      rep 1 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.196 s
+  X-n308-k13    RAC-control      rep 2 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.200 s
+  X-n308-k13    RACER            rep 0 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.056 s
+  X-n308-k13    RACER            rep 1 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.057 s
+  X-n308-k13    RACER            rep 2 | gap   7.22% (13 r) | mín. rutas 13 r   7.22% |    0.056 s
+  X-n313-k71: n = 312, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n313-k71    RAC-control      rep 0 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.170 s
+  X-n313-k71    RAC-control      rep 1 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.166 s
+  X-n313-k71    RAC-control      rep 2 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.168 s
+  X-n313-k71    RACER            rep 0 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.032 s
+  X-n313-k71    RACER            rep 1 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.031 s
+  X-n313-k71    RACER            rep 2 | gap   3.25% (75 r) | mín. rutas 73 r   6.97% |    0.032 s
+  X-n317-k53: n = 316, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n317-k53    RAC-control      rep 0 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.186 s
+  X-n317-k53    RAC-control      rep 1 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.187 s
+  X-n317-k53    RAC-control      rep 2 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.181 s
+  X-n317-k53    RACER            rep 0 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.044 s
+  X-n317-k53    RACER            rep 1 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.042 s
+  X-n317-k53    RACER            rep 2 | gap   1.30% (53 r) | mín. rutas 53 r   1.30% |    0.043 s
+  X-n322-k28: n = 321, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n322-k28    RAC-control      rep 0 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.220 s
+  X-n322-k28    RAC-control      rep 1 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.221 s
+  X-n322-k28    RAC-control      rep 2 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.219 s
+  X-n322-k28    RACER            rep 0 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.033 s
+  X-n322-k28    RACER            rep 1 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.035 s
+  X-n322-k28    RACER            rep 2 | gap   5.94% (29 r) | mín. rutas 29 r   5.94% |    0.034 s
+  X-n327-k20: n = 326, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n327-k20    RAC-control      rep 0 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.223 s
+  X-n327-k20    RAC-control      rep 1 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.227 s
+  X-n327-k20    RAC-control      rep 2 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.224 s
+  X-n327-k20    RACER            rep 0 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.054 s
+  X-n327-k20    RACER            rep 1 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.057 s
+  X-n327-k20    RACER            rep 2 | gap   7.48% (20 r) | mín. rutas 20 r   7.48% |    0.053 s
+  X-n331-k15: n = 330, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n331-k15    RAC-control      rep 0 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.237 s
+  X-n331-k15    RAC-control      rep 1 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.231 s
+  X-n331-k15    RAC-control      rep 2 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.232 s
+  X-n331-k15    RACER            rep 0 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.055 s
+  X-n331-k15    RACER            rep 1 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.059 s
+  X-n331-k15    RACER            rep 2 | gap   9.02% (15 r) | mín. rutas 15 r   9.02% |    0.060 s
+  X-n336-k84: n = 335, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n336-k84    RAC-control      rep 0 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.203 s
+  X-n336-k84    RAC-control      rep 1 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.206 s
+  X-n336-k84    RAC-control      rep 2 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.213 s
+  X-n336-k84    RACER            rep 0 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.040 s
+  X-n336-k84    RACER            rep 1 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.037 s
+  X-n336-k84    RACER            rep 2 | gap   2.63% (89 r) | mín. rutas 86 r   7.28% |    0.038 s
+  X-n344-k43: n = 343, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n344-k43    RAC-control      rep 0 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.247 s
+  X-n344-k43    RAC-control      rep 1 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.245 s
+  X-n344-k43    RAC-control      rep 2 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.239 s
+  X-n344-k43    RACER            rep 0 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.036 s
+  X-n344-k43    RACER            rep 1 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.039 s
+  X-n344-k43    RACER            rep 2 | gap   4.67% (44 r) | mín. rutas 44 r   4.67% |    0.036 s
+  X-n351-k40: n = 350, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n351-k40    RAC-control      rep 0 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.258 s
+  X-n351-k40    RAC-control      rep 1 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.295 s
+  X-n351-k40    RAC-control      rep 2 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.283 s
+  X-n351-k40    RACER            rep 0 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.051 s
+  X-n351-k40    RACER            rep 1 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.053 s
+  X-n351-k40    RACER            rep 2 | gap   3.74% (41 r) | mín. rutas 41 r   3.74% |    0.049 s
+  X-n359-k29: n = 358, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n359-k29    RAC-control      rep 0 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.286 s
+  X-n359-k29    RAC-control      rep 1 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.300 s
+  X-n359-k29    RAC-control      rep 2 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.288 s
+  X-n359-k29    RACER            rep 0 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.066 s
+  X-n359-k29    RACER            rep 1 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.063 s
+  X-n359-k29    RACER            rep 2 | gap   3.15% (29 r) | mín. rutas 29 r   3.15% |    0.062 s
+  X-n367-k17: n = 366, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n367-k17    RAC-control      rep 0 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.341 s
+  X-n367-k17    RAC-control      rep 1 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.337 s
+  X-n367-k17    RAC-control      rep 2 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.331 s
+  X-n367-k17    RACER            rep 0 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.070 s
+  X-n367-k17    RACER            rep 1 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.072 s
+  X-n367-k17    RACER            rep 2 | gap   6.30% (17 r) | mín. rutas 17 r   6.30% |    0.074 s
+  X-n376-k94: n = 375, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n376-k94    RAC-control      rep 0 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.272 s
+  X-n376-k94    RAC-control      rep 1 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.272 s
+  X-n376-k94    RAC-control      rep 2 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.265 s
+  X-n376-k94    RACER            rep 0 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.052 s
+  X-n376-k94    RACER            rep 1 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.052 s
+  X-n376-k94    RACER            rep 2 | gap   0.84% (94 r) | mín. rutas 94 r   0.84% |    0.058 s
+  X-n384-k52: n = 383, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n384-k52    RAC-control      rep 0 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.337 s
+  X-n384-k52    RAC-control      rep 1 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.334 s
+  X-n384-k52    RAC-control      rep 2 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.334 s
+  X-n384-k52    RACER            rep 0 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.064 s
+  X-n384-k52    RACER            rep 1 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.069 s
+  X-n384-k52    RACER            rep 2 | gap   3.02% (54 r) | mín. rutas 54 r   3.02% |    0.065 s
+  X-n393-k38: n = 392, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n393-k38    RAC-control      rep 0 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.371 s
+  X-n393-k38    RAC-control      rep 1 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.359 s
+  X-n393-k38    RAC-control      rep 2 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.370 s
+  X-n393-k38    RACER            rep 0 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.064 s
+  X-n393-k38    RACER            rep 1 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.063 s
+  X-n393-k38    RACER            rep 2 | gap   3.90% (39 r) | mín. rutas 39 r   3.90% |    0.063 s
+  X-n401-k29: n = 400, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n401-k29    RAC-control      rep 0 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.407 s
+  X-n401-k29    RAC-control      rep 1 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.412 s
+  X-n401-k29    RAC-control      rep 2 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.392 s
+  X-n401-k29    RACER            rep 0 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.088 s
+  X-n401-k29    RACER            rep 1 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.089 s
+  X-n401-k29    RACER            rep 2 | gap   2.92% (29 r) | mín. rutas 29 r   2.92% |    0.096 s
+  X-n411-k19: n = 410, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n411-k19    RAC-control      rep 0 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.443 s
+  X-n411-k19    RAC-control      rep 1 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.442 s
+  X-n411-k19    RAC-control      rep 2 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.458 s
+  X-n411-k19    RACER            rep 0 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.101 s
+  X-n411-k19    RACER            rep 1 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.105 s
+  X-n411-k19    RACER            rep 2 | gap   9.20% (19 r) | mín. rutas 19 r   9.20% |    0.104 s
+  X-n420-k130: n = 419, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n420-k130   RAC-control      rep 0 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.352 s
+  X-n420-k130   RAC-control      rep 1 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.387 s
+  X-n420-k130   RAC-control      rep 2 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.342 s
+  X-n420-k130   RACER            rep 0 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.038 s
+  X-n420-k130   RACER            rep 1 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.038 s
+  X-n420-k130   RACER            rep 2 | gap   2.42% (133 r) | mín. rutas 132 r   2.76% |    0.037 s
+  X-n429-k61: n = 428, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n429-k61    RAC-control      rep 0 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.438 s
+  X-n429-k61    RAC-control      rep 1 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.450 s
+  X-n429-k61    RAC-control      rep 2 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.457 s
+  X-n429-k61    RACER            rep 0 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.063 s
+  X-n429-k61    RACER            rep 1 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.063 s
+  X-n429-k61    RACER            rep 2 | gap   3.31% (63 r) | mín. rutas 63 r   3.31% |    0.063 s
+  X-n439-k37: n = 438, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n439-k37    RAC-control      rep 0 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.520 s
+  X-n439-k37    RAC-control      rep 1 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.522 s
+  X-n439-k37    RAC-control      rep 2 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.506 s
+  X-n439-k37    RACER            rep 0 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.070 s
+  X-n439-k37    RACER            rep 1 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.067 s
+  X-n439-k37    RACER            rep 2 | gap   4.64% (37 r) | mín. rutas 37 r   4.64% |    0.067 s
+  X-n449-k29: n = 448, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n449-k29    RAC-control      rep 0 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.549 s
+  X-n449-k29    RAC-control      rep 1 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.552 s
+  X-n449-k29    RAC-control      rep 2 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.552 s
+  X-n449-k29    RACER            rep 0 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.124 s
+  X-n449-k29    RACER            rep 1 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.124 s
+  X-n449-k29    RACER            rep 2 | gap   5.23% (30 r) | mín. rutas 29 r   9.26% |    0.115 s
+  X-n459-k26: n = 458, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n459-k26    RAC-control      rep 0 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.615 s
+  X-n459-k26    RAC-control      rep 1 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.597 s
+  X-n459-k26    RAC-control      rep 2 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.583 s
+  X-n459-k26    RACER            rep 0 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.105 s
+  X-n459-k26    RACER            rep 1 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.110 s
+  X-n459-k26    RACER            rep 2 | gap   8.12% (27 r) | mín. rutas 26 r   9.08% |    0.106 s
+  X-n469-k138: n = 468, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n469-k138   RAC-control      rep 0 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.467 s
+  X-n469-k138   RAC-control      rep 1 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.479 s
+  X-n469-k138   RAC-control      rep 2 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.464 s
+  X-n469-k138   RACER            rep 0 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.071 s
+  X-n469-k138   RACER            rep 1 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.076 s
+  X-n469-k138   RACER            rep 2 | gap   5.58% (149 r) | mín. rutas 149 r   5.58% |    0.076 s
+  X-n480-k70: n = 479, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n480-k70    RAC-control      rep 0 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.623 s
+  X-n480-k70    RAC-control      rep 1 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.594 s
+  X-n480-k70    RAC-control      rep 2 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.599 s
+  X-n480-k70    RACER            rep 0 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.094 s
+  X-n480-k70    RACER            rep 1 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.094 s
+  X-n480-k70    RACER            rep 2 | gap   3.21% (71 r) | mín. rutas 71 r   3.21% |    0.090 s
+  X-n491-k59: n = 490, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n491-k59    RAC-control      rep 0 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.662 s
+  X-n491-k59    RAC-control      rep 1 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.670 s
+  X-n491-k59    RAC-control      rep 2 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.698 s
+  X-n491-k59    RACER            rep 0 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.104 s
+  X-n491-k59    RACER            rep 1 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.101 s
+  X-n491-k59    RACER            rep 2 | gap   3.19% (60 r) | mín. rutas 60 r   3.19% |    0.098 s
+  X-n502-k39: n = 501, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n502-k39    RAC-control      rep 0 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.731 s
+  X-n502-k39    RAC-control      rep 1 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.724 s
+  X-n502-k39    RAC-control      rep 2 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.730 s
+  X-n502-k39    RACER            rep 0 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.123 s
+  X-n502-k39    RACER            rep 1 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.129 s
+  X-n502-k39    RACER            rep 2 | gap   1.79% (39 r) | mín. rutas 39 r   1.79% |    0.129 s
+  X-n513-k21: n = 512, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n513-k21    RAC-control      rep 0 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.869 s
+  X-n513-k21    RAC-control      rep 1 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.873 s
+  X-n513-k21    RAC-control      rep 2 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.870 s
+  X-n513-k21    RACER            rep 0 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.123 s
+  X-n513-k21    RACER            rep 1 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.126 s
+  X-n513-k21    RACER            rep 2 | gap   9.31% (21 r) | mín. rutas 21 r   9.31% |    0.129 s
+  X-n524-k153: n = 523, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n524-k153   RAC-control      rep 0 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.718 s
+  X-n524-k153   RAC-control      rep 1 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.724 s
+  X-n524-k153   RAC-control      rep 2 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.712 s
+  X-n524-k153   RACER            rep 0 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.077 s
+  X-n524-k153   RACER            rep 1 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.076 s
+  X-n524-k153   RACER            rep 2 | gap   2.49% (160 r) | mín. rutas 160 r   2.49% |    0.076 s
+  X-n536-k96: n = 535, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n536-k96    RAC-control      rep 0 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.816 s
+  X-n536-k96    RAC-control      rep 1 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.811 s
+  X-n536-k96    RAC-control      rep 2 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.811 s
+  X-n536-k96    RACER            rep 0 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.113 s
+  X-n536-k96    RACER            rep 1 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.109 s
+  X-n536-k96    RACER            rep 2 | gap   3.99% (100 r) | mín. rutas 98 r  13.50% |    0.109 s
+  X-n548-k50: n = 547, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n548-k50    RAC-control      rep 0 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.908 s
+  X-n548-k50    RAC-control      rep 1 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.917 s
+  X-n548-k50    RAC-control      rep 2 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.910 s
+  X-n548-k50    RACER            rep 0 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.165 s
+  X-n548-k50    RACER            rep 1 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.162 s
+  X-n548-k50    RACER            rep 2 | gap   2.34% (50 r) | mín. rutas 50 r   2.34% |    0.157 s
+  X-n561-k42: n = 560, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n561-k42    RAC-control      rep 0 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    1.082 s
+  X-n561-k42    RAC-control      rep 1 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    1.050 s
+  X-n561-k42    RAC-control      rep 2 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    1.094 s
+  X-n561-k42    RACER            rep 0 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    0.115 s
+  X-n561-k42    RACER            rep 1 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    0.123 s
+  X-n561-k42    RACER            rep 2 | gap   5.08% (42 r) | mín. rutas 42 r   5.08% |    0.125 s
+  X-n573-k30: n = 572, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n573-k30    RAC-control      rep 0 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    1.139 s
+  X-n573-k30    RAC-control      rep 1 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    1.126 s
+  X-n573-k30    RAC-control      rep 2 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    1.116 s
+  X-n573-k30    RACER            rep 0 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    0.223 s
+  X-n573-k30    RACER            rep 1 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    0.231 s
+  X-n573-k30    RACER            rep 2 | gap   3.30% (30 r) | mín. rutas 30 r   3.30% |    0.236 s
+  X-n586-k159: n = 585, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n586-k159   RAC-control      rep 0 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.898 s
+  X-n586-k159   RAC-control      rep 1 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.889 s
+  X-n586-k159   RAC-control      rep 2 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.889 s
+  X-n586-k159   RACER            rep 0 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.126 s
+  X-n586-k159   RACER            rep 1 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.124 s
+  X-n586-k159   RACER            rep 2 | gap   4.62% (168 r) | mín. rutas 168 r   4.62% |    0.123 s
+  X-n599-k92: n = 598, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n599-k92    RAC-control      rep 0 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    1.091 s
+  X-n599-k92    RAC-control      rep 1 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    1.124 s
+  X-n599-k92    RAC-control      rep 2 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    1.120 s
+  X-n599-k92    RACER            rep 0 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    0.142 s
+  X-n599-k92    RACER            rep 1 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    0.145 s
+  X-n599-k92    RACER            rep 2 | gap   3.20% (96 r) | mín. rutas 96 r   3.20% |    0.149 s
+  X-n613-k62: n = 612, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n613-k62    RAC-control      rep 0 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    1.341 s
+  X-n613-k62    RAC-control      rep 1 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    1.314 s
+  X-n613-k62    RAC-control      rep 2 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    1.334 s
+  X-n613-k62    RACER            rep 0 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    0.130 s
+  X-n613-k62    RACER            rep 1 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    0.129 s
+  X-n613-k62    RACER            rep 2 | gap   4.47% (63 r) | mín. rutas 62 r   5.46% |    0.127 s
+  X-n627-k43: n = 626, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n627-k43    RAC-control      rep 0 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    1.360 s
+  X-n627-k43    RAC-control      rep 1 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    1.372 s
+  X-n627-k43    RAC-control      rep 2 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    1.407 s
+  X-n627-k43    RACER            rep 0 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    0.266 s
+  X-n627-k43    RACER            rep 1 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    0.280 s
+  X-n627-k43    RACER            rep 2 | gap   4.80% (44 r) | mín. rutas 44 r   4.80% |    0.270 s
+  X-n641-k35: n = 640, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n641-k35    RAC-control      rep 0 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    1.519 s
+  X-n641-k35    RAC-control      rep 1 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    1.495 s
+  X-n641-k35    RAC-control      rep 2 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    1.567 s
+  X-n641-k35    RACER            rep 0 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    0.252 s
+  X-n641-k35    RACER            rep 1 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    0.245 s
+  X-n641-k35    RACER            rep 2 | gap   5.87% (35 r) | mín. rutas 35 r   5.87% |    0.243 s
+  X-n655-k131: n = 654, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n655-k131   RAC-control      rep 0 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    1.374 s
+  X-n655-k131   RAC-control      rep 1 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    1.383 s
+  X-n655-k131   RAC-control      rep 2 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    1.397 s
+  X-n655-k131   RACER            rep 0 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    0.169 s
+  X-n655-k131   RACER            rep 1 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    0.169 s
+  X-n655-k131   RACER            rep 2 | gap   0.87% (131 r) | mín. rutas 131 r   0.87% |    0.165 s
+  X-n670-k130: n = 669, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n670-k130   RAC-control      rep 0 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    1.619 s
+  X-n670-k130   RAC-control      rep 1 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    1.642 s
+  X-n670-k130   RAC-control      rep 2 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    1.633 s
+  X-n670-k130   RACER            rep 0 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    0.159 s
+  X-n670-k130   RACER            rep 1 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    0.157 s
+  X-n670-k130   RACER            rep 2 | gap   4.08% (139 r) | mín. rutas 138 r   4.22% |    0.156 s
+  X-n685-k75: n = 684, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n685-k75    RAC-control      rep 0 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    1.858 s
+  X-n685-k75    RAC-control      rep 1 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    1.844 s
+  X-n685-k75    RAC-control      rep 2 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    1.867 s
+  X-n685-k75    RACER            rep 0 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    0.189 s
+  X-n685-k75    RACER            rep 1 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    0.182 s
+  X-n685-k75    RACER            rep 2 | gap   3.72% (76 r) | mín. rutas 75 r  11.23% |    0.192 s
+  X-n701-k44: n = 700, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n701-k44    RAC-control      rep 0 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    1.928 s
+  X-n701-k44    RAC-control      rep 1 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    1.959 s
+  X-n701-k44    RAC-control      rep 2 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    1.916 s
+  X-n701-k44    RACER            rep 0 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    0.317 s
+  X-n701-k44    RACER            rep 1 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    0.313 s
+  X-n701-k44    RACER            rep 2 | gap   3.99% (44 r) | mín. rutas 44 r   3.99% |    0.317 s
+  X-n716-k35: n = 715, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n716-k35    RAC-control      rep 0 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    2.229 s
+  X-n716-k35    RAC-control      rep 1 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    2.187 s
+  X-n716-k35    RAC-control      rep 2 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    2.288 s
+  X-n716-k35    RACER            rep 0 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    0.414 s
+  X-n716-k35    RACER            rep 1 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    0.411 s
+  X-n716-k35    RACER            rep 2 | gap   4.73% (35 r) | mín. rutas 35 r   4.73% |    0.411 s
+  X-n733-k159: n = 732, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n733-k159   RAC-control      rep 0 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    1.942 s
+  X-n733-k159   RAC-control      rep 1 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    1.995 s
+  X-n733-k159   RAC-control      rep 2 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    1.931 s
+  X-n733-k159   RACER            rep 0 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    0.141 s
+  X-n733-k159   RACER            rep 1 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    0.146 s
+  X-n733-k159   RACER            rep 2 | gap   1.79% (161 r) | mín. rutas 161 r   1.79% |    0.148 s
+  X-n749-k98: n = 748, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n749-k98    RAC-control      rep 0 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    2.267 s
+  X-n749-k98    RAC-control      rep 1 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    2.278 s
+  X-n749-k98    RAC-control      rep 2 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    2.258 s
+  X-n749-k98    RACER            rep 0 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    0.270 s
+  X-n749-k98    RACER            rep 1 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    0.255 s
+  X-n749-k98    RACER            rep 2 | gap   2.10% (99 r) | mín. rutas 99 r   2.10% |    0.274 s
+  X-n766-k71: n = 765, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n766-k71    RAC-control      rep 0 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    2.477 s
+  X-n766-k71    RAC-control      rep 1 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    2.458 s
+  X-n766-k71    RAC-control      rep 2 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    2.459 s
+  X-n766-k71    RACER            rep 0 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    0.365 s
+  X-n766-k71    RACER            rep 1 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    0.360 s
+  X-n766-k71    RACER            rep 2 | gap   3.30% (72 r) | mín. rutas 71 r   3.74% |    0.377 s
+  X-n783-k48: n = 782, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n783-k48    RAC-control      rep 0 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    2.726 s
+  X-n783-k48    RAC-control      rep 1 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    2.702 s
+  X-n783-k48    RAC-control      rep 2 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    2.706 s
+  X-n783-k48    RACER            rep 0 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    0.416 s
+  X-n783-k48    RACER            rep 1 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    0.424 s
+  X-n783-k48    RACER            rep 2 | gap   5.37% (49 r) | mín. rutas 48 r   5.47% |    0.421 s
+  X-n801-k40: n = 800, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n801-k40    RAC-control      rep 0 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    2.833 s
+  X-n801-k40    RAC-control      rep 1 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    2.828 s
+  X-n801-k40    RAC-control      rep 2 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    2.819 s
+  X-n801-k40    RACER            rep 0 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    0.456 s
+  X-n801-k40    RACER            rep 1 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    0.447 s
+  X-n801-k40    RACER            rep 2 | gap   5.22% (40 r) | mín. rutas 40 r   5.22% |    0.453 s
+  X-n819-k171: n = 818, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n819-k171   RAC-control      rep 0 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    2.832 s
+  X-n819-k171   RAC-control      rep 1 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    2.848 s
+  X-n819-k171   RAC-control      rep 2 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    2.791 s
+  X-n819-k171   RACER            rep 0 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    0.224 s
+  X-n819-k171   RACER            rep 1 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    0.220 s
+  X-n819-k171   RACER            rep 2 | gap   4.54% (180 r) | mín. rutas 180 r   4.54% |    0.233 s
+  X-n837-k142: n = 836, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n837-k142   RAC-control      rep 0 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    2.808 s
+  X-n837-k142   RAC-control      rep 1 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    2.783 s
+  X-n837-k142   RAC-control      rep 2 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    2.783 s
+  X-n837-k142   RACER            rep 0 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    0.348 s
+  X-n837-k142   RACER            rep 1 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    0.353 s
+  X-n837-k142   RACER            rep 2 | gap   2.91% (146 r) | mín. rutas 146 r   2.91% |    0.346 s
+  X-n856-k95: n = 855, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n856-k95    RAC-control      rep 0 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    3.227 s
+  X-n856-k95    RAC-control      rep 1 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    3.218 s
+  X-n856-k95    RAC-control      rep 2 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    3.194 s
+  X-n856-k95    RACER            rep 0 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    0.273 s
+  X-n856-k95    RACER            rep 1 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    0.274 s
+  X-n856-k95    RACER            rep 2 | gap   2.55% (96 r) | mín. rutas 95 r   2.57% |    0.271 s
+  X-n876-k59: n = 875, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n876-k59    RAC-control      rep 0 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    3.675 s
+  X-n876-k59    RAC-control      rep 1 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    3.713 s
+  X-n876-k59    RAC-control      rep 2 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    3.652 s
+  X-n876-k59    RACER            rep 0 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    0.543 s
+  X-n876-k59    RACER            rep 1 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    0.544 s
+  X-n876-k59    RACER            rep 2 | gap   2.51% (59 r) | mín. rutas 59 r   2.51% |    0.556 s
+  X-n895-k37: n = 894, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n895-k37    RAC-control      rep 0 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    4.038 s
+  X-n895-k37    RAC-control      rep 1 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    3.967 s
+  X-n895-k37    RAC-control      rep 2 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    4.015 s
+  X-n895-k37    RACER            rep 0 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    0.565 s
+  X-n895-k37    RACER            rep 1 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    0.550 s
+  X-n895-k37    RACER            rep 2 | gap   5.71% (38 r) | mín. rutas 38 r   5.71% |    0.545 s
+  X-n916-k207: n = 915, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n916-k207   RAC-control      rep 0 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    3.389 s
+  X-n916-k207   RAC-control      rep 1 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    3.355 s
+  X-n916-k207   RAC-control      rep 2 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    3.356 s
+  X-n916-k207   RACER            rep 0 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    0.374 s
+  X-n916-k207   RACER            rep 1 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    0.361 s
+  X-n916-k207   RACER            rep 2 | gap   3.89% (216 r) | mín. rutas 216 r   3.89% |    0.365 s
+  X-n936-k151: n = 935, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n936-k151   RAC-control      rep 0 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    4.407 s
+  X-n936-k151   RAC-control      rep 1 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    4.453 s
+  X-n936-k151   RAC-control      rep 2 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    4.543 s
+  X-n936-k151   RACER            rep 0 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    0.290 s
+  X-n936-k151   RACER            rep 1 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    0.295 s
+  X-n936-k151   RACER            rep 2 | gap   5.59% (169 r) | mín. rutas 163 r   9.35% |    0.289 s
+  X-n957-k87: n = 956, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n957-k87    RAC-control      rep 0 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    5.040 s
+  X-n957-k87    RAC-control      rep 1 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    4.506 s
+  X-n957-k87    RAC-control      rep 2 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    4.557 s
+  X-n957-k87    RACER            rep 0 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    0.527 s
+  X-n957-k87    RACER            rep 1 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    0.523 s
+  X-n957-k87    RACER            rep 2 | gap   3.33% (87 r) | mín. rutas 87 r   3.33% |    0.512 s
+  X-n979-k58: n = 978, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n979-k58    RAC-control      rep 0 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    5.205 s
+  X-n979-k58    RAC-control      rep 1 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    5.206 s
+  X-n979-k58    RAC-control      rep 2 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    5.176 s
+  X-n979-k58    RACER            rep 0 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    0.860 s
+  X-n979-k58    RACER            rep 1 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    0.850 s
+  X-n979-k58    RACER            rep 2 | gap   3.43% (59 r) | mín. rutas 58 r   4.13% |    0.859 s
+  X-n1001-k43: n = 1000, D float32 0.00 GB, lectura 0.0 s, memoria pico 0.32 GB
+  X-n1001-k43   RAC-control      rep 0 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    5.650 s
+  X-n1001-k43   RAC-control      rep 1 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    5.679 s
+  X-n1001-k43   RAC-control      rep 2 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    5.637 s
+  X-n1001-k43   RACER            rep 0 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    0.801 s
+  X-n1001-k43   RACER            rep 1 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    0.890 s
+  X-n1001-k43   RACER            rep 2 | gap   5.64% (43 r) | mín. rutas 43 r   5.64% |    1.280 s
+Constructor  RAC-control  RACER
+X-n101-k25          4.67   4.67
+X-n106-k14          3.21   3.21
+X-n110-k13          4.07   4.07
+X-n115-k10          5.92   5.92
+X-n120-k6           8.18   8.18
+X-n125-k30          3.85   3.85
+X-n129-k18          2.87   2.87
+X-n134-k13          6.16   6.16
+X-n139-k10          4.59   4.59
+X-n143-k7           6.78   6.78
+X-n148-k46          2.84   2.84
+X-n153-k22          4.60   4.60
+X-n157-k13          4.97   4.97
+X-n162-k11          6.87   6.87
+X-n167-k10          6.35   6.35
+X-n172-k51          3.22   3.22
+X-n176-k26          3.11   3.11
+X-n181-k23          2.40   2.40
+X-n186-k15          5.95   5.95
+X-n190-k8           4.70   4.70
+X-n195-k51          2.51   2.51
+X-n200-k36          3.77   3.77
+X-n204-k19          6.54   6.54
+X-n209-k16          5.58   5.58
+X-n214-k11          8.34   8.34
+X-n219-k73          0.59   0.59
+X-n223-k34          3.56   3.56
+X-n228-k23          4.84   4.84
+X-n233-k16          6.30   6.30
+X-n237-k14          6.94   6.94
+X-n242-k48          1.28   1.28
+X-n247-k50          5.57   5.57
+X-n251-k28          4.42   4.42
+X-n256-k16          6.71   6.71
+X-n261-k13          7.78   7.78
+X-n266-k58          3.37   3.37
+X-n270-k35          3.52   3.52
+X-n275-k28          4.34   4.34
+X-n280-k17          6.27   6.27
+X-n284-k15          9.51   9.51
+X-n289-k60          3.27   3.27
+X-n294-k50          2.79   2.79
+X-n298-k31          4.60   4.60
+X-n303-k21          6.81   6.81
+X-n308-k13          7.22   7.22
+X-n313-k71          3.25   3.25
+X-n317-k53          1.30   1.30
+X-n322-k28          5.94   5.94
+X-n327-k20          7.48   7.48
+X-n331-k15          9.02   9.02
+X-n336-k84          2.63   2.63
+X-n344-k43          4.67   4.67
+X-n351-k40          3.74   3.74
+X-n359-k29          3.15   3.15
+X-n367-k17          6.30   6.30
+X-n376-k94          0.84   0.84
+X-n384-k52          3.02   3.02
+X-n393-k38          3.90   3.90
+X-n401-k29          2.92   2.92
+X-n411-k19          9.20   9.20
+X-n420-k130         2.42   2.42
+X-n429-k61          3.31   3.31
+X-n439-k37          4.64   4.64
+X-n449-k29          5.23   5.23
+X-n459-k26          8.12   8.12
+X-n469-k138         5.58   5.58
+X-n480-k70          3.21   3.21
+X-n491-k59          3.19   3.19
+X-n502-k39          1.79   1.79
+X-n513-k21          9.31   9.31
+X-n524-k153         2.49   2.49
+X-n536-k96          3.99   3.99
+X-n548-k50          2.34   2.34
+X-n561-k42          5.08   5.08
+X-n573-k30          3.30   3.30
+X-n586-k159         4.62   4.62
+X-n599-k92          3.20   3.20
+X-n613-k62          4.47   4.47
+X-n627-k43          4.80   4.80
+X-n641-k35          5.87   5.87
+X-n655-k131         0.87   0.87
+X-n670-k130         4.08   4.08
+X-n685-k75          3.72   3.72
+X-n701-k44          3.99   3.99
+X-n716-k35          4.73   4.73
+X-n733-k159         1.79   1.79
+X-n749-k98          2.10   2.10
+X-n766-k71          3.30   3.30
+X-n783-k48          5.37   5.37
+X-n801-k40          5.22   5.22
+X-n819-k171         4.54   4.54
+X-n837-k142         2.91   2.91
+X-n856-k95          2.55   2.55
+X-n876-k59          2.51   2.51
+X-n895-k37          5.71   5.71
+X-n916-k207         3.89   3.89
+X-n936-k151         5.59   5.59
+X-n957-k87          3.33   3.33
+X-n979-k58          3.43   3.43
+X-n1001-k43         5.64   5.64
+Media               4.51   4.51
+Constructor  RAC-control  RACER
+Instancia                      
+X-n101-k25         0.010  0.003
+X-n106-k14         0.011  0.006
+X-n110-k13         0.013  0.004
+X-n115-k10         0.016  0.005
+X-n120-k6          0.016  0.007
+X-n125-k30         0.016  0.005
+X-n129-k18         0.019  0.007
+X-n134-k13         0.021  0.009
+X-n139-k10         0.024  0.007
+X-n143-k7          0.027  0.010
+X-n148-k46         0.021  0.006
+X-n153-k22         0.028  0.009
+X-n157-k13         0.032  0.011
+X-n162-k11         0.037  0.010
+X-n167-k10         0.037  0.012
+X-n172-k51         0.032  0.008
+X-n176-k26         0.042  0.012
+X-n181-k23         0.046  0.012
+X-n186-k15         0.054  0.015
+X-n190-k8          0.055  0.022
+X-n195-k51         0.046  0.011
+X-n200-k36         0.053  0.013
+X-n204-k19         0.061  0.014
+X-n209-k16         0.066  0.020
+X-n214-k11         0.071  0.023
+X-n219-k73         0.055  0.015
+X-n223-k34         0.075  0.015
+X-n228-k23         0.084  0.019
+X-n233-k16         0.094  0.021
+X-n237-k14         0.100  0.028
+X-n242-k48         0.085  0.021
+X-n247-k50         0.093  0.020
+X-n251-k28         0.103  0.024
+X-n256-k16         0.132  0.022
+X-n261-k13         0.125  0.038
+X-n266-k58         0.109  0.028
+X-n270-k35         0.127  0.022
+X-n275-k28         0.132  0.030
+X-n280-k17         0.157  0.039
+X-n284-k15         0.153  0.044
+X-n289-k60         0.139  0.034
+X-n294-k50         0.160  0.026
+X-n298-k31         0.173  0.031
+X-n303-k21         0.191  0.035
+X-n308-k13         0.199  0.056
+X-n313-k71         0.168  0.032
+X-n317-k53         0.185  0.043
+X-n322-k28         0.220  0.034
+X-n327-k20         0.225  0.055
+X-n331-k15         0.233  0.058
+X-n336-k84         0.207  0.038
+X-n344-k43         0.244  0.037
+X-n351-k40         0.279  0.051
+X-n359-k29         0.291  0.064
+X-n367-k17         0.336  0.072
+X-n376-k94         0.270  0.054
+X-n384-k52         0.335  0.066
+X-n393-k38         0.366  0.063
+X-n401-k29         0.403  0.091
+X-n411-k19         0.448  0.104
+X-n420-k130        0.360  0.038
+X-n429-k61         0.448  0.063
+X-n439-k37         0.516  0.068
+X-n449-k29         0.551  0.121
+X-n459-k26         0.598  0.107
+X-n469-k138        0.470  0.074
+X-n480-k70         0.605  0.093
+X-n491-k59         0.677  0.101
+X-n502-k39         0.728  0.127
+X-n513-k21         0.871  0.126
+X-n524-k153        0.718  0.076
+X-n536-k96         0.813  0.111
+X-n548-k50         0.912  0.161
+X-n561-k42         1.075  0.121
+X-n573-k30         1.127  0.230
+X-n586-k159        0.892  0.124
+X-n599-k92         1.112  0.145
+X-n613-k62         1.330  0.129
+X-n627-k43         1.379  0.272
+X-n641-k35         1.527  0.247
+X-n655-k131        1.385  0.168
+X-n670-k130        1.631  0.157
+X-n685-k75         1.856  0.188
+X-n701-k44         1.934  0.316
+X-n716-k35         2.235  0.412
+X-n733-k159        1.956  0.145
+X-n749-k98         2.267  0.266
+X-n766-k71         2.465  0.367
+X-n783-k48         2.711  0.421
+X-n801-k40         2.827  0.452
+X-n819-k171        2.824  0.226
+X-n837-k142        2.791  0.349
+X-n856-k95         3.213  0.272
+X-n876-k59         3.680  0.548
+X-n895-k37         4.007  0.554
+X-n916-k207        3.367  0.367
+X-n936-k151        4.468  0.291
+X-n957-k87         4.701  0.521
+X-n979-k58         5.196  0.857
+X-n1001-k43        5.655  0.991
+=== rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 320 s -> /var/www/html/racer-cvrp/results/rac_racer_X_1h__20261230T004602Z__xeon-e5-2695-v4-36c-12cpu-31.25g
