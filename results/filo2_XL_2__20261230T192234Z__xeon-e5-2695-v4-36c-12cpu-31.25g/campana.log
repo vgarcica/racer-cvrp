@@ -1,0 +1,552 @@
+
+=== [Panel HPC] Lanzamiento filo2_XL_2 | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=1,3,7,9,11,13,15,17,19,25,31,33 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-30 19:22:34 UTC ===
+
+=== /var/www/html/racer-cvrp/results/filo2_XL_2__20261230T192234Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> filo2_XL_2__20261230T192234Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[filo2_XL_2__20261230T192234Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+  XL-n1188-k96  FILO2                      rep 0 | mín. coste   0.85% (97 r) | mín. rutas   0.85% (97 r) |   23.01 s (límite 23.7)
+  XL-n1188-k96  RCWg200+FILO2              rep 0 | mín. coste   0.91% (97 r) | mín. rutas   0.91% (97 r) |   22.16 s (límite 23.7) | RCW 12 arr.
+  XL-n1188-k96  RACERg50+FILO2             rep 0 | mín. coste   0.83% (97 r) | mín. rutas   0.83% (97 r) |   22.19 s (límite 23.7)
+  XL-n1188-k96  FILO2                      rep 1 | mín. coste   0.76% (97 r) | mín. rutas   0.76% (97 r) |   23.02 s (límite 23.7)
+  XL-n1188-k96  RCWg200+FILO2              rep 1 | mín. coste   0.83% (97 r) | mín. rutas   0.83% (97 r) |   22.17 s (límite 23.7) | RCW 12 arr.
+  XL-n1188-k96  RACERg50+FILO2             rep 1 | mín. coste   0.84% (97 r) | mín. rutas   0.84% (97 r) |   22.19 s (límite 23.7)
+  XL-n1188-k96  FILO2                      rep 2 | mín. coste   0.83% (97 r) | mín. rutas   0.83% (97 r) |   23.01 s (límite 23.7)
+  XL-n1188-k96  RCWg200+FILO2              rep 2 | mín. coste   0.88% (97 r) | mín. rutas   0.88% (97 r) |   22.17 s (límite 23.7) | RCW 12 arr.
+  XL-n1188-k96  RACERg50+FILO2             rep 2 | mín. coste   0.84% (97 r) | mín. rutas   0.84% (97 r) |   22.19 s (límite 23.7)
+  XL-n1188-k96  FILO2                      rep 3 | mín. coste   0.89% (97 r) | mín. rutas   0.89% (97 r) |   23.01 s (límite 23.7)
+  XL-n1188-k96  RCWg200+FILO2              rep 3 | mín. coste   0.91% (97 r) | mín. rutas   0.91% (97 r) |   22.16 s (límite 23.7) | RCW 12 arr.
+  XL-n1188-k96  RACERg50+FILO2             rep 3 | mín. coste   0.74% (97 r) | mín. rutas   0.74% (97 r) |   22.20 s (límite 23.7)
+  XL-n1188-k96  FILO2                      rep 4 | mín. coste   0.89% (97 r) | mín. rutas   0.89% (97 r) |   23.01 s (límite 23.7)
+  XL-n1188-k96  RCWg200+FILO2              rep 4 | mín. coste   0.84% (97 r) | mín. rutas   0.84% (97 r) |   22.15 s (límite 23.7) | RCW 12 arr.
+  XL-n1188-k96  RACERg50+FILO2             rep 4 | mín. coste   0.89% (97 r) | mín. rutas   0.89% (97 r) |   22.19 s (límite 23.7)
+  XL-n1421-k232 FILO2                      rep 0 | mín. coste   0.99% (234 r) | mín. rutas   0.99% (234 r) |   28.01 s (límite 28.4)
+  XL-n1421-k232 RCWg200+FILO2              rep 0 | mín. coste   0.91% (234 r) | mín. rutas   0.91% (234 r) |   27.19 s (límite 28.4) | RCW 12 arr.
+  XL-n1421-k232 RACERg50+FILO2             rep 0 | mín. coste   0.95% (234 r) | mín. rutas   0.95% (234 r) |   27.23 s (límite 28.4)
+  XL-n1421-k232 FILO2                      rep 1 | mín. coste   1.03% (234 r) | mín. rutas   1.03% (234 r) |   28.01 s (límite 28.4)
+  XL-n1421-k232 RCWg200+FILO2              rep 1 | mín. coste   0.89% (234 r) | mín. rutas   0.89% (234 r) |   27.20 s (límite 28.4) | RCW 12 arr.
+  XL-n1421-k232 RACERg50+FILO2             rep 1 | mín. coste   1.01% (234 r) | mín. rutas   1.01% (234 r) |   27.23 s (límite 28.4)
+  XL-n1421-k232 FILO2                      rep 2 | mín. coste   0.98% (234 r) | mín. rutas   0.98% (234 r) |   28.01 s (límite 28.4)
+  XL-n1421-k232 RCWg200+FILO2              rep 2 | mín. coste   0.93% (234 r) | mín. rutas   0.93% (234 r) |   27.19 s (límite 28.4) | RCW 12 arr.
+  XL-n1421-k232 RACERg50+FILO2             rep 2 | mín. coste   0.97% (234 r) | mín. rutas   0.97% (234 r) |   27.23 s (límite 28.4)
+  XL-n1421-k232 FILO2                      rep 3 | mín. coste   1.01% (234 r) | mín. rutas   1.01% (234 r) |   28.01 s (límite 28.4)
+  XL-n1421-k232 RCWg200+FILO2              rep 3 | mín. coste   0.93% (234 r) | mín. rutas   0.93% (234 r) |   27.19 s (límite 28.4) | RCW 12 arr.
+  XL-n1421-k232 RACERg50+FILO2             rep 3 | mín. coste   1.00% (234 r) | mín. rutas   1.00% (234 r) |   27.25 s (límite 28.4)
+  XL-n1421-k232 FILO2                      rep 4 | mín. coste   0.94% (234 r) | mín. rutas   0.94% (234 r) |   28.01 s (límite 28.4)
+  XL-n1421-k232 RCWg200+FILO2              rep 4 | mín. coste   0.92% (234 r) | mín. rutas   0.92% (234 r) |   27.19 s (límite 28.4) | RCW 12 arr.
+  XL-n1421-k232 RACERg50+FILO2             rep 4 | mín. coste   0.97% (234 r) | mín. rutas   0.97% (234 r) |   27.23 s (límite 28.4)
+  XL-n1561-k75  FILO2                      rep 0 | mín. coste   0.27% (75 r) | mín. rutas   0.27% (75 r) |   31.01 s (límite 31.2)
+  XL-n1561-k75  RCWg200+FILO2              rep 0 | mín. coste   0.29% (75 r) | mín. rutas   0.29% (75 r) |   30.25 s (límite 31.2) | RCW 24 arr.
+  XL-n1561-k75  RACERg50+FILO2             rep 0 | mín. coste   0.26% (75 r) | mín. rutas   0.26% (75 r) |   30.27 s (límite 31.2)
+  XL-n1561-k75  FILO2                      rep 1 | mín. coste   0.28% (75 r) | mín. rutas   0.28% (75 r) |   31.01 s (límite 31.2)
+  XL-n1561-k75  RCWg200+FILO2              rep 1 | mín. coste   0.22% (75 r) | mín. rutas   0.22% (75 r) |   30.27 s (límite 31.2) | RCW 24 arr.
+  XL-n1561-k75  RACERg50+FILO2             rep 1 | mín. coste   0.23% (75 r) | mín. rutas   0.23% (75 r) |   30.27 s (límite 31.2)
+  XL-n1561-k75  FILO2                      rep 2 | mín. coste   0.24% (75 r) | mín. rutas   0.24% (75 r) |   31.01 s (límite 31.2)
+  XL-n1561-k75  RCWg200+FILO2              rep 2 | mín. coste   0.23% (75 r) | mín. rutas   0.23% (75 r) |   30.21 s (límite 31.2) | RCW 12 arr.
+  XL-n1561-k75  RACERg50+FILO2             rep 2 | mín. coste   0.22% (75 r) | mín. rutas   0.22% (75 r) |   30.28 s (límite 31.2)
+  XL-n1561-k75  FILO2                      rep 3 | mín. coste   0.23% (75 r) | mín. rutas   0.23% (75 r) |   31.01 s (límite 31.2)
+  XL-n1561-k75  RCWg200+FILO2              rep 3 | mín. coste   0.27% (75 r) | mín. rutas   0.27% (75 r) |   30.21 s (límite 31.2) | RCW 12 arr.
+  XL-n1561-k75  RACERg50+FILO2             rep 3 | mín. coste   0.26% (75 r) | mín. rutas   0.26% (75 r) |   30.28 s (límite 31.2)
+  XL-n1561-k75  FILO2                      rep 4 | mín. coste   0.24% (75 r) | mín. rutas   0.24% (75 r) |   31.01 s (límite 31.2)
+  XL-n1561-k75  RCWg200+FILO2              rep 4 | mín. coste   0.28% (75 r) | mín. rutas   0.28% (75 r) |   30.21 s (límite 31.2) | RCW 12 arr.
+  XL-n1561-k75  RACERg50+FILO2             rep 4 | mín. coste   0.23% (75 r) | mín. rutas   0.23% (75 r) |   30.27 s (límite 31.2)
+  XL-n1794-k163 FILO2                      rep 0 | mín. coste   0.22% (163 r) | mín. rutas   0.22% (163 r) |   35.01 s (límite 35.9)
+  XL-n1794-k163 RCWg200+FILO2              rep 0 | mín. coste   0.19% (163 r) | mín. rutas   0.19% (163 r) |   34.23 s (límite 35.9) | RCW 12 arr.
+  XL-n1794-k163 RACERg50+FILO2             rep 0 | mín. coste   0.22% (163 r) | mín. rutas   0.22% (163 r) |   34.29 s (límite 35.9)
+  XL-n1794-k163 FILO2                      rep 1 | mín. coste   0.20% (163 r) | mín. rutas   0.20% (163 r) |   35.01 s (límite 35.9)
+  XL-n1794-k163 RCWg200+FILO2              rep 1 | mín. coste   0.18% (163 r) | mín. rutas   0.18% (163 r) |   34.23 s (límite 35.9) | RCW 12 arr.
+  XL-n1794-k163 RACERg50+FILO2             rep 1 | mín. coste   0.20% (163 r) | mín. rutas   0.20% (163 r) |   34.29 s (límite 35.9)
+  XL-n1794-k163 FILO2                      rep 2 | mín. coste   0.23% (163 r) | mín. rutas   0.23% (163 r) |   35.01 s (límite 35.9)
+  XL-n1794-k163 RCWg200+FILO2              rep 2 | mín. coste   0.25% (163 r) | mín. rutas   0.25% (163 r) |   34.25 s (límite 35.9) | RCW 12 arr.
+  XL-n1794-k163 RACERg50+FILO2             rep 2 | mín. coste   0.21% (163 r) | mín. rutas   0.21% (163 r) |   34.29 s (límite 35.9)
+  XL-n1794-k163 FILO2                      rep 3 | mín. coste   0.25% (163 r) | mín. rutas   0.25% (163 r) |   35.01 s (límite 35.9)
+  XL-n1794-k163 RCWg200+FILO2              rep 3 | mín. coste   0.20% (163 r) | mín. rutas   0.20% (163 r) |   34.22 s (límite 35.9) | RCW 12 arr.
+  XL-n1794-k163 RACERg50+FILO2             rep 3 | mín. coste   0.24% (163 r) | mín. rutas   0.24% (163 r) |   34.29 s (límite 35.9)
+  XL-n1794-k163 FILO2                      rep 4 | mín. coste   0.23% (163 r) | mín. rutas   0.23% (163 r) |   35.01 s (límite 35.9)
+  XL-n1794-k163 RCWg200+FILO2              rep 4 | mín. coste   0.25% (163 r) | mín. rutas   0.25% (163 r) |   34.22 s (límite 35.9) | RCW 12 arr.
+  XL-n1794-k163 RACERg50+FILO2             rep 4 | mín. coste   0.25% (163 r) | mín. rutas   0.25% (163 r) |   34.29 s (límite 35.9)
+  XL-n1888-k82  FILO2                      rep 0 | mín. coste   0.84% (82 r) | mín. rutas   0.84% (82 r) |   37.01 s (límite 37.7)
+  XL-n1888-k82  RCWg200+FILO2              rep 0 | mín. coste   0.72% (82 r) | mín. rutas   0.72% (82 r) |   36.44 s (límite 37.7) | RCW 48 arr.
+  XL-n1888-k82  RACERg50+FILO2             rep 0 | mín. coste   0.83% (82 r) | mín. rutas   0.83% (82 r) |   36.45 s (límite 37.7)
+  XL-n1888-k82  FILO2                      rep 1 | mín. coste   0.73% (82 r) | mín. rutas   0.73% (82 r) |   37.01 s (límite 37.7)
+  XL-n1888-k82  RCWg200+FILO2              rep 1 | mín. coste   0.75% (82 r) | mín. rutas   0.75% (82 r) |   36.39 s (límite 37.7) | RCW 36 arr.
+  XL-n1888-k82  RACERg50+FILO2             rep 1 | mín. coste   0.83% (82 r) | mín. rutas   0.83% (82 r) |   36.45 s (límite 37.7)
+  XL-n1888-k82  FILO2                      rep 2 | mín. coste   0.89% (82 r) | mín. rutas   0.89% (82 r) |   37.01 s (límite 37.7)
+  XL-n1888-k82  RCWg200+FILO2              rep 2 | mín. coste   0.71% (82 r) | mín. rutas   0.71% (82 r) |   36.43 s (límite 37.7) | RCW 48 arr.
+  XL-n1888-k82  RACERg50+FILO2             rep 2 | mín. coste   0.76% (82 r) | mín. rutas   0.76% (82 r) |   36.45 s (límite 37.7)
+  XL-n1888-k82  FILO2                      rep 3 | mín. coste   0.81% (82 r) | mín. rutas   0.81% (82 r) |   37.01 s (límite 37.7)
+  XL-n1888-k82  RCWg200+FILO2              rep 3 | mín. coste   0.79% (82 r) | mín. rutas   0.79% (82 r) |   36.42 s (límite 37.7) | RCW 36 arr.
+  XL-n1888-k82  RACERg50+FILO2             rep 3 | mín. coste   0.82% (82 r) | mín. rutas   0.82% (82 r) |   36.45 s (límite 37.7)
+  XL-n1888-k82  FILO2                      rep 4 | mín. coste   0.83% (82 r) | mín. rutas   0.83% (82 r) |   37.01 s (límite 37.7)
+  XL-n1888-k82  RCWg200+FILO2              rep 4 | mín. coste   0.80% (82 r) | mín. rutas   0.80% (82 r) |   36.39 s (límite 37.7) | RCW 36 arr.
+  XL-n1888-k82  RACERg50+FILO2             rep 4 | mín. coste   0.82% (82 r) | mín. rutas   0.82% (82 r) |   36.45 s (límite 37.7)
+  XL-n2121-k186 FILO2                      rep 0 | mín. coste   0.68% (186 r) | mín. rutas   0.68% (186 r) |   42.01 s (límite 42.4)
+  XL-n2121-k186 RCWg200+FILO2              rep 0 | mín. coste   0.69% (186 r) | mín. rutas   0.69% (186 r) |   41.55 s (límite 42.4) | RCW 48 arr.
+  XL-n2121-k186 RACERg50+FILO2             rep 0 | mín. coste   0.73% (186 r) | mín. rutas   0.73% (186 r) |   41.63 s (límite 42.4)
+  XL-n2121-k186 FILO2                      rep 1 | mín. coste   0.65% (186 r) | mín. rutas   0.65% (186 r) |   42.01 s (límite 42.4)
+  XL-n2121-k186 RCWg200+FILO2              rep 1 | mín. coste   0.64% (186 r) | mín. rutas   0.64% (186 r) |   41.59 s (límite 42.4) | RCW 60 arr.
+  XL-n2121-k186 RACERg50+FILO2             rep 1 | mín. coste   0.73% (186 r) | mín. rutas   0.73% (186 r) |   41.60 s (límite 42.4)
+  XL-n2121-k186 FILO2                      rep 2 | mín. coste   0.71% (186 r) | mín. rutas   0.71% (186 r) |   42.01 s (límite 42.4)
+  XL-n2121-k186 RCWg200+FILO2              rep 2 | mín. coste   0.67% (186 r) | mín. rutas   0.67% (186 r) |   41.53 s (límite 42.4) | RCW 48 arr.
+  XL-n2121-k186 RACERg50+FILO2             rep 2 | mín. coste   0.79% (186 r) | mín. rutas   0.79% (186 r) |   41.59 s (límite 42.4)
+  XL-n2121-k186 FILO2                      rep 3 | mín. coste   0.69% (186 r) | mín. rutas   0.69% (186 r) |   42.01 s (límite 42.4)
+  XL-n2121-k186 RCWg200+FILO2              rep 3 | mín. coste   0.65% (186 r) | mín. rutas   0.65% (186 r) |   41.52 s (límite 42.4) | RCW 48 arr.
+  XL-n2121-k186 RACERg50+FILO2             rep 3 | mín. coste   0.77% (186 r) | mín. rutas   0.77% (186 r) |   41.59 s (límite 42.4)
+  XL-n2121-k186 FILO2                      rep 4 | mín. coste   0.71% (186 r) | mín. rutas   0.71% (186 r) |   42.01 s (límite 42.4)
+  XL-n2121-k186 RCWg200+FILO2              rep 4 | mín. coste   0.68% (186 r) | mín. rutas   0.68% (186 r) |   41.55 s (límite 42.4) | RCW 48 arr.
+  XL-n2121-k186 RACERg50+FILO2             rep 4 | mín. coste   0.74% (186 r) | mín. rutas   0.74% (186 r) |   41.59 s (límite 42.4)
+  XL-n2261-k54  FILO2                      rep 0 | mín. coste   1.12% (54 r) | mín. rutas   1.12% (54 r) |   45.01 s (límite 45.2)
+  XL-n2261-k54  RCWg200+FILO2              rep 0 | mín. coste   1.11% (54 r) | mín. rutas   1.11% (54 r) |   44.52 s (límite 45.2) | RCW 36 arr.
+  XL-n2261-k54  RACERg50+FILO2             rep 0 | mín. coste   1.23% (54 r) | mín. rutas   1.23% (54 r) |   44.58 s (límite 45.2)
+  XL-n2261-k54  FILO2                      rep 1 | mín. coste   0.99% (54 r) | mín. rutas   0.99% (54 r) |   45.01 s (límite 45.2)
+  XL-n2261-k54  RCWg200+FILO2              rep 1 | mín. coste   1.14% (54 r) | mín. rutas   1.14% (54 r) |   44.58 s (límite 45.2) | RCW 48 arr.
+  XL-n2261-k54  RACERg50+FILO2             rep 1 | mín. coste   1.10% (54 r) | mín. rutas   1.10% (54 r) |   44.59 s (límite 45.2)
+  XL-n2261-k54  FILO2                      rep 2 | mín. coste   1.11% (54 r) | mín. rutas   1.11% (54 r) |   45.02 s (límite 45.2)
+  XL-n2261-k54  RCWg200+FILO2              rep 2 | mín. coste   1.09% (54 r) | mín. rutas   1.09% (54 r) |   44.60 s (límite 45.2) | RCW 48 arr.
+  XL-n2261-k54  RACERg50+FILO2             rep 2 | mín. coste   1.08% (54 r) | mín. rutas   1.08% (54 r) |   44.59 s (límite 45.2)
+  XL-n2261-k54  FILO2                      rep 3 | mín. coste   1.10% (54 r) | mín. rutas   1.10% (54 r) |   45.01 s (límite 45.2)
+  XL-n2261-k54  RCWg200+FILO2              rep 3 | mín. coste   1.02% (54 r) | mín. rutas   1.02% (54 r) |   44.56 s (límite 45.2) | RCW 48 arr.
+  XL-n2261-k54  RACERg50+FILO2             rep 3 | mín. coste   1.15% (54 r) | mín. rutas   1.15% (54 r) |   44.59 s (límite 45.2)
+  XL-n2261-k54  FILO2                      rep 4 | mín. coste   1.03% (54 r) | mín. rutas   1.03% (54 r) |   45.01 s (límite 45.2)
+  XL-n2261-k54  RCWg200+FILO2              rep 4 | mín. coste   0.94% (54 r) | mín. rutas   0.94% (54 r) |   44.58 s (límite 45.2) | RCW 48 arr.
+  XL-n2261-k54  RACERg50+FILO2             rep 4 | mín. coste   1.15% (54 r) | mín. rutas   1.15% (54 r) |   44.59 s (límite 45.2)
+  XL-n2354-k631 FILO2                      rep 0 | mín. coste   1.27% (640 r) | mín. rutas   1.27% (640 r) |   47.02 s (límite 47.1)
+  XL-n2354-k631 RCWg200+FILO2              rep 0 | mín. coste   1.37% (641 r) | mín. rutas   1.37% (641 r) |   46.56 s (límite 47.1) | RCW 36 arr.
+  XL-n2354-k631 RACERg50+FILO2             rep 0 | mín. coste   1.37% (640 r) | mín. rutas   1.37% (640 r) |   46.64 s (límite 47.1)
+  XL-n2354-k631 FILO2                      rep 1 | mín. coste   1.37% (640 r) | mín. rutas   1.37% (640 r) |   47.01 s (límite 47.1)
+  XL-n2354-k631 RCWg200+FILO2              rep 1 | mín. coste   1.33% (641 r) | mín. rutas   1.33% (641 r) |   46.57 s (límite 47.1) | RCW 36 arr.
+  XL-n2354-k631 RACERg50+FILO2             rep 1 | mín. coste   1.29% (640 r) | mín. rutas   1.29% (640 r) |   46.66 s (límite 47.1)
+  XL-n2354-k631 FILO2                      rep 2 | mín. coste   1.32% (640 r) | mín. rutas   1.32% (640 r) |   47.02 s (límite 47.1)
+  XL-n2354-k631 RCWg200+FILO2              rep 2 | mín. coste   1.35% (640 r) | mín. rutas   1.35% (640 r) |   46.61 s (límite 47.1) | RCW 48 arr.
+  XL-n2354-k631 RACERg50+FILO2             rep 2 | mín. coste   1.28% (640 r) | mín. rutas   1.28% (640 r) |   46.65 s (límite 47.1)
+  XL-n2354-k631 FILO2                      rep 3 | mín. coste   1.25% (640 r) | mín. rutas   1.25% (640 r) |   47.01 s (límite 47.1)
+  XL-n2354-k631 RCWg200+FILO2              rep 3 | mín. coste   1.32% (640 r) | mín. rutas   1.32% (640 r) |   46.62 s (límite 47.1) | RCW 48 arr.
+  XL-n2354-k631 RACERg50+FILO2             rep 3 | mín. coste   1.35% (640 r) | mín. rutas   1.35% (640 r) |   46.63 s (límite 47.1)
+  XL-n2354-k631 FILO2                      rep 4 | mín. coste   1.26% (640 r) | mín. rutas   1.26% (640 r) |   47.01 s (límite 47.1)
+  XL-n2354-k631 RCWg200+FILO2              rep 4 | mín. coste   1.31% (640 r) | mín. rutas   1.31% (640 r) |   46.55 s (límite 47.1) | RCW 36 arr.
+  XL-n2354-k631 RACERg50+FILO2             rep 4 | mín. coste   1.26% (640 r) | mín. rutas   1.26% (640 r) |   46.64 s (límite 47.1)
+  XL-n2494-k194 FILO2                      rep 0 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   49.02 s (límite 49.9)
+  XL-n2494-k194 RCWg200+FILO2              rep 0 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   48.65 s (límite 49.9) | RCW 48 arr.
+  XL-n2494-k194 RACERg50+FILO2             rep 0 | mín. coste   0.70% (195 r) | mín. rutas   0.70% (195 r) |   48.65 s (límite 49.9)
+  XL-n2494-k194 FILO2                      rep 1 | mín. coste   0.72% (195 r) | mín. rutas   0.72% (195 r) |   49.01 s (límite 49.9)
+  XL-n2494-k194 RCWg200+FILO2              rep 1 | mín. coste   0.69% (195 r) | mín. rutas   0.69% (195 r) |   48.65 s (límite 49.9) | RCW 48 arr.
+  XL-n2494-k194 RACERg50+FILO2             rep 1 | mín. coste   0.71% (195 r) | mín. rutas   0.71% (195 r) |   48.67 s (límite 49.9)
+  XL-n2494-k194 FILO2                      rep 2 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   49.01 s (límite 49.9)
+  XL-n2494-k194 RCWg200+FILO2              rep 2 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   48.65 s (límite 49.9) | RCW 48 arr.
+  XL-n2494-k194 RACERg50+FILO2             rep 2 | mín. coste   0.71% (195 r) | mín. rutas   0.71% (195 r) |   48.65 s (límite 49.9)
+  XL-n2494-k194 FILO2                      rep 3 | mín. coste   0.74% (195 r) | mín. rutas   0.74% (195 r) |   49.01 s (límite 49.9)
+  XL-n2494-k194 RCWg200+FILO2              rep 3 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   48.57 s (límite 49.9) | RCW 36 arr.
+  XL-n2494-k194 RACERg50+FILO2             rep 3 | mín. coste   0.71% (195 r) | mín. rutas   0.71% (195 r) |   48.65 s (límite 49.9)
+  XL-n2494-k194 FILO2                      rep 4 | mín. coste   0.73% (195 r) | mín. rutas   0.73% (195 r) |   49.01 s (límite 49.9)
+  XL-n2494-k194 RCWg200+FILO2              rep 4 | mín. coste   0.74% (195 r) | mín. rutas   0.74% (195 r) |   48.56 s (límite 49.9) | RCW 36 arr.
+  XL-n2494-k194 RACERg50+FILO2             rep 4 | mín. coste   0.70% (195 r) | mín. rutas   0.70% (195 r) |   48.65 s (límite 49.9)
+  XL-n2587-k66  FILO2                      rep 0 | mín. coste   0.83% (66 r) | mín. rutas   0.83% (66 r) |   51.01 s (límite 51.7)
+  XL-n2587-k66  RCWg200+FILO2              rep 0 | mín. coste   0.96% (66 r) | mín. rutas   0.96% (66 r) |   50.54 s (límite 51.7) | RCW 36 arr.
+  XL-n2587-k66  RACERg50+FILO2             rep 0 | mín. coste   1.09% (66 r) | mín. rutas   1.09% (66 r) |   50.55 s (límite 51.7)
+  XL-n2587-k66  FILO2                      rep 1 | mín. coste   0.90% (66 r) | mín. rutas   0.90% (66 r) |   51.01 s (límite 51.7)
+  XL-n2587-k66  RCWg200+FILO2              rep 1 | mín. coste   0.98% (66 r) | mín. rutas   0.98% (66 r) |   50.53 s (límite 51.7) | RCW 36 arr.
+  XL-n2587-k66  RACERg50+FILO2             rep 1 | mín. coste   1.02% (66 r) | mín. rutas   1.02% (66 r) |   50.54 s (límite 51.7)
+  XL-n2587-k66  FILO2                      rep 2 | mín. coste   0.78% (66 r) | mín. rutas   0.78% (66 r) |   51.01 s (límite 51.7)
+  XL-n2587-k66  RCWg200+FILO2              rep 2 | mín. coste   1.00% (66 r) | mín. rutas   1.00% (66 r) |   50.52 s (límite 51.7) | RCW 36 arr.
+  XL-n2587-k66  RACERg50+FILO2             rep 2 | mín. coste   0.94% (66 r) | mín. rutas   0.94% (66 r) |   50.54 s (límite 51.7)
+  XL-n2587-k66  FILO2                      rep 3 | mín. coste   0.86% (66 r) | mín. rutas   0.86% (66 r) |   51.01 s (límite 51.7)
+  XL-n2587-k66  RCWg200+FILO2              rep 3 | mín. coste   1.09% (66 r) | mín. rutas   1.09% (66 r) |   50.56 s (límite 51.7) | RCW 36 arr.
+  XL-n2587-k66  RACERg50+FILO2             rep 3 | mín. coste   1.06% (66 r) | mín. rutas   1.06% (66 r) |   50.54 s (límite 51.7)
+  XL-n2587-k66  FILO2                      rep 4 | mín. coste   0.92% (66 r) | mín. rutas   0.92% (66 r) |   51.01 s (límite 51.7)
+  XL-n2587-k66  RCWg200+FILO2              rep 4 | mín. coste   0.93% (66 r) | mín. rutas   0.93% (66 r) |   50.52 s (límite 51.7) | RCW 36 arr.
+  XL-n2587-k66  RACERg50+FILO2             rep 4 | mín. coste   1.00% (66 r) | mín. rutas   1.00% (66 r) |   50.58 s (límite 51.7)
+  XL-n2727-k546 FILO2                      rep 0 | mín. coste   0.07% (546 r) | mín. rutas   0.07% (546 r) |   54.02 s (límite 54.5)
+  XL-n2727-k546 RCWg200+FILO2              rep 0 | mín. coste   0.10% (546 r) | mín. rutas   0.10% (546 r) |   53.61 s (límite 54.5) | RCW 36 arr.
+  XL-n2727-k546 RACERg50+FILO2             rep 0 | mín. coste   0.07% (546 r) | mín. rutas   0.07% (546 r) |   53.63 s (límite 54.5)
+  XL-n2727-k546 FILO2                      rep 1 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   54.02 s (límite 54.5)
+  XL-n2727-k546 RCWg200+FILO2              rep 1 | mín. coste   0.10% (546 r) | mín. rutas   0.10% (546 r) |   53.63 s (límite 54.5) | RCW 36 arr.
+  XL-n2727-k546 RACERg50+FILO2             rep 1 | mín. coste   0.08% (546 r) | mín. rutas   0.08% (546 r) |   53.59 s (límite 54.5)
+  XL-n2727-k546 FILO2                      rep 2 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   54.02 s (límite 54.5)
+  XL-n2727-k546 RCWg200+FILO2              rep 2 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   53.52 s (límite 54.5) | RCW 24 arr.
+  XL-n2727-k546 RACERg50+FILO2             rep 2 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   53.59 s (límite 54.5)
+  XL-n2727-k546 FILO2                      rep 3 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   54.02 s (límite 54.5)
+  XL-n2727-k546 RCWg200+FILO2              rep 3 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   53.52 s (límite 54.5) | RCW 24 arr.
+  XL-n2727-k546 RACERg50+FILO2             rep 3 | mín. coste   0.08% (546 r) | mín. rutas   0.08% (546 r) |   53.66 s (límite 54.5)
+  XL-n2727-k546 FILO2                      rep 4 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   54.02 s (límite 54.5)
+  XL-n2727-k546 RCWg200+FILO2              rep 4 | mín. coste   0.07% (546 r) | mín. rutas   0.07% (546 r) |   53.51 s (límite 54.5) | RCW 24 arr.
+  XL-n2727-k546 RACERg50+FILO2             rep 4 | mín. coste   0.09% (546 r) | mín. rutas   0.09% (546 r) |   53.65 s (límite 54.5)
+  XL-n2821-k208 FILO2                      rep 0 | mín. coste   0.94% (209 r) | mín. rutas   0.94% (209 r) |   56.02 s (límite 56.4)
+  XL-n2821-k208 RCWg200+FILO2              rep 0 | mín. coste   0.86% (209 r) | mín. rutas   0.86% (209 r) |   55.69 s (límite 56.4) | RCW 48 arr.
+  XL-n2821-k208 RACERg50+FILO2             rep 0 | mín. coste   0.91% (209 r) | mín. rutas   0.91% (209 r) |   55.77 s (límite 56.4)
+  XL-n2821-k208 FILO2                      rep 1 | mín. coste   0.92% (209 r) | mín. rutas   0.92% (209 r) |   56.01 s (límite 56.4)
+  XL-n2821-k208 RCWg200+FILO2              rep 1 | mín. coste   0.88% (209 r) | mín. rutas   0.88% (209 r) |   55.69 s (límite 56.4) | RCW 48 arr.
+  XL-n2821-k208 RACERg50+FILO2             rep 1 | mín. coste   0.87% (209 r) | mín. rutas   0.87% (209 r) |   55.76 s (límite 56.4)
+  XL-n2821-k208 FILO2                      rep 2 | mín. coste   0.96% (209 r) | mín. rutas   0.96% (209 r) |   56.01 s (límite 56.4)
+  XL-n2821-k208 RCWg200+FILO2              rep 2 | mín. coste   0.89% (209 r) | mín. rutas   0.89% (209 r) |   55.72 s (límite 56.4) | RCW 48 arr.
+  XL-n2821-k208 RACERg50+FILO2             rep 2 | mín. coste   0.95% (209 r) | mín. rutas   0.95% (209 r) |   55.76 s (límite 56.4)
+  XL-n2821-k208 FILO2                      rep 3 | mín. coste   0.94% (209 r) | mín. rutas   0.94% (209 r) |   56.02 s (límite 56.4)
+  XL-n2821-k208 RCWg200+FILO2              rep 3 | mín. coste   0.87% (209 r) | mín. rutas   0.87% (209 r) |   55.70 s (límite 56.4) | RCW 48 arr.
+  XL-n2821-k208 RACERg50+FILO2             rep 3 | mín. coste   0.90% (209 r) | mín. rutas   0.90% (209 r) |   55.77 s (límite 56.4)
+  XL-n2821-k208 FILO2                      rep 4 | mín. coste   0.94% (209 r) | mín. rutas   0.94% (209 r) |   56.01 s (límite 56.4)
+  XL-n2821-k208 RCWg200+FILO2              rep 4 | mín. coste   0.92% (209 r) | mín. rutas   0.92% (209 r) |   55.72 s (límite 56.4) | RCW 48 arr.
+  XL-n2821-k208 RACERg50+FILO2             rep 4 | mín. coste   0.97% (209 r) | mín. rutas   0.97% (209 r) |   55.80 s (límite 56.4)
+  XL-n3054-k461 FILO2                      rep 0 | mín. coste   1.15% (468 r) | mín. rutas   1.15% (468 r) |   61.02 s (límite 61.1)
+  XL-n3054-k461 RCWg200+FILO2              rep 0 | mín. coste   1.15% (468 r) | mín. rutas   1.15% (468 r) |   60.14 s (límite 61.1) | RCW 72 arr.
+  XL-n3054-k461 RACERg50+FILO2             rep 0 | mín. coste   1.10% (468 r) | mín. rutas   1.10% (468 r) |   60.21 s (límite 61.1)
+  XL-n3054-k461 FILO2                      rep 1 | mín. coste   1.16% (468 r) | mín. rutas   1.16% (468 r) |   61.01 s (límite 61.1)
+  XL-n3054-k461 RCWg200+FILO2              rep 1 | mín. coste   1.11% (468 r) | mín. rutas   1.11% (468 r) |   60.09 s (límite 61.1) | RCW 72 arr.
+  XL-n3054-k461 RACERg50+FILO2             rep 1 | mín. coste   1.13% (468 r) | mín. rutas   1.13% (468 r) |   60.22 s (límite 61.1)
+  XL-n3054-k461 FILO2                      rep 2 | mín. coste   1.16% (467 r) | mín. rutas   1.16% (467 r) |   61.02 s (límite 61.1)
+  XL-n3054-k461 RCWg200+FILO2              rep 2 | mín. coste   1.16% (468 r) | mín. rutas   1.16% (468 r) |   60.13 s (límite 61.1) | RCW 72 arr.
+  XL-n3054-k461 RACERg50+FILO2             rep 2 | mín. coste   1.10% (468 r) | mín. rutas   1.10% (468 r) |   60.26 s (límite 61.1)
+  XL-n3054-k461 FILO2                      rep 3 | mín. coste   1.07% (467 r) | mín. rutas   1.07% (467 r) |   61.02 s (límite 61.1)
+  XL-n3054-k461 RCWg200+FILO2              rep 3 | mín. coste   1.09% (468 r) | mín. rutas   1.09% (468 r) |   60.13 s (límite 61.1) | RCW 72 arr.
+  XL-n3054-k461 RACERg50+FILO2             rep 3 | mín. coste   1.13% (468 r) | mín. rutas   1.13% (468 r) |   60.27 s (límite 61.1)
+  XL-n3054-k461 FILO2                      rep 4 | mín. coste   1.02% (467 r) | mín. rutas   1.02% (467 r) |   61.02 s (límite 61.1)
+  XL-n3054-k461 RCWg200+FILO2              rep 4 | mín. coste   1.17% (468 r) | mín. rutas   1.17% (468 r) |   60.08 s (límite 61.1) | RCW 72 arr.
+  XL-n3054-k461 RACERg50+FILO2             rep 4 | mín. coste   1.06% (467 r) | mín. rutas   1.06% (467 r) |   60.22 s (límite 61.1)
+  XL-n3194-k161 FILO2                      rep 0 | mín. coste   0.95% (162 r) | mín. rutas   0.95% (162 r) |   63.02 s (límite 63.9)
+  XL-n3194-k161 RCWg200+FILO2              rep 0 | mín. coste   0.96% (162 r) | mín. rutas   0.96% (162 r) |   62.85 s (límite 63.9) | RCW 48 arr.
+  XL-n3194-k161 RACERg50+FILO2             rep 0 | mín. coste   0.93% (162 r) | mín. rutas   0.93% (162 r) |   62.87 s (límite 63.9)
+  XL-n3194-k161 FILO2                      rep 1 | mín. coste   0.95% (162 r) | mín. rutas   0.95% (162 r) |   63.02 s (límite 63.9)
+  XL-n3194-k161 RCWg200+FILO2              rep 1 | mín. coste   1.01% (162 r) | mín. rutas   1.01% (162 r) |   62.81 s (límite 63.9) | RCW 48 arr.
+  XL-n3194-k161 RACERg50+FILO2             rep 1 | mín. coste   0.93% (162 r) | mín. rutas   0.93% (162 r) |   62.86 s (límite 63.9)
+  XL-n3194-k161 FILO2                      rep 2 | mín. coste   0.94% (162 r) | mín. rutas   0.94% (162 r) |   63.02 s (límite 63.9)
+  XL-n3194-k161 RCWg200+FILO2              rep 2 | mín. coste   1.05% (162 r) | mín. rutas   1.05% (162 r) |   62.85 s (límite 63.9) | RCW 48 arr.
+  XL-n3194-k161 RACERg50+FILO2             rep 2 | mín. coste   0.84% (162 r) | mín. rutas   0.84% (162 r) |   62.87 s (límite 63.9)
+  XL-n3194-k161 FILO2                      rep 3 | mín. coste   0.95% (162 r) | mín. rutas   0.95% (162 r) |   63.02 s (límite 63.9)
+  XL-n3194-k161 RCWg200+FILO2              rep 3 | mín. coste   1.04% (162 r) | mín. rutas   1.04% (162 r) |   62.73 s (límite 63.9) | RCW 36 arr.
+  XL-n3194-k161 RACERg50+FILO2             rep 3 | mín. coste   0.86% (162 r) | mín. rutas   0.86% (162 r) |   62.85 s (límite 63.9)
+  XL-n3194-k161 FILO2                      rep 4 | mín. coste   0.96% (162 r) | mín. rutas   0.96% (162 r) |   63.02 s (límite 63.9)
+  XL-n3194-k161 RCWg200+FILO2              rep 4 | mín. coste   1.00% (162 r) | mín. rutas   1.00% (162 r) |   62.87 s (límite 63.9) | RCW 48 arr.
+  XL-n3194-k161 RACERg50+FILO2             rep 4 | mín. coste   0.84% (162 r) | mín. rutas   0.84% (162 r) |   62.91 s (límite 63.9)
+  XL-n3484-k436 FILO2                      rep 0 | mín. coste   0.11% (436 r) | mín. rutas   0.11% (436 r) |   69.02 s (límite 69.7)
+  XL-n3484-k436 RCWg200+FILO2              rep 0 | mín. coste   0.09% (436 r) | mín. rutas   0.09% (436 r) |   68.25 s (límite 69.7) | RCW 72 arr.
+  XL-n3484-k436 RACERg50+FILO2             rep 0 | mín. coste   0.10% (436 r) | mín. rutas   0.10% (436 r) |   68.46 s (límite 69.7)
+  XL-n3484-k436 FILO2                      rep 1 | mín. coste   0.09% (436 r) | mín. rutas   0.09% (436 r) |   69.02 s (límite 69.7)
+  XL-n3484-k436 RCWg200+FILO2              rep 1 | mín. coste   0.11% (436 r) | mín. rutas   0.11% (436 r) |   68.34 s (límite 69.7) | RCW 72 arr.
+  XL-n3484-k436 RACERg50+FILO2             rep 1 | mín. coste   0.10% (436 r) | mín. rutas   0.10% (436 r) |   68.47 s (límite 69.7)
+  XL-n3484-k436 FILO2                      rep 2 | mín. coste   0.09% (436 r) | mín. rutas   0.09% (436 r) |   69.03 s (límite 69.7)
+  XL-n3484-k436 RCWg200+FILO2              rep 2 | mín. coste   0.11% (436 r) | mín. rutas   0.11% (436 r) |   68.28 s (límite 69.7) | RCW 72 arr.
+  XL-n3484-k436 RACERg50+FILO2             rep 2 | mín. coste   0.10% (436 r) | mín. rutas   0.10% (436 r) |   68.40 s (límite 69.7)
+  XL-n3484-k436 FILO2                      rep 3 | mín. coste   0.12% (436 r) | mín. rutas   0.12% (436 r) |   69.02 s (límite 69.7)
+  XL-n3484-k436 RCWg200+FILO2              rep 3 | mín. coste   0.10% (436 r) | mín. rutas   0.10% (436 r) |   68.33 s (límite 69.7) | RCW 72 arr.
+  XL-n3484-k436 RACERg50+FILO2             rep 3 | mín. coste   0.10% (436 r) | mín. rutas   0.10% (436 r) |   68.46 s (límite 69.7)
+  XL-n3484-k436 FILO2                      rep 4 | mín. coste   0.11% (436 r) | mín. rutas   0.11% (436 r) |   69.02 s (límite 69.7)
+  XL-n3484-k436 RCWg200+FILO2              rep 4 | mín. coste   0.09% (436 r) | mín. rutas   0.09% (436 r) |   68.22 s (límite 69.7) | RCW 60 arr.
+  XL-n3484-k436 RACERg50+FILO2             rep 4 | mín. coste   0.09% (436 r) | mín. rutas   0.09% (436 r) |   68.48 s (límite 69.7)
+  XL-n3640-k211 FILO2                      rep 0 | mín. coste   0.81% (212 r) | mín. rutas   0.81% (212 r) |   72.02 s (límite 72.8)
+  XL-n3640-k211 RCWg200+FILO2              rep 0 | mín. coste   0.83% (212 r) | mín. rutas   0.83% (212 r) |   71.82 s (límite 72.8) | RCW 36 arr.
+  XL-n3640-k211 RACERg50+FILO2             rep 0 | mín. coste   0.80% (212 r) | mín. rutas   0.80% (212 r) |   72.03 s (límite 72.8)
+  XL-n3640-k211 FILO2                      rep 1 | mín. coste   0.79% (212 r) | mín. rutas   0.79% (212 r) |   72.02 s (límite 72.8)
+  XL-n3640-k211 RCWg200+FILO2              rep 1 | mín. coste   0.83% (212 r) | mín. rutas   0.83% (212 r) |   71.85 s (límite 72.8) | RCW 36 arr.
+  XL-n3640-k211 RACERg50+FILO2             rep 1 | mín. coste   0.75% (212 r) | mín. rutas   0.75% (212 r) |   72.01 s (límite 72.8)
+  XL-n3640-k211 FILO2                      rep 2 | mín. coste   0.83% (212 r) | mín. rutas   0.83% (212 r) |   72.02 s (límite 72.8)
+  XL-n3640-k211 RCWg200+FILO2              rep 2 | mín. coste   0.85% (212 r) | mín. rutas   0.85% (212 r) |   71.94 s (límite 72.8) | RCW 48 arr.
+  XL-n3640-k211 RACERg50+FILO2             rep 2 | mín. coste   0.83% (212 r) | mín. rutas   0.83% (212 r) |   71.96 s (límite 72.8)
+  XL-n3640-k211 FILO2                      rep 3 | mín. coste   0.86% (212 r) | mín. rutas   0.86% (212 r) |   72.02 s (límite 72.8)
+  XL-n3640-k211 RCWg200+FILO2              rep 3 | mín. coste   0.83% (212 r) | mín. rutas   0.83% (212 r) |   71.93 s (límite 72.8) | RCW 48 arr.
+  XL-n3640-k211 RACERg50+FILO2             rep 3 | mín. coste   0.82% (212 r) | mín. rutas   0.82% (212 r) |   71.96 s (límite 72.8)
+  XL-n3640-k211 FILO2                      rep 4 | mín. coste   0.84% (212 r) | mín. rutas   0.84% (212 r) |   72.02 s (límite 72.8)
+  XL-n3640-k211 RCWg200+FILO2              rep 4 | mín. coste   0.81% (212 r) | mín. rutas   0.81% (212 r) |   71.82 s (límite 72.8) | RCW 36 arr.
+  XL-n3640-k211 RACERg50+FILO2             rep 4 | mín. coste   0.73% (212 r) | mín. rutas   0.73% (212 r) |   71.99 s (límite 72.8)
+  XL-n3888-k1010 FILO2                      rep 0 | mín. coste   2.35% (1037 r) | mín. rutas   2.35% (1037 r) |   77.02 s (límite 77.7)
+  XL-n3888-k1010 RCWg200+FILO2              rep 0 | mín. coste   2.31% (1036 r) | mín. rutas   2.31% (1036 r) |   76.82 s (límite 77.7) | RCW 24 arr.
+  XL-n3888-k1010 RACERg50+FILO2             rep 0 | mín. coste   2.40% (1037 r) | mín. rutas   2.40% (1037 r) |   76.90 s (límite 77.7)
+  XL-n3888-k1010 FILO2                      rep 1 | mín. coste   2.42% (1037 r) | mín. rutas   2.42% (1037 r) |   77.02 s (límite 77.7)
+  XL-n3888-k1010 RCWg200+FILO2              rep 1 | mín. coste   2.36% (1037 r) | mín. rutas   2.36% (1037 r) |   76.84 s (límite 77.7) | RCW 24 arr.
+  XL-n3888-k1010 RACERg50+FILO2             rep 1 | mín. coste   2.41% (1037 r) | mín. rutas   2.41% (1037 r) |   76.94 s (límite 77.7)
+  XL-n3888-k1010 FILO2                      rep 2 | mín. coste   2.36% (1037 r) | mín. rutas   2.36% (1037 r) |   77.02 s (límite 77.7)
+  XL-n3888-k1010 RCWg200+FILO2              rep 2 | mín. coste   2.36% (1037 r) | mín. rutas   2.36% (1037 r) |   76.77 s (límite 77.7) | RCW 24 arr.
+  XL-n3888-k1010 RACERg50+FILO2             rep 2 | mín. coste   2.27% (1036 r) | mín. rutas   2.27% (1036 r) |   76.92 s (límite 77.7)
+  XL-n3888-k1010 FILO2                      rep 3 | mín. coste   2.36% (1037 r) | mín. rutas   2.36% (1037 r) |   77.02 s (límite 77.7)
+  XL-n3888-k1010 RCWg200+FILO2              rep 3 | mín. coste   2.47% (1038 r) | mín. rutas   2.47% (1038 r) |   76.80 s (límite 77.7) | RCW 24 arr.
+  XL-n3888-k1010 RACERg50+FILO2             rep 3 | mín. coste   2.20% (1035 r) | mín. rutas   2.20% (1035 r) |   76.92 s (límite 77.7)
+  XL-n3888-k1010 FILO2                      rep 4 | mín. coste   2.33% (1037 r) | mín. rutas   2.33% (1037 r) |   77.02 s (límite 77.7)
+  XL-n3888-k1010 RCWg200+FILO2              rep 4 | mín. coste   2.30% (1036 r) | mín. rutas   2.30% (1036 r) |   76.71 s (límite 77.7) | RCW 12 arr.
+  XL-n3888-k1010 RACERg50+FILO2             rep 4 | mín. coste   2.28% (1036 r) | mín. rutas   2.28% (1036 r) |   76.98 s (límite 77.7)
+  XL-n4063-k347 FILO2                      rep 0 | mín. coste   0.97% (349 r) | mín. rutas   0.97% (349 r) |   81.02 s (límite 81.2)
+  XL-n4063-k347 RCWg200+FILO2              rep 0 | mín. coste   0.96% (349 r) | mín. rutas   0.96% (349 r) |   80.52 s (límite 81.2) | RCW 156 arr.
+  XL-n4063-k347 RACERg50+FILO2             rep 0 | mín. coste   0.91% (349 r) | mín. rutas   0.91% (349 r) |   80.61 s (límite 81.2)
+  XL-n4063-k347 FILO2                      rep 1 | mín. coste   1.01% (349 r) | mín. rutas   1.01% (349 r) |   81.02 s (límite 81.2)
+  XL-n4063-k347 RCWg200+FILO2              rep 1 | mín. coste   0.94% (349 r) | mín. rutas   0.94% (349 r) |   80.52 s (límite 81.2) | RCW 156 arr.
+  XL-n4063-k347 RACERg50+FILO2             rep 1 | mín. coste   0.91% (349 r) | mín. rutas   0.91% (349 r) |   80.58 s (límite 81.2)
+  XL-n4063-k347 FILO2                      rep 2 | mín. coste   0.93% (349 r) | mín. rutas   0.93% (349 r) |   81.02 s (límite 81.2)
+  XL-n4063-k347 RCWg200+FILO2              rep 2 | mín. coste   0.94% (349 r) | mín. rutas   0.94% (349 r) |   80.51 s (límite 81.2) | RCW 156 arr.
+  XL-n4063-k347 RACERg50+FILO2             rep 2 | mín. coste   0.90% (349 r) | mín. rutas   0.90% (349 r) |   80.61 s (límite 81.2)
+  XL-n4063-k347 FILO2                      rep 3 | mín. coste   0.96% (349 r) | mín. rutas   0.96% (349 r) |   81.02 s (límite 81.2)
+  XL-n4063-k347 RCWg200+FILO2              rep 3 | mín. coste   0.92% (349 r) | mín. rutas   0.92% (349 r) |   80.39 s (límite 81.2) | RCW 120 arr.
+  XL-n4063-k347 RACERg50+FILO2             rep 3 | mín. coste   0.89% (349 r) | mín. rutas   0.89% (349 r) |   80.63 s (límite 81.2)
+  XL-n4063-k347 FILO2                      rep 4 | mín. coste   0.93% (349 r) | mín. rutas   0.93% (349 r) |   81.02 s (límite 81.2)
+  XL-n4063-k347 RCWg200+FILO2              rep 4 | mín. coste   0.93% (349 r) | mín. rutas   0.93% (349 r) |   80.54 s (límite 81.2) | RCW 156 arr.
+  XL-n4063-k347 RACERg50+FILO2             rep 4 | mín. coste   0.94% (349 r) | mín. rutas   0.94% (349 r) |   80.61 s (límite 81.2)
+  XL-n4340-k148 FILO2                      rep 0 | mín. coste   1.00% (149 r) | mín. rutas   1.00% (149 r) |   86.02 s (límite 86.8)
+  XL-n4340-k148 RCWg200+FILO2              rep 0 | mín. coste   1.01% (149 r) | mín. rutas   1.01% (149 r) |   85.97 s (límite 86.8) | RCW 84 arr.
+  XL-n4340-k148 RACERg50+FILO2             rep 0 | mín. coste   1.05% (149 r) | mín. rutas   1.05% (149 r) |   85.21 s (límite 86.8)
+  XL-n4340-k148 FILO2                      rep 1 | mín. coste   0.97% (149 r) | mín. rutas   0.97% (149 r) |   86.02 s (límite 86.8)
+  XL-n4340-k148 RCWg200+FILO2              rep 1 | mín. coste   1.00% (149 r) | mín. rutas   1.00% (149 r) |   85.14 s (límite 86.8) | RCW 96 arr.
+  XL-n4340-k148 RACERg50+FILO2             rep 1 | mín. coste   1.07% (149 r) | mín. rutas   1.07% (149 r) |   85.24 s (límite 86.8)
+  XL-n4340-k148 FILO2                      rep 2 | mín. coste   0.97% (149 r) | mín. rutas   0.97% (149 r) |   86.02 s (límite 86.8)
+  XL-n4340-k148 RCWg200+FILO2              rep 2 | mín. coste   1.10% (149 r) | mín. rutas   1.10% (149 r) |   85.93 s (límite 86.8) | RCW 84 arr.
+  XL-n4340-k148 RACERg50+FILO2             rep 2 | mín. coste   1.06% (149 r) | mín. rutas   1.06% (149 r) |   85.13 s (límite 86.8)
+  XL-n4340-k148 FILO2                      rep 3 | mín. coste   0.97% (149 r) | mín. rutas   0.97% (149 r) |   86.03 s (límite 86.8)
+  XL-n4340-k148 RCWg200+FILO2              rep 3 | mín. coste   1.03% (149 r) | mín. rutas   1.03% (149 r) |   86.11 s (límite 86.8) | RCW 84 arr.
+  XL-n4340-k148 RACERg50+FILO2             rep 3 | mín. coste   1.02% (149 r) | mín. rutas   1.02% (149 r) |   85.17 s (límite 86.8)
+  XL-n4340-k148 FILO2                      rep 4 | mín. coste   0.99% (149 r) | mín. rutas   0.99% (149 r) |   86.02 s (límite 86.8)
+  XL-n4340-k148 RCWg200+FILO2              rep 4 | mín. coste   1.03% (149 r) | mín. rutas   1.03% (149 r) |   86.07 s (límite 86.8) | RCW 96 arr.
+  XL-n4340-k148 RACERg50+FILO2             rep 4 | mín. coste   1.06% (149 r) | mín. rutas   1.06% (149 r) |   85.22 s (límite 86.8)
+  XL-n4535-k1134 FILO2                      rep 0 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.03 s (límite 90.7)
+  XL-n4535-k1134 RCWg200+FILO2              rep 0 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.84 s (límite 90.7) | RCW 132 arr.
+  XL-n4535-k1134 RACERg50+FILO2             rep 0 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.17 s (límite 90.7)
+  XL-n4535-k1134 FILO2                      rep 1 | mín. coste   0.07% (1134 r) | mín. rutas   0.07% (1134 r) |   90.03 s (límite 90.7)
+  XL-n4535-k1134 RCWg200+FILO2              rep 1 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.92 s (límite 90.7) | RCW 132 arr.
+  XL-n4535-k1134 RACERg50+FILO2             rep 1 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.11 s (límite 90.7)
+  XL-n4535-k1134 FILO2                      rep 2 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.04 s (límite 90.7)
+  XL-n4535-k1134 RCWg200+FILO2              rep 2 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.89 s (límite 90.7) | RCW 132 arr.
+  XL-n4535-k1134 RACERg50+FILO2             rep 2 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.08 s (límite 90.7)
+  XL-n4535-k1134 FILO2                      rep 3 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.03 s (límite 90.7)
+  XL-n4535-k1134 RCWg200+FILO2              rep 3 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.94 s (límite 90.7) | RCW 132 arr.
+  XL-n4535-k1134 RACERg50+FILO2             rep 3 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.15 s (límite 90.7)
+  XL-n4535-k1134 FILO2                      rep 4 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.03 s (límite 90.7)
+  XL-n4535-k1134 RCWg200+FILO2              rep 4 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   89.97 s (límite 90.7) | RCW 132 arr.
+  XL-n4535-k1134 RACERg50+FILO2             rep 4 | mín. coste   0.06% (1134 r) | mín. rutas   0.06% (1134 r) |   90.12 s (límite 90.7)
+  XL-n4844-k321 FILO2                      rep 0 | mín. coste   0.92% (321 r) | mín. rutas   0.92% (321 r) |   96.03 s (límite 96.9)
+  XL-n4844-k321 RCWg200+FILO2              rep 0 | mín. coste   0.96% (321 r) | mín. rutas   0.96% (321 r) |   95.72 s (límite 96.9) | RCW 132 arr.
+  XL-n4844-k321 RACERg50+FILO2             rep 0 | mín. coste   1.01% (321 r) | mín. rutas   1.01% (321 r) |   95.95 s (límite 96.9)
+  XL-n4844-k321 FILO2                      rep 1 | mín. coste   0.98% (321 r) | mín. rutas   0.98% (321 r) |   96.02 s (límite 96.9)
+  XL-n4844-k321 RCWg200+FILO2              rep 1 | mín. coste   0.97% (321 r) | mín. rutas   0.97% (321 r) |   95.76 s (límite 96.9) | RCW 120 arr.
+  XL-n4844-k321 RACERg50+FILO2             rep 1 | mín. coste   1.02% (321 r) | mín. rutas   1.02% (321 r) |   95.93 s (límite 96.9)
+  XL-n4844-k321 FILO2                      rep 2 | mín. coste   0.96% (321 r) | mín. rutas   0.96% (321 r) |   96.03 s (límite 96.9)
+  XL-n4844-k321 RCWg200+FILO2              rep 2 | mín. coste   0.92% (321 r) | mín. rutas   0.92% (321 r) |   95.79 s (límite 96.9) | RCW 132 arr.
+  XL-n4844-k321 RACERg50+FILO2             rep 2 | mín. coste   1.02% (321 r) | mín. rutas   1.02% (321 r) |   95.91 s (límite 96.9)
+  XL-n4844-k321 FILO2                      rep 3 | mín. coste   0.95% (321 r) | mín. rutas   0.95% (321 r) |   96.03 s (límite 96.9)
+  XL-n4844-k321 RCWg200+FILO2              rep 3 | mín. coste   0.96% (321 r) | mín. rutas   0.96% (321 r) |   95.62 s (límite 96.9) | RCW 108 arr.
+  XL-n4844-k321 RACERg50+FILO2             rep 3 | mín. coste   0.97% (321 r) | mín. rutas   0.97% (321 r) |   95.95 s (límite 96.9)
+  XL-n4844-k321 FILO2                      rep 4 | mín. coste   0.98% (321 r) | mín. rutas   0.98% (321 r) |   96.02 s (límite 96.9)
+  XL-n4844-k321 RCWg200+FILO2              rep 4 | mín. coste   0.88% (321 r) | mín. rutas   0.88% (321 r) |   95.79 s (límite 96.9) | RCW 132 arr.
+  XL-n4844-k321 RACERg50+FILO2             rep 4 | mín. coste   0.99% (321 r) | mín. rutas   0.99% (321 r) |   95.92 s (límite 96.9)
+  XL-n5061-k184 FILO2                      rep 0 | mín. coste   0.91% (185 r) | mín. rutas   0.91% (185 r) |  101.03 s (límite 101.2)
+  XL-n5061-k184 RCWg200+FILO2              rep 0 | mín. coste   0.87% (185 r) | mín. rutas   0.87% (185 r) |  100.97 s (límite 101.2) | RCW 60 arr.
+  XL-n5061-k184 RACERg50+FILO2             rep 0 | mín. coste   0.84% (185 r) | mín. rutas   0.84% (185 r) |  100.13 s (límite 101.2)
+  XL-n5061-k184 FILO2                      rep 1 | mín. coste   0.90% (185 r) | mín. rutas   0.90% (185 r) |  101.03 s (límite 101.2)
+  XL-n5061-k184 RCWg200+FILO2              rep 1 | mín. coste   0.89% (185 r) | mín. rutas   0.89% (185 r) |  100.99 s (límite 101.2) | RCW 60 arr.
+  XL-n5061-k184 RACERg50+FILO2             rep 1 | mín. coste   0.84% (185 r) | mín. rutas   0.84% (185 r) |  101.10 s (límite 101.2)
+  XL-n5061-k184 FILO2                      rep 2 | mín. coste   0.85% (185 r) | mín. rutas   0.85% (185 r) |  101.02 s (límite 101.2)
+  XL-n5061-k184 RCWg200+FILO2              rep 2 | mín. coste   0.81% (185 r) | mín. rutas   0.81% (185 r) |  101.05 s (límite 101.2) | RCW 72 arr.
+  XL-n5061-k184 RACERg50+FILO2             rep 2 | mín. coste   0.90% (185 r) | mín. rutas   0.90% (185 r) |  100.10 s (límite 101.2)
+  XL-n5061-k184 FILO2                      rep 3 | mín. coste   0.87% (185 r) | mín. rutas   0.87% (185 r) |  101.02 s (límite 101.2)
+  XL-n5061-k184 RCWg200+FILO2              rep 3 | mín. coste   0.85% (185 r) | mín. rutas   0.85% (185 r) |  100.91 s (límite 101.2) | RCW 60 arr.
+  XL-n5061-k184 RACERg50+FILO2             rep 3 | mín. coste   0.86% (185 r) | mín. rutas   0.86% (185 r) |  100.12 s (límite 101.2)
+  XL-n5061-k184 FILO2                      rep 4 | mín. coste   0.84% (185 r) | mín. rutas   0.84% (185 r) |  101.03 s (límite 101.2)
+  XL-n5061-k184 RCWg200+FILO2              rep 4 | mín. coste   0.90% (185 r) | mín. rutas   0.90% (185 r) |  101.06 s (límite 101.2) | RCW 72 arr.
+  XL-n5061-k184 RACERg50+FILO2             rep 4 | mín. coste   0.89% (185 r) | mín. rutas   0.89% (185 r) |  101.08 s (límite 101.2)
+  XL-n5406-k783 FILO2                      rep 0 | mín. coste   0.46% (783 r) | mín. rutas   0.46% (783 r) |  108.03 s (límite 108.1)
+  XL-n5406-k783 RCWg200+FILO2              rep 0 | mín. coste   0.43% (783 r) | mín. rutas   0.43% (783 r) |  107.99 s (límite 108.1) | RCW 156 arr.
+  XL-n5406-k783 RACERg50+FILO2             rep 0 | mín. coste   0.43% (783 r) | mín. rutas   0.43% (783 r) |  107.27 s (límite 108.1)
+  XL-n5406-k783 FILO2                      rep 1 | mín. coste   0.47% (783 r) | mín. rutas   0.47% (783 r) |  108.03 s (límite 108.1)
+  XL-n5406-k783 RCWg200+FILO2              rep 1 | mín. coste   0.43% (783 r) | mín. rutas   0.43% (783 r) |  107.99 s (límite 108.1) | RCW 144 arr.
+  XL-n5406-k783 RACERg50+FILO2             rep 1 | mín. coste   0.42% (783 r) | mín. rutas   0.42% (783 r) |  107.28 s (límite 108.1)
+  XL-n5406-k783 FILO2                      rep 2 | mín. coste   0.47% (783 r) | mín. rutas   0.47% (783 r) |  108.03 s (límite 108.1)
+  XL-n5406-k783 RCWg200+FILO2              rep 2 | mín. coste   0.41% (783 r) | mín. rutas   0.41% (783 r) |  108.06 s (límite 108.1) | RCW 168 arr.
+  XL-n5406-k783 RACERg50+FILO2             rep 2 | mín. coste   0.42% (783 r) | mín. rutas   0.42% (783 r) |  107.26 s (límite 108.1)
+  XL-n5406-k783 FILO2                      rep 3 | mín. coste   0.44% (783 r) | mín. rutas   0.44% (783 r) |  108.03 s (límite 108.1)
+  XL-n5406-k783 RCWg200+FILO2              rep 3 | mín. coste   0.43% (783 r) | mín. rutas   0.43% (783 r) |  108.08 s (límite 108.1) | RCW 168 arr.
+  XL-n5406-k783 RACERg50+FILO2             rep 3 | mín. coste   0.42% (783 r) | mín. rutas   0.42% (783 r) |  107.32 s (límite 108.1)
+  XL-n5406-k783 FILO2                      rep 4 | mín. coste   0.47% (783 r) | mín. rutas   0.47% (783 r) |  108.03 s (límite 108.1)
+  XL-n5406-k783 RCWg200+FILO2              rep 4 | mín. coste   0.42% (783 r) | mín. rutas   0.42% (783 r) |  107.91 s (límite 108.1) | RCW 144 arr.
+  XL-n5406-k783 RACERg50+FILO2             rep 4 | mín. coste   0.44% (783 r) | mín. rutas   0.44% (783 r) |  107.27 s (límite 108.1)
+  XL-n5649-k401 FILO2                      rep 0 | mín. coste   0.81% (401 r) | mín. rutas   0.81% (401 r) |  112.03 s (límite 113.0)
+  XL-n5649-k401 RCWg200+FILO2              rep 0 | mín. coste   0.87% (402 r) | mín. rutas   0.87% (402 r) |  111.58 s (límite 113.0) | RCW 192 arr.
+  XL-n5649-k401 RACERg50+FILO2             rep 0 | mín. coste   0.83% (401 r) | mín. rutas   0.83% (401 r) |  111.85 s (límite 113.0)
+  XL-n5649-k401 FILO2                      rep 1 | mín. coste   0.82% (401 r) | mín. rutas   0.82% (401 r) |  112.03 s (límite 113.0)
+  XL-n5649-k401 RCWg200+FILO2              rep 1 | mín. coste   0.82% (401 r) | mín. rutas   0.82% (401 r) |  111.77 s (límite 113.0) | RCW 216 arr.
+  XL-n5649-k401 RACERg50+FILO2             rep 1 | mín. coste   0.83% (401 r) | mín. rutas   0.83% (401 r) |  111.94 s (límite 113.0)
+  XL-n5649-k401 FILO2                      rep 2 | mín. coste   0.82% (402 r) | mín. rutas   0.82% (402 r) |  112.03 s (límite 113.0)
+  XL-n5649-k401 RCWg200+FILO2              rep 2 | mín. coste   0.81% (401 r) | mín. rutas   0.81% (401 r) |  111.64 s (límite 113.0) | RCW 192 arr.
+  XL-n5649-k401 RACERg50+FILO2             rep 2 | mín. coste   0.84% (401 r) | mín. rutas   0.84% (401 r) |  111.99 s (límite 113.0)
+  XL-n5649-k401 FILO2                      rep 3 | mín. coste   0.83% (402 r) | mín. rutas   0.83% (402 r) |  112.03 s (límite 113.0)
+  XL-n5649-k401 RCWg200+FILO2              rep 3 | mín. coste   0.82% (402 r) | mín. rutas   0.82% (402 r) |  111.87 s (límite 113.0) | RCW 216 arr.
+  XL-n5649-k401 RACERg50+FILO2             rep 3 | mín. coste   0.83% (401 r) | mín. rutas   0.83% (401 r) |  111.90 s (límite 113.0)
+  XL-n5649-k401 FILO2                      rep 4 | mín. coste   0.83% (402 r) | mín. rutas   0.83% (402 r) |  112.04 s (límite 113.0)
+  XL-n5649-k401 RCWg200+FILO2              rep 4 | mín. coste   0.81% (401 r) | mín. rutas   0.81% (401 r) |  111.81 s (límite 113.0) | RCW 216 arr.
+  XL-n5649-k401 RACERg50+FILO2             rep 4 | mín. coste   0.86% (401 r) | mín. rutas   0.86% (401 r) |  111.89 s (límite 113.0)
+  XL-n6034-k61  FILO2                      rep 0 | mín. coste   2.00% (62 r) | mín. rutas   2.00% (62 r) |  120.03 s (límite 120.7)
+  XL-n6034-k61  RCWg200+FILO2              rep 0 | mín. coste   2.02% (62 r) | mín. rutas   2.02% (62 r) |  119.62 s (límite 120.7) | RCW 60 arr.
+  XL-n6034-k61  RACERg50+FILO2             rep 0 | mín. coste   1.87% (62 r) | mín. rutas   1.87% (62 r) |  119.90 s (límite 120.7)
+  XL-n6034-k61  FILO2                      rep 1 | mín. coste   1.93% (62 r) | mín. rutas   1.93% (62 r) |  120.03 s (límite 120.7)
+  XL-n6034-k61  RCWg200+FILO2              rep 1 | mín. coste   1.85% (62 r) | mín. rutas   1.85% (62 r) |  119.69 s (límite 120.7) | RCW 72 arr.
+  XL-n6034-k61  RACERg50+FILO2             rep 1 | mín. coste   1.97% (62 r) | mín. rutas   1.97% (62 r) |  119.90 s (límite 120.7)
+  XL-n6034-k61  FILO2                      rep 2 | mín. coste   2.04% (62 r) | mín. rutas   2.04% (62 r) |  120.03 s (límite 120.7)
+  XL-n6034-k61  RCWg200+FILO2              rep 2 | mín. coste   1.77% (62 r) | mín. rutas   1.77% (62 r) |  119.62 s (límite 120.7) | RCW 72 arr.
+  XL-n6034-k61  RACERg50+FILO2             rep 2 | mín. coste   1.77% (62 r) | mín. rutas   1.77% (62 r) |  119.80 s (límite 120.7)
+  XL-n6034-k61  FILO2                      rep 3 | mín. coste   1.84% (62 r) | mín. rutas   1.84% (62 r) |  120.03 s (límite 120.7)
+  XL-n6034-k61  RCWg200+FILO2              rep 3 | mín. coste   2.09% (62 r) | mín. rutas   2.09% (62 r) |  119.65 s (límite 120.7) | RCW 60 arr.
+  XL-n6034-k61  RACERg50+FILO2             rep 3 | mín. coste   1.88% (62 r) | mín. rutas   1.88% (62 r) |  119.91 s (límite 120.7)
+  XL-n6034-k61  FILO2                      rep 4 | mín. coste   2.04% (62 r) | mín. rutas   2.04% (62 r) |  120.03 s (límite 120.7)
+  XL-n6034-k61  RCWg200+FILO2              rep 4 | mín. coste   1.96% (62 r) | mín. rutas   1.96% (62 r) |  119.85 s (límite 120.7) | RCW 84 arr.
+  XL-n6034-k61  RACERg50+FILO2             rep 4 | mín. coste   1.72% (62 r) | mín. rutas   1.72% (62 r) |  119.89 s (límite 120.7)
+  XL-n6305-k1042 FILO2                      rep 0 | mín. coste   1.39% (1061 r) | mín. rutas   1.39% (1061 r) |  126.03 s (límite 126.1)
+  XL-n6305-k1042 RCWg200+FILO2              rep 0 | mín. coste   1.35% (1061 r) | mín. rutas   1.35% (1061 r) |  125.63 s (límite 126.1) | RCW 240 arr.
+  XL-n6305-k1042 RACERg50+FILO2             rep 0 | mín. coste   1.52% (1062 r) | mín. rutas   1.52% (1062 r) |  126.05 s (límite 126.1)
+  XL-n6305-k1042 FILO2                      rep 1 | mín. coste   1.39% (1062 r) | mín. rutas   1.39% (1062 r) |  126.03 s (límite 126.1)
+  XL-n6305-k1042 RCWg200+FILO2              rep 1 | mín. coste   1.33% (1060 r) | mín. rutas   1.33% (1060 r) |  125.81 s (límite 126.1) | RCW 252 arr.
+  XL-n6305-k1042 RACERg50+FILO2             rep 1 | mín. coste   1.54% (1062 r) | mín. rutas   1.54% (1062 r) |  126.01 s (límite 126.1)
+  XL-n6305-k1042 FILO2                      rep 2 | mín. coste   1.43% (1061 r) | mín. rutas   1.43% (1061 r) |  126.03 s (límite 126.1)
+  XL-n6305-k1042 RCWg200+FILO2              rep 2 | mín. coste   1.39% (1060 r) | mín. rutas   1.39% (1060 r) |  125.91 s (límite 126.1) | RCW 252 arr.
+  XL-n6305-k1042 RACERg50+FILO2             rep 2 | mín. coste   1.50% (1062 r) | mín. rutas   1.50% (1062 r) |  126.02 s (límite 126.1)
+  XL-n6305-k1042 FILO2                      rep 3 | mín. coste   1.41% (1061 r) | mín. rutas   1.41% (1061 r) |  126.04 s (límite 126.1)
+  XL-n6305-k1042 RCWg200+FILO2              rep 3 | mín. coste   1.36% (1061 r) | mín. rutas   1.36% (1061 r) |  125.83 s (límite 126.1) | RCW 228 arr.
+  XL-n6305-k1042 RACERg50+FILO2             rep 3 | mín. coste   1.49% (1062 r) | mín. rutas   1.49% (1062 r) |  126.05 s (límite 126.1)
+  XL-n6305-k1042 FILO2                      rep 4 | mín. coste   1.41% (1061 r) | mín. rutas   1.41% (1061 r) |  126.03 s (límite 126.1)
+  XL-n6305-k1042 RCWg200+FILO2              rep 4 | mín. coste   1.36% (1062 r) | mín. rutas   1.36% (1062 r) |  125.78 s (límite 126.1) | RCW 228 arr.
+  XL-n6305-k1042 RACERg50+FILO2             rep 4 | mín. coste   1.46% (1062 r) | mín. rutas   1.46% (1062 r) |  126.05 s (límite 126.1)
+  XL-n6734-k330 FILO2                      rep 0 | mín. coste   0.75% (332 r) | mín. rutas   0.75% (332 r) |  134.03 s (límite 134.7)
+  XL-n6734-k330 RCWg200+FILO2              rep 0 | mín. coste   0.77% (332 r) | mín. rutas   0.77% (332 r) |  134.10 s (límite 134.7) | RCW 192 arr.
+  XL-n6734-k330 RACERg50+FILO2             rep 0 | mín. coste   0.77% (332 r) | mín. rutas   0.77% (332 r) |  133.35 s (límite 134.7)
+  XL-n6734-k330 FILO2                      rep 1 | mín. coste   0.79% (332 r) | mín. rutas   0.79% (332 r) |  134.03 s (límite 134.7)
+  XL-n6734-k330 RCWg200+FILO2              rep 1 | mín. coste   0.75% (332 r) | mín. rutas   0.75% (332 r) |  134.07 s (límite 134.7) | RCW 180 arr.
+  XL-n6734-k330 RACERg50+FILO2             rep 1 | mín. coste   0.78% (332 r) | mín. rutas   0.78% (332 r) |  133.48 s (límite 134.7)
+  XL-n6734-k330 FILO2                      rep 2 | mín. coste   0.82% (332 r) | mín. rutas   0.82% (332 r) |  134.03 s (límite 134.7)
+  XL-n6734-k330 RCWg200+FILO2              rep 2 | mín. coste   0.79% (332 r) | mín. rutas   0.79% (332 r) |  134.06 s (límite 134.7) | RCW 192 arr.
+  XL-n6734-k330 RACERg50+FILO2             rep 2 | mín. coste   0.77% (332 r) | mín. rutas   0.77% (332 r) |  133.42 s (límite 134.7)
+  XL-n6734-k330 FILO2                      rep 3 | mín. coste   0.75% (332 r) | mín. rutas   0.75% (332 r) |  134.03 s (límite 134.7)
+  XL-n6734-k330 RCWg200+FILO2              rep 3 | mín. coste   0.75% (332 r) | mín. rutas   0.75% (332 r) |  133.14 s (límite 134.7) | RCW 192 arr.
+  XL-n6734-k330 RACERg50+FILO2             rep 3 | mín. coste   0.78% (332 r) | mín. rutas   0.78% (332 r) |  133.42 s (límite 134.7)
+  XL-n6734-k330 FILO2                      rep 4 | mín. coste   0.80% (332 r) | mín. rutas   0.80% (332 r) |  134.03 s (límite 134.7)
+  XL-n6734-k330 RCWg200+FILO2              rep 4 | mín. coste   0.78% (332 r) | mín. rutas   0.78% (332 r) |  133.18 s (límite 134.7) | RCW 192 arr.
+  XL-n6734-k330 RACERg50+FILO2             rep 4 | mín. coste   0.78% (332 r) | mín. rutas   0.78% (332 r) |  133.44 s (límite 134.7)
+  XL-n7037-k38  FILO2                      rep 0 | mín. coste   1.85% (38 r) | mín. rutas   1.85% (38 r) |  140.03 s (límite 140.7)
+  XL-n7037-k38  RCWg200+FILO2              rep 0 | mín. coste   2.01% (38 r) | mín. rutas   2.01% (38 r) |  139.34 s (límite 140.7) | RCW 84 arr.
+  XL-n7037-k38  RACERg50+FILO2             rep 0 | mín. coste   1.71% (39 r) | mín. rutas   1.71% (39 r) |  139.41 s (límite 140.7)
+  XL-n7037-k38  FILO2                      rep 1 | mín. coste   1.55% (38 r) | mín. rutas   1.55% (38 r) |  140.03 s (límite 140.7)
+  XL-n7037-k38  RCWg200+FILO2              rep 1 | mín. coste   2.10% (38 r) | mín. rutas   2.10% (38 r) |  140.09 s (límite 140.7) | RCW 72 arr.
+  XL-n7037-k38  RACERg50+FILO2             rep 1 | mín. coste   1.56% (39 r) | mín. rutas   1.56% (39 r) |  139.38 s (límite 140.7)
+  XL-n7037-k38  FILO2                      rep 2 | mín. coste   1.83% (38 r) | mín. rutas   1.83% (38 r) |  140.03 s (límite 140.7)
+  XL-n7037-k38  RCWg200+FILO2              rep 2 | mín. coste   2.05% (38 r) | mín. rutas   2.05% (38 r) |  139.39 s (límite 140.7) | RCW 84 arr.
+  XL-n7037-k38  RACERg50+FILO2             rep 2 | mín. coste   1.62% (39 r) | mín. rutas   1.62% (39 r) |  139.35 s (límite 140.7)
+  XL-n7037-k38  FILO2                      rep 3 | mín. coste   1.78% (38 r) | mín. rutas   1.78% (38 r) |  140.03 s (límite 140.7)
+  XL-n7037-k38  RCWg200+FILO2              rep 3 | mín. coste   2.29% (38 r) | mín. rutas   2.29% (38 r) |  139.14 s (límite 140.7) | RCW 72 arr.
+  XL-n7037-k38  RACERg50+FILO2             rep 3 | mín. coste   1.61% (39 r) | mín. rutas   1.61% (39 r) |  139.35 s (límite 140.7)
+  XL-n7037-k38  FILO2                      rep 4 | mín. coste   1.84% (39 r) | mín. rutas   1.84% (39 r) |  140.04 s (límite 140.7)
+  XL-n7037-k38  RCWg200+FILO2              rep 4 | mín. coste   1.90% (38 r) | mín. rutas   1.90% (38 r) |  139.36 s (límite 140.7) | RCW 84 arr.
+  XL-n7037-k38  RACERg50+FILO2             rep 4 | mín. coste   1.61% (39 r) | mín. rutas   1.61% (39 r) |  139.41 s (límite 140.7)
+  XL-n7516-k859 FILO2                      rep 0 | mín. coste   0.91% (864 r) | mín. rutas   0.91% (864 r) |  150.04 s (límite 150.3)
+  XL-n7516-k859 RCWg200+FILO2              rep 0 | mín. coste   0.94% (864 r) | mín. rutas   0.94% (864 r) |  149.16 s (límite 150.3) | RCW 216 arr.
+  XL-n7516-k859 RACERg50+FILO2             rep 0 | mín. coste   0.93% (864 r) | mín. rutas   0.93% (864 r) |  149.43 s (límite 150.3)
+  XL-n7516-k859 FILO2                      rep 1 | mín. coste   0.93% (863 r) | mín. rutas   0.93% (863 r) |  150.03 s (límite 150.3)
+  XL-n7516-k859 RCWg200+FILO2              rep 1 | mín. coste   0.95% (864 r) | mín. rutas   0.95% (864 r) |  149.47 s (límite 150.3) | RCW 240 arr.
+  XL-n7516-k859 RACERg50+FILO2             rep 1 | mín. coste   0.93% (864 r) | mín. rutas   0.93% (864 r) |  149.53 s (límite 150.3)
+  XL-n7516-k859 FILO2                      rep 2 | mín. coste   0.94% (864 r) | mín. rutas   0.94% (864 r) |  150.04 s (límite 150.3)
+  XL-n7516-k859 RCWg200+FILO2              rep 2 | mín. coste   0.93% (864 r) | mín. rutas   0.93% (864 r) |  150.16 s (límite 150.3) | RCW 216 arr.
+  XL-n7516-k859 RACERg50+FILO2             rep 2 | mín. coste   0.93% (864 r) | mín. rutas   0.93% (864 r) |  149.56 s (límite 150.3)
+  XL-n7516-k859 FILO2                      rep 3 | mín. coste   0.93% (864 r) | mín. rutas   0.93% (864 r) |  150.05 s (límite 150.3)
+  XL-n7516-k859 RCWg200+FILO2              rep 3 | mín. coste   0.91% (864 r) | mín. rutas   0.91% (864 r) |  150.10 s (límite 150.3) | RCW 216 arr.
+  XL-n7516-k859 RACERg50+FILO2             rep 3 | mín. coste   0.95% (864 r) | mín. rutas   0.95% (864 r) |  149.52 s (límite 150.3)
+  XL-n7516-k859 FILO2                      rep 4 | mín. coste   0.90% (863 r) | mín. rutas   0.90% (863 r) |  150.04 s (límite 150.3)
+  XL-n7516-k859 RCWg200+FILO2              rep 4 | mín. coste   0.92% (864 r) | mín. rutas   0.92% (864 r) |  149.51 s (límite 150.3) | RCW 240 arr.
+  XL-n7516-k859 RACERg50+FILO2             rep 4 | mín. coste   0.92% (863 r) | mín. rutas   0.92% (863 r) |  149.49 s (límite 150.3)
+  XL-n7854-k365 FILO2                      rep 0 | mín. coste   0.41% (365 r) | mín. rutas   0.41% (365 r) |  157.04 s (límite 157.1)
+  XL-n7854-k365 RCWg200+FILO2              rep 0 | mín. coste   0.45% (365 r) | mín. rutas   0.45% (365 r) |  156.54 s (límite 157.1) | RCW 348 arr.
+  XL-n7854-k365 RACERg50+FILO2             rep 0 | mín. coste   0.40% (365 r) | mín. rutas   0.40% (365 r) |  156.86 s (límite 157.1)
+  XL-n7854-k365 FILO2                      rep 1 | mín. coste   0.40% (365 r) | mín. rutas   0.40% (365 r) |  157.04 s (límite 157.1)
+  XL-n7854-k365 RCWg200+FILO2              rep 1 | mín. coste   0.46% (365 r) | mín. rutas   0.46% (365 r) |  156.64 s (límite 157.1) | RCW 336 arr.
+  XL-n7854-k365 RACERg50+FILO2             rep 1 | mín. coste   0.40% (365 r) | mín. rutas   0.40% (365 r) |  156.85 s (límite 157.1)
+  XL-n7854-k365 FILO2                      rep 2 | mín. coste   0.43% (365 r) | mín. rutas   0.43% (365 r) |  157.03 s (límite 157.1)
+  XL-n7854-k365 RCWg200+FILO2              rep 2 | mín. coste   0.46% (365 r) | mín. rutas   0.46% (365 r) |  156.66 s (límite 157.1) | RCW 360 arr.
+  XL-n7854-k365 RACERg50+FILO2             rep 2 | mín. coste   0.40% (365 r) | mín. rutas   0.40% (365 r) |  156.83 s (límite 157.1)
+  XL-n7854-k365 FILO2                      rep 3 | mín. coste   0.42% (365 r) | mín. rutas   0.42% (365 r) |  157.03 s (límite 157.1)
+  XL-n7854-k365 RCWg200+FILO2              rep 3 | mín. coste   0.44% (365 r) | mín. rutas   0.44% (365 r) |  156.67 s (límite 157.1) | RCW 348 arr.
+  XL-n7854-k365 RACERg50+FILO2             rep 3 | mín. coste   0.40% (365 r) | mín. rutas   0.40% (365 r) |  156.74 s (límite 157.1)
+  XL-n7854-k365 FILO2                      rep 4 | mín. coste   0.41% (365 r) | mín. rutas   0.41% (365 r) |  157.03 s (límite 157.1)
+  XL-n7854-k365 RCWg200+FILO2              rep 4 | mín. coste   0.45% (365 r) | mín. rutas   0.45% (365 r) |  156.62 s (límite 157.1) | RCW 336 arr.
+  XL-n7854-k365 RACERg50+FILO2             rep 4 | mín. coste   0.37% (365 r) | mín. rutas   0.37% (365 r) |  156.74 s (límite 157.1)
+  XL-n8389-k2028 FILO2                      rep 0 | mín. coste   1.39% (2055 r) | mín. rutas   1.39% (2055 r) |  167.04 s (límite 167.8)
+  XL-n8389-k2028 RCWg200+FILO2              rep 0 | mín. coste   1.12% (2052 r) | mín. rutas   1.12% (2052 r) |  166.20 s (límite 167.8) | RCW 408 arr.
+  XL-n8389-k2028 RACERg50+FILO2             rep 0 | mín. coste   1.37% (2054 r) | mín. rutas   1.37% (2054 r) |  166.39 s (límite 167.8)
+  XL-n8389-k2028 FILO2                      rep 1 | mín. coste   1.37% (2054 r) | mín. rutas   1.37% (2054 r) |  167.05 s (límite 167.8)
+  XL-n8389-k2028 RCWg200+FILO2              rep 1 | mín. coste   1.15% (2051 r) | mín. rutas   1.15% (2051 r) |  167.13 s (límite 167.8) | RCW 396 arr.
+  XL-n8389-k2028 RACERg50+FILO2             rep 1 | mín. coste   1.36% (2053 r) | mín. rutas   1.36% (2053 r) |  166.45 s (límite 167.8)
+  XL-n8389-k2028 FILO2                      rep 2 | mín. coste   1.40% (2054 r) | mín. rutas   1.40% (2054 r) |  167.11 s (límite 167.8)
+  XL-n8389-k2028 RCWg200+FILO2              rep 2 | mín. coste   1.09% (2051 r) | mín. rutas   1.09% (2051 r) |  167.19 s (límite 167.8) | RCW 396 arr.
+  XL-n8389-k2028 RACERg50+FILO2             rep 2 | mín. coste   1.34% (2053 r) | mín. rutas   1.34% (2053 r) |  166.33 s (límite 167.8)
+  XL-n8389-k2028 FILO2                      rep 3 | mín. coste   1.40% (2053 r) | mín. rutas   1.40% (2053 r) |  167.04 s (límite 167.8)
+  XL-n8389-k2028 RCWg200+FILO2              rep 3 | mín. coste   1.18% (2052 r) | mín. rutas   1.18% (2052 r) |  166.33 s (límite 167.8) | RCW 420 arr.
+  XL-n8389-k2028 RACERg50+FILO2             rep 3 | mín. coste   1.38% (2054 r) | mín. rutas   1.38% (2054 r) |  166.52 s (límite 167.8)
+  XL-n8389-k2028 FILO2                      rep 4 | mín. coste   1.40% (2053 r) | mín. rutas   1.40% (2053 r) |  167.05 s (límite 167.8)
+  XL-n8389-k2028 RCWg200+FILO2              rep 4 | mín. coste   1.14% (2051 r) | mín. rutas   1.14% (2051 r) |  166.29 s (límite 167.8) | RCW 408 arr.
+  XL-n8389-k2028 RACERg50+FILO2             rep 4 | mín. coste   1.36% (2054 r) | mín. rutas   1.36% (2054 r) |  166.64 s (límite 167.8)
+  XL-n8766-k1032 FILO2                      rep 0 | mín. coste   0.87% (1044 r) | mín. rutas   0.87% (1044 r) |  175.05 s (límite 175.3)
+  XL-n8766-k1032 RCWg200+FILO2              rep 0 | mín. coste   0.92% (1043 r) | mín. rutas   0.92% (1043 r) |  174.85 s (límite 175.3) | RCW 312 arr.
+  XL-n8766-k1032 RACERg50+FILO2             rep 0 | mín. coste   0.91% (1044 r) | mín. rutas   0.91% (1044 r) |  174.82 s (límite 175.3)
+  XL-n8766-k1032 FILO2                      rep 1 | mín. coste   0.88% (1043 r) | mín. rutas   0.88% (1043 r) |  175.04 s (límite 175.3)
+  XL-n8766-k1032 RCWg200+FILO2              rep 1 | mín. coste   0.89% (1043 r) | mín. rutas   0.89% (1043 r) |  174.96 s (límite 175.3) | RCW 312 arr.
+  XL-n8766-k1032 RACERg50+FILO2             rep 1 | mín. coste   0.92% (1044 r) | mín. rutas   0.92% (1044 r) |  174.19 s (límite 175.3)
+  XL-n8766-k1032 FILO2                      rep 2 | mín. coste   0.89% (1044 r) | mín. rutas   0.89% (1044 r) |  175.05 s (límite 175.3)
+  XL-n8766-k1032 RCWg200+FILO2              rep 2 | mín. coste   0.89% (1044 r) | mín. rutas   0.89% (1044 r) |  174.78 s (límite 175.3) | RCW 300 arr.
+  XL-n8766-k1032 RACERg50+FILO2             rep 2 | mín. coste   0.90% (1044 r) | mín. rutas   0.90% (1044 r) |  174.89 s (límite 175.3)
+  XL-n8766-k1032 FILO2                      rep 3 | mín. coste   0.88% (1044 r) | mín. rutas   0.88% (1044 r) |  175.04 s (límite 175.3)
+  XL-n8766-k1032 RCWg200+FILO2              rep 3 | mín. coste   0.91% (1044 r) | mín. rutas   0.91% (1044 r) |  174.74 s (límite 175.3) | RCW 300 arr.
+  XL-n8766-k1032 RACERg50+FILO2             rep 3 | mín. coste   0.92% (1044 r) | mín. rutas   0.92% (1044 r) |  174.82 s (límite 175.3)
+  XL-n8766-k1032 FILO2                      rep 4 | mín. coste   0.87% (1043 r) | mín. rutas   0.87% (1043 r) |  175.04 s (límite 175.3)
+  XL-n8766-k1032 RCWg200+FILO2              rep 4 | mín. coste   0.89% (1043 r) | mín. rutas   0.89% (1043 r) |  174.93 s (límite 175.3) | RCW 312 arr.
+  XL-n8766-k1032 RACERg50+FILO2             rep 4 | mín. coste   0.90% (1044 r) | mín. rutas   0.90% (1044 r) |  174.75 s (límite 175.3)
+  XL-n9363-k209 FILO2                      rep 0 | mín. coste   0.57% (209 r) | mín. rutas   0.57% (209 r) |  187.04 s (límite 187.2)
+  XL-n9363-k209 RCWg200+FILO2              rep 0 | mín. coste   0.59% (209 r) | mín. rutas   0.59% (209 r) |  187.01 s (límite 187.2) | RCW 144 arr.
+  XL-n9363-k209 RACERg50+FILO2             rep 0 | mín. coste   0.55% (209 r) | mín. rutas   0.55% (209 r) |  186.35 s (límite 187.2)
+  XL-n9363-k209 FILO2                      rep 1 | mín. coste   0.62% (209 r) | mín. rutas   0.62% (209 r) |  187.04 s (límite 187.2)
+  XL-n9363-k209 RCWg200+FILO2              rep 1 | mín. coste   0.61% (209 r) | mín. rutas   0.61% (209 r) |  186.79 s (límite 187.2) | RCW 120 arr.
+  XL-n9363-k209 RACERg50+FILO2             rep 1 | mín. coste   0.57% (209 r) | mín. rutas   0.57% (209 r) |  186.44 s (límite 187.2)
+  XL-n9363-k209 FILO2                      rep 2 | mín. coste   0.53% (209 r) | mín. rutas   0.53% (209 r) |  187.04 s (límite 187.2)
+  XL-n9363-k209 RCWg200+FILO2              rep 2 | mín. coste   0.55% (209 r) | mín. rutas   0.55% (209 r) |  187.03 s (límite 187.2) | RCW 144 arr.
+  XL-n9363-k209 RACERg50+FILO2             rep 2 | mín. coste   0.56% (209 r) | mín. rutas   0.56% (209 r) |  186.36 s (límite 187.2)
+  XL-n9363-k209 FILO2                      rep 3 | mín. coste   0.59% (209 r) | mín. rutas   0.59% (209 r) |  187.05 s (límite 187.2)
+  XL-n9363-k209 RCWg200+FILO2              rep 3 | mín. coste   0.59% (209 r) | mín. rutas   0.59% (209 r) |  186.29 s (límite 187.2) | RCW 144 arr.
+  XL-n9363-k209 RACERg50+FILO2             rep 3 | mín. coste   0.63% (209 r) | mín. rutas   0.63% (209 r) |  186.45 s (límite 187.2)
+  XL-n9363-k209 FILO2                      rep 4 | mín. coste   0.55% (209 r) | mín. rutas   0.55% (209 r) |  187.05 s (límite 187.2)
+  XL-n9363-k209 RCWg200+FILO2              rep 4 | mín. coste   0.62% (209 r) | mín. rutas   0.62% (209 r) |  187.01 s (límite 187.2) | RCW 144 arr.
+  XL-n9363-k209 RACERg50+FILO2             rep 4 | mín. coste   0.56% (209 r) | mín. rutas   0.56% (209 r) |  186.51 s (límite 187.2)
+  XL-n9784-k2774 FILO2                      rep 0 | mín. coste   0.37% (2778 r) | mín. rutas   0.37% (2778 r) |  195.07 s (límite 195.7)
+  XL-n9784-k2774 RCWg200+FILO2              rep 0 | mín. coste   0.28% (2776 r) | mín. rutas   0.28% (2776 r) |  194.72 s (límite 195.7) | RCW 696 arr.
+  XL-n9784-k2774 RACERg50+FILO2             rep 0 | mín. coste   0.37% (2778 r) | mín. rutas   0.37% (2778 r) |  194.74 s (límite 195.7)
+  XL-n9784-k2774 FILO2                      rep 1 | mín. coste   0.37% (2778 r) | mín. rutas   0.37% (2778 r) |  195.07 s (límite 195.7)
+  XL-n9784-k2774 RCWg200+FILO2              rep 1 | mín. coste   0.26% (2776 r) | mín. rutas   0.26% (2776 r) |  194.76 s (límite 195.7) | RCW 696 arr.
+  XL-n9784-k2774 RACERg50+FILO2             rep 1 | mín. coste   0.39% (2778 r) | mín. rutas   0.39% (2778 r) |  194.78 s (límite 195.7)
+  XL-n9784-k2774 FILO2                      rep 2 | mín. coste   0.36% (2778 r) | mín. rutas   0.36% (2778 r) |  195.05 s (límite 195.7)
+  XL-n9784-k2774 RCWg200+FILO2              rep 2 | mín. coste   0.29% (2777 r) | mín. rutas   0.29% (2777 r) |  194.65 s (límite 195.7) | RCW 684 arr.
+  XL-n9784-k2774 RACERg50+FILO2             rep 2 | mín. coste   0.38% (2779 r) | mín. rutas   0.38% (2779 r) |  194.80 s (límite 195.7)
+  XL-n9784-k2774 FILO2                      rep 3 | mín. coste   0.35% (2778 r) | mín. rutas   0.35% (2778 r) |  195.05 s (límite 195.7)
+  XL-n9784-k2774 RCWg200+FILO2              rep 3 | mín. coste   0.25% (2776 r) | mín. rutas   0.25% (2776 r) |  194.93 s (límite 195.7) | RCW 696 arr.
+  XL-n9784-k2774 RACERg50+FILO2             rep 3 | mín. coste   0.38% (2779 r) | mín. rutas   0.38% (2779 r) |  195.11 s (límite 195.7)
+  XL-n9784-k2774 FILO2                      rep 4 | mín. coste   0.35% (2779 r) | mín. rutas   0.35% (2779 r) |  195.04 s (límite 195.7)
+  XL-n9784-k2774 RCWg200+FILO2              rep 4 | mín. coste   0.27% (2777 r) | mín. rutas   0.27% (2777 r) |  194.55 s (límite 195.7) | RCW 684 arr.
+  XL-n9784-k2774 RACERg50+FILO2             rep 4 | mín. coste   0.38% (2778 r) | mín. rutas   0.38% (2778 r) |  194.69 s (límite 195.7)
+Método          FILO2  RCWg200+FILO2  RACERg50+FILO2
+XL-n1188-k96     0.85           0.87            0.83
+XL-n1421-k232    0.99           0.92            0.98
+XL-n1561-k75     0.25           0.26            0.24
+XL-n1794-k163    0.23           0.22            0.23
+XL-n1888-k82     0.82           0.75            0.81
+XL-n2121-k186    0.69           0.67            0.75
+XL-n2261-k54     1.07           1.06            1.14
+XL-n2354-k631    1.30           1.33            1.31
+XL-n2494-k194    0.73           0.72            0.70
+XL-n2587-k66     0.86           0.99            1.02
+XL-n2727-k546    0.09           0.09            0.08
+XL-n2821-k208    0.94           0.89            0.92
+XL-n3054-k461    1.11           1.14            1.10
+XL-n3194-k161    0.95           1.01            0.88
+XL-n3484-k436    0.10           0.10            0.10
+XL-n3640-k211    0.83           0.83            0.79
+XL-n3888-k1010   2.37           2.36            2.31
+XL-n4063-k347    0.96           0.94            0.91
+XL-n4340-k148    0.98           1.03            1.05
+XL-n4535-k1134   0.06           0.06            0.06
+XL-n4844-k321    0.96           0.94            1.00
+XL-n5061-k184    0.88           0.86            0.87
+XL-n5406-k783    0.46           0.42            0.42
+XL-n5649-k401    0.82           0.83            0.84
+XL-n6034-k61     1.97           1.94            1.84
+XL-n6305-k1042   1.41           1.36            1.50
+XL-n6734-k330    0.78           0.77            0.78
+XL-n7037-k38     1.77           2.07            1.62
+XL-n7516-k859    0.92           0.93            0.93
+XL-n7854-k365    0.41           0.45            0.39
+XL-n8389-k2028   1.39           1.13            1.36
+XL-n8766-k1032   0.88           0.90            0.91
+XL-n9363-k209    0.57           0.59            0.58
+XL-n9784-k2774   0.36           0.27            0.38
+Media            0.87           0.87            0.87
+=== filo2_XL_2__20261230T192234Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 46323 s -> /var/www/html/racer-cvrp/results/filo2_XL_2__20261230T192234Z__xeon-e5-2695-v4-36c-12cpu-31.25g
