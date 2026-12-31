@@ -63,11 +63,15 @@ experiment on different instances).
 | Table 5 and Figure 4, equal construction time | `ahorros_XXL`, `ahorros_XL` |
 | Table 6 and number of vehicles, constructors | `constructores_XXL`, `cw_XXL`, `constructores_XL`, `constructores_X` |
 | Table 7, classical constructors of VeRyPy | `verypy_X` |
-| Table 8 and Figure 5, final solutions with PyVRP | `pyvrp_X_1`, `pyvrp_X_2`, `pyvrp_XL_1`, `pyvrp_XL_2`, `pyvrp_XL_3`, `pyvrp_XXL` |
+| Table 8 and Figure 5, final solutions with PyVRP | `pyvrp_X_1`, `pyvrp_X_2`, `pyvrp_XL_1`, `pyvrp_XL_2`, `pyvrp_XL_3`, `pyvrp_XXL`, `pyvrp_XXL_2` |
 | Table 8 and Figure 5, final solutions with FILO2 | `filo2_XL_1` (also the four Belgian instances up to 7000 customers), `filo2_XL_2`, `filo2_XL_3`, `filo2_XXL` |
 | Table 9, shape of the routes | `experiments/forma_rutas.py` |
 | Section 3.1, cost along the construction | `experiments/trayectorias.py` |
 | Table A.1, choice of K | `vecinos_K`, `constructores_XXL` |
+
+Two instances were measured with PyVRP while the server was running out of memory, which delayed its start by more than 10% of the
+time limit in some runs, and they are measured again: XL-n4340-k148 (its first runs are in `descartadas.csv` of `pyvrp_XL_2`) and
+Antwerp2 (`pyvrp_XXL_2` replaces it in `pyvrp_XXL`).
 
 `filo2_XXL_control` repeats Flanders2, because that run was interrupted and resumed, and it is not used in the tables.
 The first batches (`_1`) contain the 22 X and 13 XL instances on which RACER was developed. The second batch of XL contains the

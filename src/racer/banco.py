@@ -481,6 +481,8 @@ def experimento_completo(instancias, metodos, replicas=3, tiempo_s=None, s_100=2
     calentar_metodos(metodos, rcw, mejora)
     filas, trazas = [], []
     for ni in instancias:
+        if all((ni, m, rep) in out.hechas for rep in range(replicas) for m in metodos if rep == 0 or not es_determinista(m)):
+            continue                               # terminada en una sesión anterior (--reanudar): ni se carga
         if liberar:
             _INST.clear()
             import gc

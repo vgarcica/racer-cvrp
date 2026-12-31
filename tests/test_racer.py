@@ -1,4 +1,6 @@
 """Tests: factibilidad, equivalencias y determinismo. Usa X-n101-k25 (instances/ o espejo)."""
+import os
+
 import numpy as np
 import pytest
 
@@ -252,3 +254,16 @@ def test_equivalencia_adversarial(semilla):
             e = R.reduce_routes_lazy(D, dem, Q, granular_k=gk, track_best_cost=True, insertion_policy="regret",
                                      recompute_all=True)
             assert c[0] == e[0] and _traj(c[2]) == _traj(e[2])
+
+
+def test_trabajador_pyvrp_guarda_una_instancia(tmp_path, monkeypatch):
+    """Los procesos de PyVRP viven toda la campaña: si guardan todas las matrices, agotan la memoria."""
+    pytest.importorskip("pyvrp")
+    from racer import pyvrp_puente
+    (tmp_path / "trabajador_prueba.py").write_text(pyvrp_puente._PYVRP_SRC, encoding="utf-8")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    import trabajador_prueba as t
+    carpeta = os.path.join(os.path.dirname(__file__), "..", "instances")
+    for i in ("X-n101-k25", "X-n106-k14"):
+        t.precargar(os.path.join(carpeta, i + ".vrp"))
+        assert len(t._CACHE) == 1

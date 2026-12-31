@@ -1,0 +1,24 @@
+{
+  "_comentario": "Repetición de Antwerp2, que en pyvrp_XXL se midió con la memoria casi llena: en 4 de sus 20 ejecuciones el arranque de PyVRP añadió más de un 10 % al límite. Mismo protocolo, 5 réplicas.",
+  "tipo": "completo",
+  "nombre": "pyvrp_XXL_2",
+  "replicas": 5,
+  "s_100": 2.0,
+  "objetivo": "coste",
+  "hilos": 0,
+  "float32": true,
+  "instancias": [
+    "Antwerp2"
+  ],
+  "metodos": [
+    "PyVRP-ILS",
+    "CW+PyVRP-ILS",
+    "RCWg200+PyVRP-ILS",
+    "RACERg50+PyVRP-ILS"
+  ],
+  "rcw": {
+    "max_arranques": null,
+    "t_como": "RACERg50"
+  },
+  "liberar": true
+}

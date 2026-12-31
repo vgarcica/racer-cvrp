@@ -16,8 +16,8 @@ from .instances import check_solution, routes_cost
 
 CARPETA = os.path.abspath(os.environ.get("RACER_PYVRP_DIR", "_pyvrp"))   # trabajador y versiones aparte
 _PYVRP_SRC = '''
-import sys, time
-_CACHE = {}
+import gc, sys, time
+_CACHE = {}                                              # sólo la última instancia: cada matriz ocupa mucho
 
 def iniciar(ruta_extra):
     """Inicializador del proceso: ruta_extra = carpeta con otra versión de PyVRP (o None)."""
@@ -33,6 +33,8 @@ def version():
 def _leer(ruta_vrp):
     from pyvrp import read
     if ruta_vrp not in _CACHE:
+        _CACHE.clear()                                   # fuera del tiempo medido (t0 se toma después)
+        gc.collect()
         _CACHE[ruta_vrp] = read(ruta_vrp, round_func="round")
     return _CACHE[ruta_vrp]
 
@@ -160,6 +162,7 @@ def _precargar(ex, precargadas, ruta, procesos):
     if ruta not in precargadas:                    # lectura y arranque fuera del tiempo medido
         list(ex.map(pyvrp_trabajador.precargar, [ruta] * procesos))
         list(ex.map(pyvrp_trabajador.resolver, [ruta] * procesos, [0.05] * procesos, range(procesos)))
+        precargadas.clear()                        # los procesos sólo guardan la última instancia
         precargadas.add(ruta)
 
 

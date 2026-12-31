@@ -252,7 +252,7 @@ def t7_verypy():
 # ----------------------------------------------------------------------------------------------- T8
 BELGAS = tuple(K_XXL)
 INICIAL = {"": "Own", "CW": "CW", "RCW": "Savings", "RCWg200": "Savings", "RACER": "RACER", "RACERg50": "RACER"}
-FINAL = {"PyVRP": ("pyvrp_X_1", "pyvrp_X_2", "pyvrp_XL_1", "pyvrp_XL_2", "pyvrp_XL_3", "pyvrp_XXL"),
+FINAL = {"PyVRP": ("pyvrp_X_1", "pyvrp_X_2", "pyvrp_XL_1", "pyvrp_XL_2", "pyvrp_XL_3", "pyvrp_XXL", "pyvrp_XXL_2"),
          "FILO2": ("filo2_XL_1", "filo2_XL_2", "filo2_XL_3", "filo2_XXL")}
 
 
@@ -281,7 +281,8 @@ def final_por_instancia():
             g["Rutas"] = [n / n_por_ruta(i, n) for i, n in zip(g.Instancia, g.n)]
             partes.append(g.assign(Motor=motor, Lote=exp, Grupo=[_grupo(i, n) for i, n in zip(g.Instancia, g.n)]))
     f = pd.concat(partes, ignore_index=True)
-    return f[f["RACER"].notna()].reset_index(drop=True)
+    f = f[f["RACER"].notna()].drop_duplicates(["Motor", "Instancia"], keep="last")    # Antwerp2: vale pyvrp_XXL_2
+    return f.reset_index(drop=True)
 
 
 def _comparar(g):
@@ -309,7 +310,7 @@ def t8b_desglose():
     longitud de ruta."""
     f = final_por_instancia()
     f["Tam"] = np.where(f.Grupo == "X", "X", "Más de 1000")
-    f["Nuevas"] = np.where(f.Lote.str.contains(r"_[23]$"), "nuevas", "desarrollo")
+    f["Nuevas"] = np.where(f.Lote.str.contains(r"_X_2$|_XL_[23]$"), "nuevas", "desarrollo")
     f["Largas"] = [_tramo(x) for x in f.n / f.Rutas]
     filas = []
     for (motor, tam), fm in f.groupby(["Motor", "Tam"], sort=False):
