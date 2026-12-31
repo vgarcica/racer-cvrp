@@ -1,7 +1,7 @@
 {
     "_comentario": "Constructores clásicos de VeRyPy frente a los nuestros en las 100 X. Sólo se compara el coste (VeRyPy es Python puro). Límite de 600 s por instancia para el barrido de Gillett y Miller y de 3600 s para los demás.",
     "tipo": "verypy",
-    "nombre": "verypy_X__20261230T030211Z__xeon-e5-2695-v4-36c-12cpu-31.25g",
+    "nombre": "verypy_X__20261231T113057Z__xeon-e5-2695-v4-36c-12cpu-31.25g",
     "_horas_estimadas": 1.5,
     "instancias": [
         "X-n101-k25",

@@ -29,6 +29,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 
+# VeRyPy (baselines clásicas): en la imagen vive en /opt/lab-pyvrp/verypy; instalación local en .private/verypy.
+for _p_verypy in ("/opt/lab-pyvrp/verypy",
+                  os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".private", "verypy")):
+    if os.path.isdir(_p_verypy) and _p_verypy not in sys.path:
+        sys.path.insert(0, _p_verypy)
+
 VERYPY = ["VRP:PS", "VRP:Pa88", "VRP:Ga67", "VRP:HP76", "VRP:CMT79", "VRP:GM74"]
 NUESTROS = ["CW", "RCW", "RACER"]
 CAMPOS = ["Instancia", "n", "BKS", "Método", "rep", "Coste", "Rutas", "Gap", "Tiempo (s)",
