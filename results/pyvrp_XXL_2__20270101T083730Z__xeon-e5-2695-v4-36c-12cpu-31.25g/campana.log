@@ -1,0 +1,30 @@
+
+=== [Panel HPC] Lanzamiento pyvrp_XXL_2 | modo=fresh | paralelo=1 | hilos=12 | nucleos=12 | cpus=3,7,9,11,13,15,17,19,21,23,25,27 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2027-01-01 08:37:30 UTC ===
+
+=== /var/www/html/racer-cvrp/results/pyvrp_XXL_2__20270101T083730Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> pyvrp_XXL_2__20270101T083730Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[pyvrp_XXL_2__20270101T083730Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+PyVRP 0.14.1 (ILS) | 12 procesos | /opt/lab-venv/lib/python3.13/site-packages/pyvrp/__init__.py
+  Antwerp2      PyVRP-ILS                  rep 0 | mín. coste   5.87% (120 r) | mín. rutas   5.87% (120 r) |  152.12 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 0 | mín. coste   7.02% (121 r) | mín. rutas   7.02% (121 r) |  148.69 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 0 | mín. coste   6.37% (121 r) | mín. rutas   6.37% (121 r) |  148.56 s (límite 140.0) | RCW 132 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 0 | mín. coste   5.50% (121 r) | mín. rutas   5.50% (121 r) |  148.58 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 1 | mín. coste   5.90% (121 r) | mín. rutas   5.90% (121 r) |  152.09 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 1 | mín. coste   6.65% (121 r) | mín. rutas   6.65% (121 r) |  148.54 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 1 | mín. coste   6.68% (120 r) | mín. rutas   6.68% (120 r) |  148.53 s (límite 140.0) | RCW 132 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 1 | mín. coste   5.46% (121 r) | mín. rutas   5.46% (121 r) |  148.55 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 2 | mín. coste   5.85% (121 r) | mín. rutas   5.85% (121 r) |  152.06 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 2 | mín. coste   7.15% (120 r) | mín. rutas   7.15% (120 r) |  148.81 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 2 | mín. coste   6.35% (121 r) | mín. rutas   6.35% (121 r) |  148.53 s (límite 140.0) | RCW 132 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 2 | mín. coste   5.43% (120 r) | mín. rutas   5.43% (120 r) |  148.62 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 3 | mín. coste   5.81% (121 r) | mín. rutas   5.81% (121 r) |  151.88 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 3 | mín. coste   6.80% (121 r) | mín. rutas   6.80% (121 r) |  148.68 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 3 | mín. coste   6.54% (121 r) | mín. rutas   6.54% (121 r) |  148.68 s (límite 140.0) | RCW 144 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 3 | mín. coste   5.44% (120 r) | mín. rutas   5.44% (120 r) |  148.54 s (límite 140.0)
+  Antwerp2      PyVRP-ILS                  rep 4 | mín. coste   5.88% (121 r) | mín. rutas   5.88% (121 r) |  151.91 s (límite 140.0)
+  Antwerp2      CW+PyVRP-ILS               rep 4 | mín. coste   6.59% (121 r) | mín. rutas   6.59% (121 r) |  148.57 s (límite 140.0)
+  Antwerp2      RCWg200+PyVRP-ILS          rep 4 | mín. coste   6.32% (120 r) | mín. rutas   6.32% (120 r) |  148.53 s (límite 140.0) | RCW 108 arr.
+  Antwerp2      RACERg50+PyVRP-ILS         rep 4 | mín. coste   5.35% (121 r) | mín. rutas   5.35% (121 r) |  148.54 s (límite 140.0)
+Método    PyVRP-ILS  CW+PyVRP-ILS  RCWg200+PyVRP-ILS  RACERg50+PyVRP-ILS
+Antwerp2       5.86          6.84               6.45                5.44
+Media          5.86          6.84               6.45                5.44
+=== pyvrp_XXL_2__20270101T083730Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 3027 s -> /var/www/html/racer-cvrp/results/pyvrp_XXL_2__20270101T083730Z__xeon-e5-2695-v4-36c-12cpu-31.25g
