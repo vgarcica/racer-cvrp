@@ -93,7 +93,7 @@
   },
   "entorno": {
     "racer": "0.9.0",
-    "git_commit": "958c701",
+    "git_commit": "fc623bf",
     "python": "3.13.5",
     "numpy": "2.5.5",
     "numba": "0.68.1",
@@ -103,7 +103,7 @@
     "cpus": 12,
     "hilos_numba": 12,
     "capa_hilos": "omp",
-    "fecha": "2026-12-31T08:14:45",
+    "fecha": "2026-12-31T18:08:46",
     "config": {
       "D_FLOAT32": true,
       "GRANULAR_DESDE": 2000,

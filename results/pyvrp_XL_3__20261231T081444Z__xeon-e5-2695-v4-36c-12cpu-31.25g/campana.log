@@ -308,3 +308,615 @@ PyVRP 0.14.1 (ILS) | 12 procesos | /opt/lab-venv/lib/python3.13/site-packages/py
 === [Panel HPC] Señal SIGTERM enviada al grupo PGID 272118 (2026-12-31 11:25:59 UTC) ===
 /usr/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-eyrtik6l', '/mp-nrey8ka3', '/mp-_lpyomzo', '/mp-zcn8be4n', '/mp-1hbduqxu'}
   warnings.warn(
+
+=== [Panel HPC] Lanzamiento pyvrp_XL_3 | modo=resume | paralelo=1 | hilos=12 | nucleos=12 | cpus=3,5,7,9,13,15,17,21,23,25,27,29 (auto) | semaforo=omitido (tarea 3 s) | host=8c31bb91a593 | mem_max=33554432000 | cpu_max=1200000 100000 | 2026-12-31 18:08:45 UTC ===
+
+=== /var/www/html/racer-cvrp/results/pyvrp_XL_3__20261231T081444Z__xeon-e5-2695-v4-36c-12cpu-31.25g/.lab_config.json -> pyvrp_XL_3__20261231T081444Z__xeon-e5-2695-v4-36c-12cpu-31.25g (completo)
+[pyvrp_XL_3__20261231T081444Z__xeon-e5-2695-v4-36c-12cpu-31.25g] 12 hilos | D float32 | presupuesto None s / 2 s por 100 clientes | objetivo coste | 12 semillas por ronda
+PyVRP 0.14.1 (ILS) | 12 procesos | /opt/lab-venv/lib/python3.13/site-packages/pyvrp/__init__.py
+  XL-n2774-k286 PyVRP-ILS                  rep 0 | mín. coste   2.45% (291 r) | mín. rutas   2.45% (291 r) |   57.48 s (límite 55.5)
+  XL-n2774-k286 CW+PyVRP-ILS               rep 0 | mín. coste   2.40% (291 r) | mín. rutas   2.40% (291 r) |   57.09 s (límite 55.5)
+  XL-n2774-k286 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.28% (290 r) | mín. rutas   2.28% (290 r) |   56.89 s (límite 55.5) | RCW 48 arr.
+  XL-n2774-k286 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.34% (291 r) | mín. rutas   2.34% (291 r) |   56.76 s (límite 55.5)
+  XL-n2774-k286 PyVRP-ILS                  rep 1 | mín. coste   2.48% (291 r) | mín. rutas   2.48% (291 r) |   57.56 s (límite 55.5)
+  XL-n2774-k286 CW+PyVRP-ILS               rep 1 | mín. coste   2.31% (290 r) | mín. rutas   2.31% (290 r) |   56.99 s (límite 55.5)
+  XL-n2774-k286 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.25% (290 r) | mín. rutas   2.25% (290 r) |   56.78 s (límite 55.5) | RCW 36 arr.
+  XL-n2774-k286 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.30% (291 r) | mín. rutas   2.30% (291 r) |   56.79 s (límite 55.5)
+  XL-n2774-k286 PyVRP-ILS                  rep 2 | mín. coste   2.47% (291 r) | mín. rutas   2.47% (291 r) |   57.46 s (límite 55.5)
+  XL-n2774-k286 CW+PyVRP-ILS               rep 2 | mín. coste   2.35% (291 r) | mín. rutas   2.35% (291 r) |   57.12 s (límite 55.5)
+  XL-n2774-k286 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.32% (291 r) | mín. rutas   2.32% (291 r) |   56.82 s (límite 55.5) | RCW 48 arr.
+  XL-n2774-k286 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.26% (291 r) | mín. rutas   2.26% (291 r) |   56.74 s (límite 55.5)
+  XL-n2774-k286 PyVRP-ILS                  rep 3 | mín. coste   2.47% (291 r) | mín. rutas   2.47% (291 r) |   57.53 s (límite 55.5)
+  XL-n2774-k286 CW+PyVRP-ILS               rep 3 | mín. coste   2.40% (291 r) | mín. rutas   2.40% (291 r) |   56.89 s (límite 55.5)
+  XL-n2774-k286 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.31% (291 r) | mín. rutas   2.31% (291 r) |   56.79 s (límite 55.5) | RCW 48 arr.
+  XL-n2774-k286 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.32% (291 r) | mín. rutas   2.32% (291 r) |   56.73 s (límite 55.5)
+  XL-n2774-k286 PyVRP-ILS                  rep 4 | mín. coste   2.45% (291 r) | mín. rutas   2.45% (291 r) |   57.50 s (límite 55.5)
+  XL-n2774-k286 CW+PyVRP-ILS               rep 4 | mín. coste   2.34% (291 r) | mín. rutas   2.34% (291 r) |   56.82 s (límite 55.5)
+  XL-n2774-k286 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.33% (291 r) | mín. rutas   2.33% (291 r) |   56.81 s (límite 55.5) | RCW 48 arr.
+  XL-n2774-k286 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.29% (290 r) | mín. rutas   2.29% (290 r) |   56.80 s (límite 55.5)
+  XL-n2867-k120 PyVRP-ILS                  rep 0 | mín. coste   2.24% (121 r) | mín. rutas   2.24% (121 r) |   59.58 s (límite 57.3)
+  XL-n2867-k120 CW+PyVRP-ILS               rep 0 | mín. coste   2.38% (121 r) | mín. rutas   2.38% (121 r) |   59.03 s (límite 57.3)
+  XL-n2867-k120 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.14% (121 r) | mín. rutas   2.14% (121 r) |   58.66 s (límite 57.3) | RCW 48 arr.
+  XL-n2867-k120 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.35% (121 r) | mín. rutas   2.35% (121 r) |   58.73 s (límite 57.3)
+  XL-n2867-k120 PyVRP-ILS                  rep 1 | mín. coste   2.22% (121 r) | mín. rutas   2.22% (121 r) |   59.59 s (límite 57.3)
+  XL-n2867-k120 CW+PyVRP-ILS               rep 1 | mín. coste   2.22% (121 r) | mín. rutas   2.22% (121 r) |   58.97 s (límite 57.3)
+  XL-n2867-k120 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.24% (121 r) | mín. rutas   2.24% (121 r) |   58.73 s (límite 57.3) | RCW 48 arr.
+  XL-n2867-k120 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.17% (121 r) | mín. rutas   2.17% (121 r) |   58.67 s (límite 57.3)
+  XL-n2867-k120 PyVRP-ILS                  rep 2 | mín. coste   2.43% (121 r) | mín. rutas   2.43% (121 r) |   59.54 s (límite 57.3)
+  XL-n2867-k120 CW+PyVRP-ILS               rep 2 | mín. coste   2.42% (121 r) | mín. rutas   2.42% (121 r) |   59.02 s (límite 57.3)
+  XL-n2867-k120 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.19% (121 r) | mín. rutas   2.19% (121 r) |   58.78 s (límite 57.3) | RCW 48 arr.
+  XL-n2867-k120 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.24% (121 r) | mín. rutas   2.24% (121 r) |   58.70 s (límite 57.3)
+  XL-n2867-k120 PyVRP-ILS                  rep 3 | mín. coste   2.37% (121 r) | mín. rutas   2.37% (121 r) |   59.52 s (límite 57.3)
+  XL-n2867-k120 CW+PyVRP-ILS               rep 3 | mín. coste   2.31% (121 r) | mín. rutas   2.31% (121 r) |   59.01 s (límite 57.3)
+  XL-n2867-k120 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.20% (121 r) | mín. rutas   2.20% (121 r) |   58.66 s (límite 57.3) | RCW 48 arr.
+  XL-n2867-k120 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.19% (121 r) | mín. rutas   2.19% (121 r) |   58.68 s (límite 57.3)
+  XL-n2867-k120 PyVRP-ILS                  rep 4 | mín. coste   2.33% (121 r) | mín. rutas   2.33% (121 r) |   59.62 s (límite 57.3)
+  XL-n2867-k120 CW+PyVRP-ILS               rep 4 | mín. coste   2.37% (121 r) | mín. rutas   2.37% (121 r) |   58.78 s (límite 57.3)
+  XL-n2867-k120 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.26% (121 r) | mín. rutas   2.26% (121 r) |   58.60 s (límite 57.3) | RCW 48 arr.
+  XL-n2867-k120 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.33% (121 r) | mín. rutas   2.33% (121 r) |   58.79 s (límite 57.3)
+  XL-n2914-k95  PyVRP-ILS                  rep 0 | mín. coste   3.90% (96 r) | mín. rutas   3.90% (96 r) |   60.60 s (límite 58.3)
+  XL-n2914-k95  CW+PyVRP-ILS               rep 0 | mín. coste   3.82% (96 r) | mín. rutas   3.82% (96 r) |   59.76 s (límite 58.3)
+  XL-n2914-k95  RCWg200+PyVRP-ILS          rep 0 | mín. coste   4.08% (96 r) | mín. rutas   4.08% (96 r) |   59.69 s (límite 58.3) | RCW 36 arr.
+  XL-n2914-k95  RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.81% (96 r) | mín. rutas   3.81% (96 r) |   59.72 s (límite 58.3)
+  XL-n2914-k95  PyVRP-ILS                  rep 1 | mín. coste   3.74% (96 r) | mín. rutas   3.74% (96 r) |   60.69 s (límite 58.3)
+  XL-n2914-k95  CW+PyVRP-ILS               rep 1 | mín. coste   3.85% (96 r) | mín. rutas   3.85% (96 r) |   59.76 s (límite 58.3)
+  XL-n2914-k95  RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.00% (96 r) | mín. rutas   4.00% (96 r) |   59.70 s (límite 58.3) | RCW 24 arr.
+  XL-n2914-k95  RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.78% (96 r) | mín. rutas   3.78% (96 r) |   59.70 s (límite 58.3)
+  XL-n2914-k95  PyVRP-ILS                  rep 2 | mín. coste   3.80% (96 r) | mín. rutas   3.80% (96 r) |   60.65 s (límite 58.3)
+  XL-n2914-k95  CW+PyVRP-ILS               rep 2 | mín. coste   3.94% (96 r) | mín. rutas   3.94% (96 r) |   59.81 s (límite 58.3)
+  XL-n2914-k95  RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.98% (96 r) | mín. rutas   3.98% (96 r) |   59.61 s (límite 58.3) | RCW 36 arr.
+  XL-n2914-k95  RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.92% (96 r) | mín. rutas   3.92% (96 r) |   59.60 s (límite 58.3)
+  XL-n2914-k95  PyVRP-ILS                  rep 3 | mín. coste   3.69% (96 r) | mín. rutas   3.69% (96 r) |   60.46 s (límite 58.3)
+  XL-n2914-k95  CW+PyVRP-ILS               rep 3 | mín. coste   3.98% (96 r) | mín. rutas   3.98% (96 r) |   59.98 s (límite 58.3)
+  XL-n2914-k95  RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.87% (96 r) | mín. rutas   3.87% (96 r) |   59.65 s (límite 58.3) | RCW 36 arr.
+  XL-n2914-k95  RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.78% (96 r) | mín. rutas   3.78% (96 r) |   59.61 s (límite 58.3)
+  XL-n2914-k95  PyVRP-ILS                  rep 4 | mín. coste   3.78% (96 r) | mín. rutas   3.78% (96 r) |   60.46 s (límite 58.3)
+  XL-n2914-k95  CW+PyVRP-ILS               rep 4 | mín. coste   3.91% (96 r) | mín. rutas   3.91% (96 r) |   60.05 s (límite 58.3)
+  XL-n2914-k95  RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.84% (96 r) | mín. rutas   3.84% (96 r) |   59.67 s (límite 58.3) | RCW 36 arr.
+  XL-n2914-k95  RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.63% (96 r) | mín. rutas   3.63% (96 r) |   59.64 s (límite 58.3)
+  XL-n3007-k658 PyVRP-ILS                  rep 0 | mín. coste   2.18% (668 r) | mín. rutas   2.18% (668 r) |   62.28 s (límite 60.1)
+  XL-n3007-k658 CW+PyVRP-ILS               rep 0 | mín. coste   1.65% (664 r) | mín. rutas   1.65% (664 r) |   62.15 s (límite 60.1)
+  XL-n3007-k658 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.23% (662 r) | mín. rutas   1.23% (662 r) |   61.67 s (límite 60.1) | RCW 36 arr.
+  XL-n3007-k658 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.34% (663 r) | mín. rutas   1.34% (663 r) |   61.79 s (límite 60.1)
+  XL-n3007-k658 PyVRP-ILS                  rep 1 | mín. coste   2.20% (667 r) | mín. rutas   2.20% (667 r) |   62.26 s (límite 60.1)
+  XL-n3007-k658 CW+PyVRP-ILS               rep 1 | mín. coste   1.63% (664 r) | mín. rutas   1.63% (664 r) |   61.96 s (límite 60.1)
+  XL-n3007-k658 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.33% (662 r) | mín. rutas   1.33% (662 r) |   61.73 s (límite 60.1) | RCW 36 arr.
+  XL-n3007-k658 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.32% (663 r) | mín. rutas   1.32% (663 r) |   61.64 s (límite 60.1)
+  XL-n3007-k658 PyVRP-ILS                  rep 2 | mín. coste   2.24% (667 r) | mín. rutas   2.24% (667 r) |   62.30 s (límite 60.1)
+  XL-n3007-k658 CW+PyVRP-ILS               rep 2 | mín. coste   1.65% (664 r) | mín. rutas   1.65% (664 r) |   62.08 s (límite 60.1)
+  XL-n3007-k658 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.24% (663 r) | mín. rutas   1.24% (663 r) |   61.67 s (límite 60.1) | RCW 36 arr.
+  XL-n3007-k658 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.31% (664 r) | mín. rutas   1.31% (664 r) |   61.67 s (límite 60.1)
+  XL-n3007-k658 PyVRP-ILS                  rep 3 | mín. coste   2.26% (668 r) | mín. rutas   2.26% (668 r) |   62.31 s (límite 60.1)
+  XL-n3007-k658 CW+PyVRP-ILS               rep 3 | mín. coste   1.65% (664 r) | mín. rutas   1.65% (664 r) |   62.00 s (límite 60.1)
+  XL-n3007-k658 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.18% (662 r) | mín. rutas   1.18% (662 r) |   61.73 s (límite 60.1) | RCW 24 arr.
+  XL-n3007-k658 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.34% (663 r) | mín. rutas   1.34% (663 r) |   61.69 s (límite 60.1)
+  XL-n3007-k658 PyVRP-ILS                  rep 4 | mín. coste   2.28% (667 r) | mín. rutas   2.28% (667 r) |   62.36 s (límite 60.1)
+  XL-n3007-k658 CW+PyVRP-ILS               rep 4 | mín. coste   1.63% (663 r) | mín. rutas   1.63% (663 r) |   61.75 s (límite 60.1)
+  XL-n3007-k658 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.34% (663 r) | mín. rutas   1.34% (663 r) |   61.63 s (límite 60.1) | RCW 36 arr.
+  XL-n3007-k658 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.35% (664 r) | mín. rutas   1.35% (664 r) |   61.73 s (límite 60.1)
+  XL-n3101-k311 PyVRP-ILS                  rep 0 | mín. coste   3.20% (320 r) | mín. rutas   3.20% (320 r) |   64.38 s (límite 62.0)
+  XL-n3101-k311 CW+PyVRP-ILS               rep 0 | mín. coste   2.42% (318 r) | mín. rutas   2.42% (318 r) |   63.82 s (límite 62.0)
+  XL-n3101-k311 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.20% (318 r) | mín. rutas   2.20% (318 r) |   63.58 s (límite 62.0) | RCW 36 arr.
+  XL-n3101-k311 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.80% (316 r) | mín. rutas   1.80% (316 r) |   63.56 s (límite 62.0)
+  XL-n3101-k311 PyVRP-ILS                  rep 1 | mín. coste   3.25% (322 r) | mín. rutas   3.25% (322 r) |   64.31 s (límite 62.0)
+  XL-n3101-k311 CW+PyVRP-ILS               rep 1 | mín. coste   2.48% (318 r) | mín. rutas   2.48% (318 r) |   63.66 s (límite 62.0)
+  XL-n3101-k311 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.06% (317 r) | mín. rutas   2.06% (317 r) |   63.59 s (límite 62.0) | RCW 36 arr.
+  XL-n3101-k311 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.72% (316 r) | mín. rutas   1.72% (316 r) |   63.64 s (límite 62.0)
+  XL-n3101-k311 PyVRP-ILS                  rep 2 | mín. coste   3.30% (321 r) | mín. rutas   3.30% (321 r) |   64.33 s (límite 62.0)
+  XL-n3101-k311 CW+PyVRP-ILS               rep 2 | mín. coste   2.29% (318 r) | mín. rutas   2.29% (318 r) |   63.65 s (límite 62.0)
+  XL-n3101-k311 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.33% (319 r) | mín. rutas   2.33% (319 r) |   63.59 s (límite 62.0) | RCW 48 arr.
+  XL-n3101-k311 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.76% (315 r) | mín. rutas   1.76% (315 r) |   63.59 s (límite 62.0)
+  XL-n3101-k311 PyVRP-ILS                  rep 3 | mín. coste   3.25% (321 r) | mín. rutas   3.25% (321 r) |   64.35 s (límite 62.0)
+  XL-n3101-k311 CW+PyVRP-ILS               rep 3 | mín. coste   2.41% (318 r) | mín. rutas   2.41% (318 r) |   63.78 s (límite 62.0)
+  XL-n3101-k311 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.28% (317 r) | mín. rutas   2.28% (317 r) |   63.62 s (límite 62.0) | RCW 48 arr.
+  XL-n3101-k311 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.74% (316 r) | mín. rutas   1.74% (316 r) |   63.60 s (límite 62.0)
+  XL-n3101-k311 PyVRP-ILS                  rep 4 | mín. coste   3.22% (320 r) | mín. rutas   3.22% (320 r) |   64.38 s (límite 62.0)
+  XL-n3101-k311 CW+PyVRP-ILS               rep 4 | mín. coste   2.55% (318 r) | mín. rutas   2.55% (318 r) |   63.77 s (límite 62.0)
+  XL-n3101-k311 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.31% (318 r) | mín. rutas   2.31% (318 r) |   63.58 s (límite 62.0) | RCW 48 arr.
+  XL-n3101-k311 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.75% (315 r) | mín. rutas   1.75% (315 r) |   63.54 s (límite 62.0)
+  XL-n3147-k232 PyVRP-ILS                  rep 0 | mín. coste   2.83% (234 r) | mín. rutas   2.83% (234 r) |   65.46 s (límite 62.9)
+  XL-n3147-k232 CW+PyVRP-ILS               rep 0 | mín. coste   2.67% (234 r) | mín. rutas   2.67% (234 r) |   64.79 s (límite 62.9)
+  XL-n3147-k232 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.52% (234 r) | mín. rutas   2.52% (234 r) |   64.51 s (límite 62.9) | RCW 48 arr.
+  XL-n3147-k232 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.59% (234 r) | mín. rutas   2.59% (234 r) |   64.48 s (límite 62.9)
+  XL-n3147-k232 PyVRP-ILS                  rep 1 | mín. coste   2.87% (234 r) | mín. rutas   2.87% (234 r) |   65.50 s (límite 62.9)
+  XL-n3147-k232 CW+PyVRP-ILS               rep 1 | mín. coste   2.73% (234 r) | mín. rutas   2.73% (234 r) |   64.95 s (límite 62.9)
+  XL-n3147-k232 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.48% (234 r) | mín. rutas   2.48% (234 r) |   64.58 s (límite 62.9) | RCW 48 arr.
+  XL-n3147-k232 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.58% (234 r) | mín. rutas   2.58% (234 r) |   64.55 s (límite 62.9)
+  XL-n3147-k232 PyVRP-ILS                  rep 2 | mín. coste   2.83% (234 r) | mín. rutas   2.83% (234 r) |   65.41 s (límite 62.9)
+  XL-n3147-k232 CW+PyVRP-ILS               rep 2 | mín. coste   2.69% (234 r) | mín. rutas   2.69% (234 r) |   64.94 s (límite 62.9)
+  XL-n3147-k232 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.60% (234 r) | mín. rutas   2.60% (234 r) |   64.74 s (límite 62.9) | RCW 36 arr.
+  XL-n3147-k232 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.55% (234 r) | mín. rutas   2.55% (234 r) |   64.49 s (límite 62.9)
+  XL-n3147-k232 PyVRP-ILS                  rep 3 | mín. coste   2.82% (234 r) | mín. rutas   2.82% (234 r) |   65.34 s (límite 62.9)
+  XL-n3147-k232 CW+PyVRP-ILS               rep 3 | mín. coste   2.68% (234 r) | mín. rutas   2.68% (234 r) |   64.64 s (límite 62.9)
+  XL-n3147-k232 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.40% (234 r) | mín. rutas   2.40% (234 r) |   64.58 s (límite 62.9) | RCW 48 arr.
+  XL-n3147-k232 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.60% (234 r) | mín. rutas   2.60% (234 r) |   64.48 s (límite 62.9)
+  XL-n3147-k232 PyVRP-ILS                  rep 4 | mín. coste   2.90% (234 r) | mín. rutas   2.90% (234 r) |   65.38 s (límite 62.9)
+  XL-n3147-k232 CW+PyVRP-ILS               rep 4 | mín. coste   2.78% (234 r) | mín. rutas   2.78% (234 r) |   64.96 s (límite 62.9)
+  XL-n3147-k232 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.60% (234 r) | mín. rutas   2.60% (234 r) |   64.56 s (límite 62.9) | RCW 48 arr.
+  XL-n3147-k232 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.56% (234 r) | mín. rutas   2.56% (234 r) |   64.57 s (límite 62.9)
+  XL-n3241-k115 PyVRP-ILS                  rep 0 | mín. coste   1.77% (115 r) | mín. rutas   1.77% (115 r) |   67.61 s (límite 64.8)
+  XL-n3241-k115 CW+PyVRP-ILS               rep 0 | mín. coste   1.71% (115 r) | mín. rutas   1.71% (115 r) |   66.53 s (límite 64.8)
+  XL-n3241-k115 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.57% (115 r) | mín. rutas   1.57% (115 r) |   66.45 s (límite 64.8) | RCW 60 arr.
+  XL-n3241-k115 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.53% (115 r) | mín. rutas   1.53% (115 r) |   66.47 s (límite 64.8)
+  XL-n3241-k115 PyVRP-ILS                  rep 1 | mín. coste   1.68% (115 r) | mín. rutas   1.68% (115 r) |   67.48 s (límite 64.8)
+  XL-n3241-k115 CW+PyVRP-ILS               rep 1 | mín. coste   1.71% (115 r) | mín. rutas   1.71% (115 r) |   66.55 s (límite 64.8)
+  XL-n3241-k115 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.55% (115 r) | mín. rutas   1.55% (115 r) |   66.48 s (límite 64.8) | RCW 48 arr.
+  XL-n3241-k115 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.62% (115 r) | mín. rutas   1.62% (115 r) |   66.47 s (límite 64.8)
+  XL-n3241-k115 PyVRP-ILS                  rep 2 | mín. coste   1.74% (115 r) | mín. rutas   1.74% (115 r) |   67.53 s (límite 64.8)
+  XL-n3241-k115 CW+PyVRP-ILS               rep 2 | mín. coste   1.73% (115 r) | mín. rutas   1.73% (115 r) |   66.89 s (límite 64.8)
+  XL-n3241-k115 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.49% (115 r) | mín. rutas   1.49% (115 r) |   66.49 s (límite 64.8) | RCW 60 arr.
+  XL-n3241-k115 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.60% (115 r) | mín. rutas   1.60% (115 r) |   66.45 s (límite 64.8)
+  XL-n3241-k115 PyVRP-ILS                  rep 3 | mín. coste   1.85% (115 r) | mín. rutas   1.85% (115 r) |   67.52 s (límite 64.8)
+  XL-n3241-k115 CW+PyVRP-ILS               rep 3 | mín. coste   1.76% (115 r) | mín. rutas   1.76% (115 r) |   66.73 s (límite 64.8)
+  XL-n3241-k115 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.55% (115 r) | mín. rutas   1.55% (115 r) |   66.45 s (límite 64.8) | RCW 60 arr.
+  XL-n3241-k115 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.56% (115 r) | mín. rutas   1.56% (115 r) |   66.48 s (límite 64.8)
+  XL-n3241-k115 PyVRP-ILS                  rep 4 | mín. coste   1.81% (115 r) | mín. rutas   1.81% (115 r) |   67.55 s (límite 64.8)
+  XL-n3241-k115 CW+PyVRP-ILS               rep 4 | mín. coste   1.71% (115 r) | mín. rutas   1.71% (115 r) |   66.67 s (límite 64.8)
+  XL-n3241-k115 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.74% (115 r) | mín. rutas   1.74% (115 r) |   66.55 s (límite 64.8) | RCW 60 arr.
+  XL-n3241-k115 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.62% (115 r) | mín. rutas   1.62% (115 r) |   66.44 s (límite 64.8)
+  XL-n3334-k934 PyVRP-ILS                  rep 0 | mín. coste   2.25% (955 r) | mín. rutas   2.25% (955 r) |   69.56 s (límite 66.7)
+  XL-n3334-k934 CW+PyVRP-ILS               rep 0 | mín. coste   1.59% (946 r) | mín. rutas   1.59% (946 r) |   68.98 s (límite 66.7)
+  XL-n3334-k934 RCWg200+PyVRP-ILS          rep 0 | mín. coste   0.96% (939 r) | mín. rutas   0.96% (939 r) |   68.46 s (límite 66.7) | RCW 84 arr.
+  XL-n3334-k934 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.42% (946 r) | mín. rutas   1.42% (946 r) |   68.49 s (límite 66.7)
+  XL-n3334-k934 PyVRP-ILS                  rep 1 | mín. coste   2.20% (955 r) | mín. rutas   2.20% (955 r) |   69.36 s (límite 66.7)
+  XL-n3334-k934 CW+PyVRP-ILS               rep 1 | mín. coste   1.59% (947 r) | mín. rutas   1.59% (947 r) |   69.04 s (límite 66.7)
+  XL-n3334-k934 RCWg200+PyVRP-ILS          rep 1 | mín. coste   0.97% (939 r) | mín. rutas   0.97% (939 r) |   68.50 s (límite 66.7) | RCW 84 arr.
+  XL-n3334-k934 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.42% (944 r) | mín. rutas   1.42% (944 r) |   68.47 s (límite 66.7)
+  XL-n3334-k934 PyVRP-ILS                  rep 2 | mín. coste   2.17% (954 r) | mín. rutas   2.17% (954 r) |   69.37 s (límite 66.7)
+  XL-n3334-k934 CW+PyVRP-ILS               rep 2 | mín. coste   1.55% (947 r) | mín. rutas   1.55% (947 r) |   68.96 s (límite 66.7)
+  XL-n3334-k934 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.08% (940 r) | mín. rutas   1.08% (940 r) |   68.51 s (límite 66.7) | RCW 84 arr.
+  XL-n3334-k934 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.42% (945 r) | mín. rutas   1.42% (945 r) |   68.48 s (límite 66.7)
+  XL-n3334-k934 PyVRP-ILS                  rep 3 | mín. coste   2.19% (953 r) | mín. rutas   2.19% (953 r) |   69.39 s (límite 66.7)
+  XL-n3334-k934 CW+PyVRP-ILS               rep 3 | mín. coste   1.58% (947 r) | mín. rutas   1.58% (947 r) |   68.94 s (límite 66.7)
+  XL-n3334-k934 RCWg200+PyVRP-ILS          rep 3 | mín. coste   0.92% (938 r) | mín. rutas   0.92% (938 r) |   68.64 s (límite 66.7) | RCW 72 arr.
+  XL-n3334-k934 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.41% (945 r) | mín. rutas   1.41% (945 r) |   68.57 s (límite 66.7)
+  XL-n3334-k934 PyVRP-ILS                  rep 4 | mín. coste   2.17% (952 r) | mín. rutas   2.17% (952 r) |   69.48 s (límite 66.7)
+  XL-n3334-k934 CW+PyVRP-ILS               rep 4 | mín. coste   1.54% (947 r) | mín. rutas   1.54% (947 r) |   68.77 s (límite 66.7)
+  XL-n3334-k934 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.05% (940 r) | mín. rutas   1.05% (940 r) |   68.50 s (límite 66.7) | RCW 72 arr.
+  XL-n3334-k934 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.38% (944 r) | mín. rutas   1.38% (944 r) |   68.51 s (límite 66.7)
+  XL-n3408-k524 PyVRP-ILS                  rep 0 | mín. coste   3.25% (540 r) | mín. rutas   3.25% (540 r) |   70.93 s (límite 68.1)
+  XL-n3408-k524 CW+PyVRP-ILS               rep 0 | mín. coste   2.98% (539 r) | mín. rutas   2.98% (539 r) |   70.12 s (límite 68.1)
+  XL-n3408-k524 RCWg200+PyVRP-ILS          rep 0 | mín. coste   3.04% (539 r) | mín. rutas   3.04% (539 r) |   70.03 s (límite 68.1) | RCW 60 arr.
+  XL-n3408-k524 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.87% (538 r) | mín. rutas   2.87% (538 r) |   70.04 s (límite 68.1)
+  XL-n3408-k524 PyVRP-ILS                  rep 1 | mín. coste   3.26% (540 r) | mín. rutas   3.26% (540 r) |   70.84 s (límite 68.1)
+  XL-n3408-k524 CW+PyVRP-ILS               rep 1 | mín. coste   2.92% (538 r) | mín. rutas   2.92% (538 r) |   70.48 s (límite 68.1)
+  XL-n3408-k524 RCWg200+PyVRP-ILS          rep 1 | mín. coste   3.02% (539 r) | mín. rutas   3.02% (539 r) |   70.04 s (límite 68.1) | RCW 60 arr.
+  XL-n3408-k524 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.77% (538 r) | mín. rutas   2.77% (538 r) |   70.02 s (límite 68.1)
+  XL-n3408-k524 PyVRP-ILS                  rep 2 | mín. coste   3.22% (540 r) | mín. rutas   3.22% (540 r) |   70.88 s (límite 68.1)
+  XL-n3408-k524 CW+PyVRP-ILS               rep 2 | mín. coste   2.95% (538 r) | mín. rutas   2.95% (538 r) |   70.49 s (límite 68.1)
+  XL-n3408-k524 RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.07% (540 r) | mín. rutas   3.07% (540 r) |   70.12 s (límite 68.1) | RCW 60 arr.
+  XL-n3408-k524 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.86% (538 r) | mín. rutas   2.86% (538 r) |   70.06 s (límite 68.1)
+  XL-n3408-k524 PyVRP-ILS                  rep 3 | mín. coste   3.26% (540 r) | mín. rutas   3.26% (540 r) |   70.90 s (límite 68.1)
+  XL-n3408-k524 CW+PyVRP-ILS               rep 3 | mín. coste   2.94% (538 r) | mín. rutas   2.94% (538 r) |   70.14 s (límite 68.1)
+  XL-n3408-k524 RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.05% (539 r) | mín. rutas   3.05% (539 r) |   69.99 s (límite 68.1) | RCW 60 arr.
+  XL-n3408-k524 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.89% (538 r) | mín. rutas   2.89% (538 r) |   70.03 s (límite 68.1)
+  XL-n3408-k524 PyVRP-ILS                  rep 4 | mín. coste   3.21% (540 r) | mín. rutas   3.21% (540 r) |   70.84 s (límite 68.1)
+  XL-n3408-k524 CW+PyVRP-ILS               rep 4 | mín. coste   2.96% (538 r) | mín. rutas   2.96% (538 r) |   70.49 s (límite 68.1)
+  XL-n3408-k524 RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.10% (539 r) | mín. rutas   3.10% (539 r) |   70.07 s (límite 68.1) | RCW 48 arr.
+  XL-n3408-k524 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.87% (538 r) | mín. rutas   2.87% (538 r) |   70.02 s (límite 68.1)
+  XL-n3561-k229 PyVRP-ILS                  rep 0 | mín. coste   3.57% (232 r) | mín. rutas   3.57% (232 r) |   74.31 s (límite 71.2)
+  XL-n3561-k229 CW+PyVRP-ILS               rep 0 | mín. coste   3.04% (232 r) | mín. rutas   3.04% (232 r) |   73.66 s (límite 71.2)
+  XL-n3561-k229 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.74% (231 r) | mín. rutas   2.74% (231 r) |   73.29 s (límite 71.2) | RCW 48 arr.
+  XL-n3561-k229 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.93% (231 r) | mín. rutas   2.93% (231 r) |   73.26 s (límite 71.2)
+  XL-n3561-k229 PyVRP-ILS                  rep 1 | mín. coste   3.46% (232 r) | mín. rutas   3.46% (232 r) |   74.35 s (límite 71.2)
+  XL-n3561-k229 CW+PyVRP-ILS               rep 1 | mín. coste   3.06% (232 r) | mín. rutas   3.06% (232 r) |   73.66 s (límite 71.2)
+  XL-n3561-k229 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.59% (231 r) | mín. rutas   2.59% (231 r) |   73.39 s (límite 71.2) | RCW 24 arr.
+  XL-n3561-k229 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.89% (231 r) | mín. rutas   2.89% (231 r) |   73.24 s (límite 71.2)
+  XL-n3561-k229 PyVRP-ILS                  rep 2 | mín. coste   3.51% (232 r) | mín. rutas   3.51% (232 r) |   74.30 s (límite 71.2)
+  XL-n3561-k229 CW+PyVRP-ILS               rep 2 | mín. coste   3.10% (232 r) | mín. rutas   3.10% (232 r) |   73.32 s (límite 71.2)
+  XL-n3561-k229 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.70% (232 r) | mín. rutas   2.70% (232 r) |   73.22 s (límite 71.2) | RCW 48 arr.
+  XL-n3561-k229 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.91% (231 r) | mín. rutas   2.91% (231 r) |   73.23 s (límite 71.2)
+  XL-n3561-k229 PyVRP-ILS                  rep 3 | mín. coste   3.49% (232 r) | mín. rutas   3.49% (232 r) |   74.23 s (límite 71.2)
+  XL-n3561-k229 CW+PyVRP-ILS               rep 3 | mín. coste   3.07% (232 r) | mín. rutas   3.07% (232 r) |   73.30 s (límite 71.2)
+  XL-n3561-k229 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.67% (230 r) | mín. rutas   2.67% (230 r) |   73.33 s (límite 71.2) | RCW 36 arr.
+  XL-n3561-k229 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.90% (231 r) | mín. rutas   2.90% (231 r) |   73.25 s (límite 71.2)
+  XL-n3561-k229 PyVRP-ILS                  rep 4 | mín. coste   3.51% (232 r) | mín. rutas   3.51% (232 r) |   74.32 s (límite 71.2)
+  XL-n3561-k229 CW+PyVRP-ILS               rep 4 | mín. coste   3.09% (231 r) | mín. rutas   3.09% (231 r) |   73.64 s (límite 71.2)
+  XL-n3561-k229 RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.01% (230 r) | mín. rutas   3.01% (230 r) |   73.44 s (límite 71.2) | RCW 24 arr.
+  XL-n3561-k229 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.89% (232 r) | mín. rutas   2.89% (232 r) |   73.27 s (límite 71.2)
+  XL-n3721-k77  PyVRP-ILS                  rep 0 | mín. coste   3.34% (77 r) | mín. rutas   3.34% (77 r) |   78.24 s (límite 74.4)
+  XL-n3721-k77  CW+PyVRP-ILS               rep 0 | mín. coste   3.95% (77 r) | mín. rutas   3.95% (77 r) |   76.68 s (límite 74.4)
+  XL-n3721-k77  RCWg200+PyVRP-ILS          rep 0 | mín. coste   3.44% (77 r) | mín. rutas   3.44% (77 r) |   76.61 s (límite 74.4) | RCW 96 arr.
+  XL-n3721-k77  RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.67% (77 r) | mín. rutas   3.67% (77 r) |   76.56 s (límite 74.4)
+  XL-n3721-k77  PyVRP-ILS                  rep 1 | mín. coste   3.25% (77 r) | mín. rutas   3.25% (77 r) |   78.10 s (límite 74.4)
+  XL-n3721-k77  CW+PyVRP-ILS               rep 1 | mín. coste   3.86% (77 r) | mín. rutas   3.86% (77 r) |   76.82 s (límite 74.4)
+  XL-n3721-k77  RCWg200+PyVRP-ILS          rep 1 | mín. coste   3.71% (77 r) | mín. rutas   3.71% (77 r) |   76.57 s (límite 74.4) | RCW 96 arr.
+  XL-n3721-k77  RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.51% (77 r) | mín. rutas   3.51% (77 r) |   76.66 s (límite 74.4)
+  XL-n3721-k77  PyVRP-ILS                  rep 2 | mín. coste   3.25% (77 r) | mín. rutas   3.25% (77 r) |   78.18 s (límite 74.4)
+  XL-n3721-k77  CW+PyVRP-ILS               rep 2 | mín. coste   4.24% (77 r) | mín. rutas   4.24% (77 r) |   76.67 s (límite 74.4)
+  XL-n3721-k77  RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.90% (77 r) | mín. rutas   3.90% (77 r) |   76.61 s (límite 74.4) | RCW 108 arr.
+  XL-n3721-k77  RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.44% (77 r) | mín. rutas   3.44% (77 r) |   76.57 s (límite 74.4)
+  XL-n3721-k77  PyVRP-ILS                  rep 3 | mín. coste   3.24% (77 r) | mín. rutas   3.24% (77 r) |   78.17 s (límite 74.4)
+  XL-n3721-k77  CW+PyVRP-ILS               rep 3 | mín. coste   4.01% (77 r) | mín. rutas   4.01% (77 r) |   77.11 s (límite 74.4)
+  XL-n3721-k77  RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.37% (77 r) | mín. rutas   3.37% (77 r) |   76.65 s (límite 74.4) | RCW 96 arr.
+  XL-n3721-k77  RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.40% (77 r) | mín. rutas   3.40% (77 r) |   76.56 s (límite 74.4)
+  XL-n3721-k77  PyVRP-ILS                  rep 4 | mín. coste   3.16% (77 r) | mín. rutas   3.16% (77 r) |   78.21 s (límite 74.4)
+  XL-n3721-k77  CW+PyVRP-ILS               rep 4 | mín. coste   3.56% (77 r) | mín. rutas   3.56% (77 r) |   76.60 s (límite 74.4)
+  XL-n3721-k77  RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.76% (77 r) | mín. rutas   3.76% (77 r) |   76.70 s (límite 74.4) | RCW 108 arr.
+  XL-n3721-k77  RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.58% (77 r) | mín. rutas   3.58% (77 r) |   76.60 s (límite 74.4)
+  XL-n3804-k29  PyVRP-ILS                  rep 0 | mín. coste   3.65% (30 r) | mín. rutas   3.65% (30 r) |   79.92 s (límite 76.1)
+  XL-n3804-k29  CW+PyVRP-ILS               rep 0 | mín. coste   4.33% (29 r) | mín. rutas   4.33% (29 r) |   78.80 s (límite 76.1)
+  XL-n3804-k29  RCWg200+PyVRP-ILS          rep 0 | mín. coste   4.23% (29 r) | mín. rutas   4.23% (29 r) |   78.46 s (límite 76.1) | RCW 48 arr.
+  XL-n3804-k29  RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.27% (30 r) | mín. rutas   3.27% (30 r) |   78.46 s (límite 76.1)
+  XL-n3804-k29  PyVRP-ILS                  rep 1 | mín. coste   3.64% (29 r) | mín. rutas   3.64% (29 r) |   79.91 s (límite 76.1)
+  XL-n3804-k29  CW+PyVRP-ILS               rep 1 | mín. coste   4.47% (29 r) | mín. rutas   4.47% (29 r) |   78.70 s (límite 76.1)
+  XL-n3804-k29  RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.98% (29 r) | mín. rutas   4.98% (29 r) |   78.42 s (límite 76.1) | RCW 36 arr.
+  XL-n3804-k29  RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.08% (29 r) | mín. rutas   3.08% (29 r) |   78.40 s (límite 76.1)
+  XL-n3804-k29  PyVRP-ILS                  rep 2 | mín. coste   3.85% (30 r) | mín. rutas   3.85% (30 r) |   79.75 s (límite 76.1)
+  XL-n3804-k29  CW+PyVRP-ILS               rep 2 | mín. coste   4.34% (30 r) | mín. rutas   4.34% (30 r) |   78.52 s (límite 76.1)
+  XL-n3804-k29  RCWg200+PyVRP-ILS          rep 2 | mín. coste   4.38% (29 r) | mín. rutas   4.38% (29 r) |   78.38 s (límite 76.1) | RCW 48 arr.
+  XL-n3804-k29  RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.39% (30 r) | mín. rutas   3.39% (30 r) |   78.37 s (límite 76.1)
+  XL-n3804-k29  PyVRP-ILS                  rep 3 | mín. coste   3.58% (29 r) | mín. rutas   3.58% (29 r) |   80.20 s (límite 76.1)
+  XL-n3804-k29  CW+PyVRP-ILS               rep 3 | mín. coste   4.43% (29 r) | mín. rutas   4.43% (29 r) |   78.83 s (límite 76.1)
+  XL-n3804-k29  RCWg200+PyVRP-ILS          rep 3 | mín. coste   4.88% (29 r) | mín. rutas   4.88% (29 r) |   78.44 s (límite 76.1) | RCW 36 arr.
+  XL-n3804-k29  RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.08% (29 r) | mín. rutas   3.08% (29 r) |   78.40 s (límite 76.1)
+  XL-n3804-k29  PyVRP-ILS                  rep 4 | mín. coste   3.71% (30 r) | mín. rutas   3.71% (30 r) |   79.98 s (límite 76.1)
+  XL-n3804-k29  CW+PyVRP-ILS               rep 4 | mín. coste   4.41% (30 r) | mín. rutas   4.41% (30 r) |   78.69 s (límite 76.1)
+  XL-n3804-k29  RCWg200+PyVRP-ILS          rep 4 | mín. coste   4.22% (29 r) | mín. rutas   4.22% (29 r) |   78.34 s (límite 76.1) | RCW 48 arr.
+  XL-n3804-k29  RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.18% (29 r) | mín. rutas   3.18% (29 r) |   78.34 s (límite 76.1)
+  XL-n3975-k687 PyVRP-ILS                  rep 0 | mín. coste   2.52% (697 r) | mín. rutas   2.52% (697 r) |   83.07 s (límite 79.5)
+  XL-n3975-k687 CW+PyVRP-ILS               rep 0 | mín. coste   1.37% (692 r) | mín. rutas   1.37% (692 r) |   82.35 s (límite 79.5)
+  XL-n3975-k687 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.15% (689 r) | mín. rutas   1.15% (689 r) |   82.05 s (límite 79.5) | RCW 60 arr.
+  XL-n3975-k687 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.33% (692 r) | mín. rutas   1.33% (692 r) |   82.03 s (límite 79.5)
+  XL-n3975-k687 PyVRP-ILS                  rep 1 | mín. coste   2.40% (696 r) | mín. rutas   2.40% (696 r) |   83.03 s (límite 79.5)
+  XL-n3975-k687 CW+PyVRP-ILS               rep 1 | mín. coste   1.37% (692 r) | mín. rutas   1.37% (692 r) |   82.55 s (límite 79.5)
+  XL-n3975-k687 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.29% (691 r) | mín. rutas   1.29% (691 r) |   82.04 s (límite 79.5) | RCW 60 arr.
+  XL-n3975-k687 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.33% (692 r) | mín. rutas   1.33% (692 r) |   82.01 s (límite 79.5)
+  XL-n3975-k687 PyVRP-ILS                  rep 2 | mín. coste   2.54% (696 r) | mín. rutas   2.54% (696 r) |   83.01 s (límite 79.5)
+  XL-n3975-k687 CW+PyVRP-ILS               rep 2 | mín. coste   1.37% (692 r) | mín. rutas   1.37% (692 r) |   82.46 s (límite 79.5)
+  XL-n3975-k687 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.25% (691 r) | mín. rutas   1.25% (691 r) |   82.10 s (límite 79.5) | RCW 36 arr.
+  XL-n3975-k687 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.34% (693 r) | mín. rutas   1.34% (693 r) |   82.05 s (límite 79.5)
+  XL-n3975-k687 PyVRP-ILS                  rep 3 | mín. coste   2.52% (697 r) | mín. rutas   2.52% (697 r) |   83.03 s (límite 79.5)
+  XL-n3975-k687 CW+PyVRP-ILS               rep 3 | mín. coste   1.38% (692 r) | mín. rutas   1.38% (692 r) |   82.47 s (límite 79.5)
+  XL-n3975-k687 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.14% (690 r) | mín. rutas   1.14% (690 r) |   82.05 s (límite 79.5) | RCW 60 arr.
+  XL-n3975-k687 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.33% (691 r) | mín. rutas   1.33% (691 r) |   82.00 s (límite 79.5)
+  XL-n3975-k687 PyVRP-ILS                  rep 4 | mín. coste   2.55% (697 r) | mín. rutas   2.55% (697 r) |   82.97 s (límite 79.5)
+  XL-n3975-k687 CW+PyVRP-ILS               rep 4 | mín. coste   1.38% (692 r) | mín. rutas   1.38% (692 r) |   82.21 s (límite 79.5)
+  XL-n3975-k687 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.31% (692 r) | mín. rutas   1.31% (692 r) |   81.99 s (límite 79.5) | RCW 60 arr.
+  XL-n3975-k687 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.34% (693 r) | mín. rutas   1.34% (693 r) |   82.07 s (límite 79.5)
+  XL-n4153-k291 PyVRP-ILS                  rep 0 | mín. coste   2.18% (294 r) | mín. rutas   2.18% (294 r) |   86.92 s (límite 83.0)
+  XL-n4153-k291 CW+PyVRP-ILS               rep 0 | mín. coste   1.59% (292 r) | mín. rutas   1.59% (292 r) |   86.15 s (límite 83.0)
+  XL-n4153-k291 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.44% (292 r) | mín. rutas   1.44% (292 r) |   85.77 s (límite 83.0) | RCW 60 arr.
+  XL-n4153-k291 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.46% (292 r) | mín. rutas   1.46% (292 r) |   85.70 s (límite 83.0)
+  XL-n4153-k291 PyVRP-ILS                  rep 1 | mín. coste   2.26% (294 r) | mín. rutas   2.26% (294 r) |   86.93 s (límite 83.0)
+  XL-n4153-k291 CW+PyVRP-ILS               rep 1 | mín. coste   1.59% (292 r) | mín. rutas   1.59% (292 r) |   86.24 s (límite 83.0)
+  XL-n4153-k291 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.41% (292 r) | mín. rutas   1.41% (292 r) |   85.78 s (límite 83.0) | RCW 60 arr.
+  XL-n4153-k291 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.47% (292 r) | mín. rutas   1.47% (292 r) |   85.71 s (límite 83.0)
+  XL-n4153-k291 PyVRP-ILS                  rep 2 | mín. coste   2.26% (294 r) | mín. rutas   2.26% (294 r) |   86.97 s (límite 83.0)
+  XL-n4153-k291 CW+PyVRP-ILS               rep 2 | mín. coste   1.59% (292 r) | mín. rutas   1.59% (292 r) |   86.17 s (límite 83.0)
+  XL-n4153-k291 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.51% (292 r) | mín. rutas   1.51% (292 r) |   85.73 s (límite 83.0) | RCW 60 arr.
+  XL-n4153-k291 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.48% (292 r) | mín. rutas   1.48% (292 r) |   85.70 s (límite 83.0)
+  XL-n4153-k291 PyVRP-ILS                  rep 3 | mín. coste   2.24% (294 r) | mín. rutas   2.24% (294 r) |   86.89 s (límite 83.0)
+  XL-n4153-k291 CW+PyVRP-ILS               rep 3 | mín. coste   1.53% (292 r) | mín. rutas   1.53% (292 r) |   85.76 s (límite 83.0)
+  XL-n4153-k291 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.31% (292 r) | mín. rutas   1.31% (292 r) |   85.74 s (límite 83.0) | RCW 60 arr.
+  XL-n4153-k291 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.46% (292 r) | mín. rutas   1.46% (292 r) |   85.76 s (límite 83.0)
+  XL-n4153-k291 PyVRP-ILS                  rep 4 | mín. coste   2.24% (294 r) | mín. rutas   2.24% (294 r) |   86.90 s (límite 83.0)
+  XL-n4153-k291 CW+PyVRP-ILS               rep 4 | mín. coste   1.58% (292 r) | mín. rutas   1.58% (292 r) |   85.71 s (límite 83.0)
+  XL-n4153-k291 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.43% (292 r) | mín. rutas   1.43% (292 r) |   85.70 s (límite 83.0) | RCW 60 arr.
+  XL-n4153-k291 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.47% (293 r) | mín. rutas   1.47% (293 r) |   85.71 s (límite 83.0)
+  XL-n4245-k203 PyVRP-ILS                  rep 0 | mín. coste   2.28% (203 r) | mín. rutas   2.28% (203 r) |   89.11 s (límite 84.9)
+  XL-n4245-k203 CW+PyVRP-ILS               rep 0 | mín. coste   2.35% (203 r) | mín. rutas   2.35% (203 r) |   87.91 s (límite 84.9)
+  XL-n4245-k203 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.22% (203 r) | mín. rutas   2.22% (203 r) |   87.68 s (límite 84.9) | RCW 84 arr.
+  XL-n4245-k203 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.15% (203 r) | mín. rutas   2.15% (203 r) |   87.70 s (límite 84.9)
+  XL-n4245-k203 PyVRP-ILS                  rep 1 | mín. coste   2.34% (203 r) | mín. rutas   2.34% (203 r) |   88.98 s (límite 84.9)
+  XL-n4245-k203 CW+PyVRP-ILS               rep 1 | mín. coste   2.31% (203 r) | mín. rutas   2.31% (203 r) |   87.73 s (límite 84.9)
+  XL-n4245-k203 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.19% (203 r) | mín. rutas   2.19% (203 r) |   87.68 s (límite 84.9) | RCW 60 arr.
+  XL-n4245-k203 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.23% (203 r) | mín. rutas   2.23% (203 r) |   87.71 s (límite 84.9)
+  XL-n4245-k203 PyVRP-ILS                  rep 2 | mín. coste   2.36% (203 r) | mín. rutas   2.36% (203 r) |   88.91 s (límite 84.9)
+  XL-n4245-k203 CW+PyVRP-ILS               rep 2 | mín. coste   2.32% (203 r) | mín. rutas   2.32% (203 r) |   88.15 s (límite 84.9)
+  XL-n4245-k203 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.22% (203 r) | mín. rutas   2.22% (203 r) |   87.73 s (límite 84.9) | RCW 72 arr.
+  XL-n4245-k203 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.22% (203 r) | mín. rutas   2.22% (203 r) |   87.69 s (límite 84.9)
+  XL-n4245-k203 PyVRP-ILS                  rep 3 | mín. coste   2.35% (203 r) | mín. rutas   2.35% (203 r) |   88.97 s (límite 84.9)
+  XL-n4245-k203 CW+PyVRP-ILS               rep 3 | mín. coste   2.29% (203 r) | mín. rutas   2.29% (203 r) |   87.70 s (límite 84.9)
+  XL-n4245-k203 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.16% (203 r) | mín. rutas   2.16% (203 r) |   87.69 s (límite 84.9) | RCW 84 arr.
+  XL-n4245-k203 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.22% (203 r) | mín. rutas   2.22% (203 r) |   87.67 s (límite 84.9)
+  XL-n4245-k203 PyVRP-ILS                  rep 4 | mín. coste   2.39% (203 r) | mín. rutas   2.39% (203 r) |   88.90 s (límite 84.9)
+  XL-n4245-k203 CW+PyVRP-ILS               rep 4 | mín. coste   2.32% (203 r) | mín. rutas   2.32% (203 r) |   87.71 s (límite 84.9)
+  XL-n4245-k203 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.23% (203 r) | mín. rutas   2.23% (203 r) |   87.71 s (límite 84.9) | RCW 72 arr.
+  XL-n4245-k203 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.21% (203 r) | mín. rutas   2.21% (203 r) |   87.69 s (límite 84.9)
+  XL-n4436-k48  PyVRP-ILS                  rep 0 | mín. coste   3.54% (48 r) | mín. rutas   3.54% (48 r) |   93.35 s (límite 88.7)
+  XL-n4436-k48  CW+PyVRP-ILS               rep 0 | mín. coste   4.84% (48 r) | mín. rutas   4.84% (48 r) |   91.90 s (límite 88.7)
+  XL-n4436-k48  RCWg200+PyVRP-ILS          rep 0 | mín. coste   4.55% (48 r) | mín. rutas   4.55% (48 r) |   91.96 s (límite 88.7) | RCW 24 arr.
+  XL-n4436-k48  RACERg50+PyVRP-ILS         rep 0 | mín. coste   4.24% (49 r) | mín. rutas   4.24% (49 r) |   91.78 s (límite 88.7)
+  XL-n4436-k48  PyVRP-ILS                  rep 1 | mín. coste   3.88% (48 r) | mín. rutas   3.88% (48 r) |   93.53 s (límite 88.7)
+  XL-n4436-k48  CW+PyVRP-ILS               rep 1 | mín. coste   4.28% (48 r) | mín. rutas   4.28% (48 r) |   91.83 s (límite 88.7)
+  XL-n4436-k48  RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.55% (48 r) | mín. rutas   4.55% (48 r) |   91.82 s (límite 88.7) | RCW 36 arr.
+  XL-n4436-k48  RACERg50+PyVRP-ILS         rep 1 | mín. coste   4.29% (49 r) | mín. rutas   4.29% (49 r) |   91.74 s (límite 88.7)
+  XL-n4436-k48  PyVRP-ILS                  rep 2 | mín. coste   4.05% (49 r) | mín. rutas   4.05% (49 r) |   93.42 s (límite 88.7)
+  XL-n4436-k48  CW+PyVRP-ILS               rep 2 | mín. coste   4.50% (48 r) | mín. rutas   4.50% (48 r) |   91.82 s (límite 88.7)
+  XL-n4436-k48  RCWg200+PyVRP-ILS          rep 2 | mín. coste   4.71% (48 r) | mín. rutas   4.71% (48 r) |   91.86 s (límite 88.7) | RCW 36 arr.
+  XL-n4436-k48  RACERg50+PyVRP-ILS         rep 2 | mín. coste   4.13% (48 r) | mín. rutas   4.13% (48 r) |   91.74 s (límite 88.7)
+  XL-n4436-k48  PyVRP-ILS                  rep 3 | mín. coste   3.77% (48 r) | mín. rutas   3.77% (48 r) |   93.50 s (límite 88.7)
+  XL-n4436-k48  CW+PyVRP-ILS               rep 3 | mín. coste   4.74% (49 r) | mín. rutas   4.74% (49 r) |   91.86 s (límite 88.7)
+  XL-n4436-k48  RCWg200+PyVRP-ILS          rep 3 | mín. coste   4.63% (48 r) | mín. rutas   4.63% (48 r) |   91.81 s (límite 88.7) | RCW 36 arr.
+  XL-n4436-k48  RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.90% (48 r) | mín. rutas   3.90% (48 r) |   91.72 s (límite 88.7)
+  XL-n4436-k48  PyVRP-ILS                  rep 4 | mín. coste   3.95% (48 r) | mín. rutas   3.95% (48 r) |   93.56 s (límite 88.7)
+  XL-n4436-k48  CW+PyVRP-ILS               rep 4 | mín. coste   4.76% (49 r) | mín. rutas   4.76% (49 r) |   91.96 s (límite 88.7)
+  XL-n4436-k48  RCWg200+PyVRP-ILS          rep 4 | mín. coste   4.64% (49 r) | mín. rutas   4.64% (49 r) |   91.84 s (límite 88.7) | RCW 36 arr.
+  XL-n4436-k48  RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.92% (48 r) | mín. rutas   3.92% (48 r) |   91.79 s (límite 88.7)
+  XL-n4635-k790 PyVRP-ILS                  rep 0 | mín. coste   3.08% (812 r) | mín. rutas   3.08% (812 r) |   97.32 s (límite 92.7)
+  XL-n4635-k790 CW+PyVRP-ILS               rep 0 | mín. coste   2.01% (805 r) | mín. rutas   2.01% (805 r) |   96.46 s (límite 92.7)
+  XL-n4635-k790 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.66% (803 r) | mín. rutas   1.66% (803 r) |   96.07 s (límite 92.7) | RCW 84 arr.
+  XL-n4635-k790 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.75% (805 r) | mín. rutas   1.75% (805 r) |   96.18 s (límite 92.7)
+  XL-n4635-k790 PyVRP-ILS                  rep 1 | mín. coste   3.05% (812 r) | mín. rutas   3.05% (812 r) |   97.36 s (límite 92.7)
+  XL-n4635-k790 CW+PyVRP-ILS               rep 1 | mín. coste   2.00% (805 r) | mín. rutas   2.00% (805 r) |   96.48 s (límite 92.7)
+  XL-n4635-k790 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.75% (803 r) | mín. rutas   1.75% (803 r) |   96.08 s (límite 92.7) | RCW 72 arr.
+  XL-n4635-k790 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.75% (804 r) | mín. rutas   1.75% (804 r) |   96.11 s (límite 92.7)
+  XL-n4635-k790 PyVRP-ILS                  rep 2 | mín. coste   3.06% (812 r) | mín. rutas   3.06% (812 r) |   97.30 s (límite 92.7)
+  XL-n4635-k790 CW+PyVRP-ILS               rep 2 | mín. coste   2.00% (806 r) | mín. rutas   2.00% (806 r) |   96.50 s (límite 92.7)
+  XL-n4635-k790 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.66% (803 r) | mín. rutas   1.66% (803 r) |   96.12 s (límite 92.7) | RCW 84 arr.
+  XL-n4635-k790 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.76% (804 r) | mín. rutas   1.76% (804 r) |   96.11 s (límite 92.7)
+  XL-n4635-k790 PyVRP-ILS                  rep 3 | mín. coste   3.09% (811 r) | mín. rutas   3.09% (811 r) |   97.40 s (límite 92.7)
+  XL-n4635-k790 CW+PyVRP-ILS               rep 3 | mín. coste   1.99% (805 r) | mín. rutas   1.99% (805 r) |   96.50 s (límite 92.7)
+  XL-n4635-k790 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.66% (803 r) | mín. rutas   1.66% (803 r) |   96.06 s (límite 92.7) | RCW 84 arr.
+  XL-n4635-k790 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.75% (805 r) | mín. rutas   1.75% (805 r) |   96.16 s (límite 92.7)
+  XL-n4635-k790 PyVRP-ILS                  rep 4 | mín. coste   3.02% (811 r) | mín. rutas   3.02% (811 r) |   97.50 s (límite 92.7)
+  XL-n4635-k790 CW+PyVRP-ILS               rep 4 | mín. coste   2.00% (805 r) | mín. rutas   2.00% (805 r) |   96.16 s (límite 92.7)
+  XL-n4635-k790 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.66% (803 r) | mín. rutas   1.66% (803 r) |   96.06 s (límite 92.7) | RCW 84 arr.
+  XL-n4635-k790 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.76% (804 r) | mín. rutas   1.76% (804 r) |   96.15 s (límite 92.7)
+  XL-n4738-k487 PyVRP-ILS                  rep 0 | mín. coste   2.64% (497 r) | mín. rutas   2.64% (497 r) |  100.02 s (límite 94.7)
+  XL-n4738-k487 CW+PyVRP-ILS               rep 0 | mín. coste   1.98% (493 r) | mín. rutas   1.98% (493 r) |   98.60 s (límite 94.7)
+  XL-n4738-k487 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.39% (496 r) | mín. rutas   2.39% (496 r) |   98.32 s (límite 94.7) | RCW 216 arr.
+  XL-n4738-k487 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.24% (496 r) | mín. rutas   2.24% (496 r) |   98.29 s (límite 94.7)
+  XL-n4738-k487 PyVRP-ILS                  rep 1 | mín. coste   2.65% (497 r) | mín. rutas   2.65% (497 r) |   99.96 s (límite 94.7)
+  XL-n4738-k487 CW+PyVRP-ILS               rep 1 | mín. coste   1.96% (493 r) | mín. rutas   1.96% (493 r) |   98.74 s (límite 94.7)
+  XL-n4738-k487 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.37% (496 r) | mín. rutas   2.37% (496 r) |   98.27 s (límite 94.7) | RCW 180 arr.
+  XL-n4738-k487 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.24% (495 r) | mín. rutas   2.24% (495 r) |   98.36 s (límite 94.7)
+  XL-n4738-k487 PyVRP-ILS                  rep 2 | mín. coste   2.63% (497 r) | mín. rutas   2.63% (497 r) |  100.01 s (límite 94.7)
+  XL-n4738-k487 CW+PyVRP-ILS               rep 2 | mín. coste   1.97% (494 r) | mín. rutas   1.97% (494 r) |   98.64 s (límite 94.7)
+  XL-n4738-k487 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.33% (496 r) | mín. rutas   2.33% (496 r) |   98.30 s (límite 94.7) | RCW 216 arr.
+  XL-n4738-k487 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.24% (495 r) | mín. rutas   2.24% (495 r) |   98.28 s (límite 94.7)
+  XL-n4738-k487 PyVRP-ILS                  rep 3 | mín. coste   2.66% (497 r) | mín. rutas   2.66% (497 r) |   99.84 s (límite 94.7)
+  XL-n4738-k487 CW+PyVRP-ILS               rep 3 | mín. coste   1.98% (493 r) | mín. rutas   1.98% (493 r) |   98.40 s (límite 94.7)
+  XL-n4738-k487 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.35% (496 r) | mín. rutas   2.35% (496 r) |   98.30 s (límite 94.7) | RCW 204 arr.
+  XL-n4738-k487 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.23% (495 r) | mín. rutas   2.23% (495 r) |   98.28 s (límite 94.7)
+  XL-n4738-k487 PyVRP-ILS                  rep 4 | mín. coste   2.57% (497 r) | mín. rutas   2.57% (497 r) |   99.80 s (límite 94.7)
+  XL-n4738-k487 CW+PyVRP-ILS               rep 4 | mín. coste   1.98% (493 r) | mín. rutas   1.98% (493 r) |   98.63 s (límite 94.7)
+  XL-n4738-k487 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.34% (496 r) | mín. rutas   2.34% (496 r) |   98.26 s (límite 94.7) | RCW 180 arr.
+  XL-n4738-k487 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.26% (496 r) | mín. rutas   2.26% (496 r) |   98.31 s (límite 94.7)
+  XL-n4951-k203 PyVRP-ILS                  rep 0 | mín. coste   2.95% (204 r) | mín. rutas   2.95% (204 r) |  104.82 s (límite 99.0)
+  XL-n4951-k203 CW+PyVRP-ILS               rep 0 | mín. coste   3.08% (204 r) | mín. rutas   3.08% (204 r) |  103.18 s (límite 99.0)
+  XL-n4951-k203 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.72% (204 r) | mín. rutas   2.72% (204 r) |  102.98 s (límite 99.0) | RCW 132 arr.
+  XL-n4951-k203 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.72% (204 r) | mín. rutas   2.72% (204 r) |  102.92 s (límite 99.0)
+  XL-n4951-k203 PyVRP-ILS                  rep 1 | mín. coste   3.06% (204 r) | mín. rutas   3.06% (204 r) |  104.64 s (límite 99.0)
+  XL-n4951-k203 CW+PyVRP-ILS               rep 1 | mín. coste   3.02% (204 r) | mín. rutas   3.02% (204 r) |  103.15 s (límite 99.0)
+  XL-n4951-k203 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.67% (204 r) | mín. rutas   2.67% (204 r) |  102.89 s (límite 99.0) | RCW 96 arr.
+  XL-n4951-k203 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.69% (204 r) | mín. rutas   2.69% (204 r) |  102.83 s (límite 99.0)
+  XL-n4951-k203 PyVRP-ILS                  rep 2 | mín. coste   2.97% (204 r) | mín. rutas   2.97% (204 r) |  104.65 s (límite 99.0)
+  XL-n4951-k203 CW+PyVRP-ILS               rep 2 | mín. coste   2.92% (204 r) | mín. rutas   2.92% (204 r) |  102.94 s (límite 99.0)
+  XL-n4951-k203 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.88% (204 r) | mín. rutas   2.88% (204 r) |  102.83 s (límite 99.0) | RCW 108 arr.
+  XL-n4951-k203 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.74% (204 r) | mín. rutas   2.74% (204 r) |  102.86 s (límite 99.0)
+  XL-n4951-k203 PyVRP-ILS                  rep 3 | mín. coste   2.96% (204 r) | mín. rutas   2.96% (204 r) |  104.72 s (límite 99.0)
+  XL-n4951-k203 CW+PyVRP-ILS               rep 3 | mín. coste   3.07% (204 r) | mín. rutas   3.07% (204 r) |  102.89 s (límite 99.0)
+  XL-n4951-k203 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.77% (204 r) | mín. rutas   2.77% (204 r) |  102.97 s (límite 99.0) | RCW 132 arr.
+  XL-n4951-k203 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.72% (204 r) | mín. rutas   2.72% (204 r) |  102.84 s (límite 99.0)
+  XL-n4951-k203 PyVRP-ILS                  rep 4 | mín. coste   3.04% (204 r) | mín. rutas   3.04% (204 r) |  104.70 s (límite 99.0)
+  XL-n4951-k203 CW+PyVRP-ILS               rep 4 | mín. coste   3.08% (204 r) | mín. rutas   3.08% (204 r) |  102.93 s (límite 99.0)
+  XL-n4951-k203 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.82% (204 r) | mín. rutas   2.82% (204 r) |  102.80 s (límite 99.0) | RCW 120 arr.
+  XL-n4951-k203 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.69% (204 r) | mín. rutas   2.69% (204 r) |  102.95 s (límite 99.0)
+  XL-n5174-k55  PyVRP-ILS                  rep 0 | mín. coste   6.77% (56 r) | mín. rutas   6.77% (56 r) |  109.88 s (límite 103.5)
+  XL-n5174-k55  CW+PyVRP-ILS               rep 0 | mín. coste   8.70% (56 r) | mín. rutas   8.70% (56 r) |  108.01 s (límite 103.5)
+  XL-n5174-k55  RCWg200+PyVRP-ILS          rep 0 | mín. coste   8.60% (56 r) | mín. rutas   8.60% (56 r) |  107.69 s (límite 103.5) | RCW 60 arr.
+  XL-n5174-k55  RACERg50+PyVRP-ILS         rep 0 | mín. coste   6.71% (56 r) | mín. rutas   6.71% (56 r) |  107.64 s (límite 103.5)
+  XL-n5174-k55  PyVRP-ILS                  rep 1 | mín. coste   7.14% (56 r) | mín. rutas   7.14% (56 r) |  109.70 s (límite 103.5)
+  XL-n5174-k55  CW+PyVRP-ILS               rep 1 | mín. coste   9.25% (56 r) | mín. rutas   9.25% (56 r) |  107.98 s (límite 103.5)
+  XL-n5174-k55  RCWg200+PyVRP-ILS          rep 1 | mín. coste   9.33% (56 r) | mín. rutas   9.33% (56 r) |  107.68 s (límite 103.5) | RCW 48 arr.
+  XL-n5174-k55  RACERg50+PyVRP-ILS         rep 1 | mín. coste   6.39% (56 r) | mín. rutas   6.39% (56 r) |  107.69 s (límite 103.5)
+  XL-n5174-k55  PyVRP-ILS                  rep 2 | mín. coste   7.21% (56 r) | mín. rutas   7.21% (56 r) |  109.84 s (límite 103.5)
+  XL-n5174-k55  CW+PyVRP-ILS               rep 2 | mín. coste   9.02% (56 r) | mín. rutas   9.02% (56 r) |  107.88 s (límite 103.5)
+  XL-n5174-k55  RCWg200+PyVRP-ILS          rep 2 | mín. coste   8.42% (56 r) | mín. rutas   8.42% (56 r) |  107.64 s (límite 103.5) | RCW 60 arr.
+  XL-n5174-k55  RACERg50+PyVRP-ILS         rep 2 | mín. coste   6.74% (56 r) | mín. rutas   6.74% (56 r) |  107.66 s (límite 103.5)
+  XL-n5174-k55  PyVRP-ILS                  rep 3 | mín. coste   6.89% (56 r) | mín. rutas   6.89% (56 r) |  109.82 s (límite 103.5)
+  XL-n5174-k55  CW+PyVRP-ILS               rep 3 | mín. coste   9.77% (56 r) | mín. rutas   9.77% (56 r) |  107.68 s (límite 103.5)
+  XL-n5174-k55  RCWg200+PyVRP-ILS          rep 3 | mín. coste   8.91% (56 r) | mín. rutas   8.91% (56 r) |  107.70 s (límite 103.5) | RCW 48 arr.
+  XL-n5174-k55  RACERg50+PyVRP-ILS         rep 3 | mín. coste   6.57% (56 r) | mín. rutas   6.57% (56 r) |  107.64 s (límite 103.5)
+  XL-n5174-k55  PyVRP-ILS                  rep 4 | mín. coste   6.84% (56 r) | mín. rutas   6.84% (56 r) |  109.95 s (límite 103.5)
+  XL-n5174-k55  CW+PyVRP-ILS               rep 4 | mín. coste   9.01% (56 r) | mín. rutas   9.01% (56 r) |  108.02 s (límite 103.5)
+  XL-n5174-k55  RCWg200+PyVRP-ILS          rep 4 | mín. coste   8.72% (56 r) | mín. rutas   8.72% (56 r) |  107.67 s (límite 103.5) | RCW 48 arr.
+  XL-n5174-k55  RACERg50+PyVRP-ILS         rep 4 | mín. coste   6.60% (56 r) | mín. rutas   6.60% (56 r) |  107.61 s (límite 103.5)
+  XL-n5288-k1246 PyVRP-ILS                  rep 0 | mín. coste   3.65% (1300 r) | mín. rutas   3.65% (1300 r) |  111.73 s (límite 105.7)
+  XL-n5288-k1246 CW+PyVRP-ILS               rep 0 | mín. coste   3.95% (1304 r) | mín. rutas   3.95% (1304 r) |  110.52 s (límite 105.7)
+  XL-n5288-k1246 RCWg200+PyVRP-ILS          rep 0 | mín. coste   3.91% (1303 r) | mín. rutas   3.91% (1303 r) |  110.23 s (límite 105.7) | RCW 252 arr.
+  XL-n5288-k1246 RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.83% (1303 r) | mín. rutas   3.83% (1303 r) |  110.27 s (límite 105.7)
+  XL-n5288-k1246 PyVRP-ILS                  rep 1 | mín. coste   3.66% (1300 r) | mín. rutas   3.66% (1300 r) |  111.75 s (límite 105.7)
+  XL-n5288-k1246 CW+PyVRP-ILS               rep 1 | mín. coste   3.91% (1303 r) | mín. rutas   3.91% (1303 r) |  110.37 s (límite 105.7)
+  XL-n5288-k1246 RCWg200+PyVRP-ILS          rep 1 | mín. coste   3.79% (1302 r) | mín. rutas   3.79% (1302 r) |  110.18 s (límite 105.7) | RCW 252 arr.
+  XL-n5288-k1246 RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.81% (1302 r) | mín. rutas   3.81% (1302 r) |  110.20 s (límite 105.7)
+  XL-n5288-k1246 PyVRP-ILS                  rep 2 | mín. coste   3.66% (1300 r) | mín. rutas   3.66% (1300 r) |  111.92 s (límite 105.7)
+  XL-n5288-k1246 CW+PyVRP-ILS               rep 2 | mín. coste   3.89% (1302 r) | mín. rutas   3.89% (1302 r) |  110.57 s (límite 105.7)
+  XL-n5288-k1246 RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.93% (1303 r) | mín. rutas   3.93% (1303 r) |  110.20 s (límite 105.7) | RCW 264 arr.
+  XL-n5288-k1246 RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.88% (1302 r) | mín. rutas   3.88% (1302 r) |  110.19 s (límite 105.7)
+  XL-n5288-k1246 PyVRP-ILS                  rep 3 | mín. coste   3.62% (1300 r) | mín. rutas   3.62% (1300 r) |  111.72 s (límite 105.7)
+  XL-n5288-k1246 CW+PyVRP-ILS               rep 3 | mín. coste   3.99% (1303 r) | mín. rutas   3.99% (1303 r) |  110.40 s (límite 105.7)
+  XL-n5288-k1246 RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.91% (1303 r) | mín. rutas   3.91% (1303 r) |  110.24 s (límite 105.7) | RCW 240 arr.
+  XL-n5288-k1246 RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.91% (1302 r) | mín. rutas   3.91% (1302 r) |  110.21 s (límite 105.7)
+  XL-n5288-k1246 PyVRP-ILS                  rep 4 | mín. coste   3.61% (1300 r) | mín. rutas   3.61% (1300 r) |  111.63 s (límite 105.7)
+  XL-n5288-k1246 CW+PyVRP-ILS               rep 4 | mín. coste   3.89% (1302 r) | mín. rutas   3.89% (1302 r) |  110.57 s (límite 105.7)
+  XL-n5288-k1246 RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.82% (1302 r) | mín. rutas   3.82% (1302 r) |  110.31 s (límite 105.7) | RCW 252 arr.
+  XL-n5288-k1246 RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.87% (1302 r) | mín. rutas   3.87% (1302 r) |  110.22 s (límite 105.7)
+  XL-n5526-k553 PyVRP-ILS                  rep 0 | mín. coste   1.37% (553 r) | mín. rutas   1.37% (553 r) |  116.77 s (límite 110.5)
+  XL-n5526-k553 CW+PyVRP-ILS               rep 0 | mín. coste   1.20% (553 r) | mín. rutas   1.20% (553 r) |  115.60 s (límite 110.5)
+  XL-n5526-k553 RCWg200+PyVRP-ILS          rep 0 | mín. coste   0.96% (553 r) | mín. rutas   0.96% (553 r) |  115.32 s (límite 110.5) | RCW 120 arr.
+  XL-n5526-k553 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.01% (553 r) | mín. rutas   1.01% (553 r) |  115.34 s (límite 110.5)
+  XL-n5526-k553 PyVRP-ILS                  rep 1 | mín. coste   1.36% (553 r) | mín. rutas   1.36% (553 r) |  116.75 s (límite 110.5)
+  XL-n5526-k553 CW+PyVRP-ILS               rep 1 | mín. coste   1.25% (553 r) | mín. rutas   1.25% (553 r) |  115.43 s (límite 110.5)
+  XL-n5526-k553 RCWg200+PyVRP-ILS          rep 1 | mín. coste   0.95% (553 r) | mín. rutas   0.95% (553 r) |  115.32 s (límite 110.5) | RCW 120 arr.
+  XL-n5526-k553 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.00% (553 r) | mín. rutas   1.00% (553 r) |  115.30 s (límite 110.5)
+  XL-n5526-k553 PyVRP-ILS                  rep 2 | mín. coste   1.37% (553 r) | mín. rutas   1.37% (553 r) |  116.70 s (límite 110.5)
+  XL-n5526-k553 CW+PyVRP-ILS               rep 2 | mín. coste   1.23% (553 r) | mín. rutas   1.23% (553 r) |  115.32 s (límite 110.5)
+  XL-n5526-k553 RCWg200+PyVRP-ILS          rep 2 | mín. coste   0.98% (553 r) | mín. rutas   0.98% (553 r) |  115.33 s (límite 110.5) | RCW 132 arr.
+  XL-n5526-k553 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.00% (553 r) | mín. rutas   1.00% (553 r) |  115.30 s (límite 110.5)
+  XL-n5526-k553 PyVRP-ILS                  rep 3 | mín. coste   1.38% (553 r) | mín. rutas   1.38% (553 r) |  116.82 s (límite 110.5)
+  XL-n5526-k553 CW+PyVRP-ILS               rep 3 | mín. coste   1.21% (553 r) | mín. rutas   1.21% (553 r) |  115.69 s (límite 110.5)
+  XL-n5526-k553 RCWg200+PyVRP-ILS          rep 3 | mín. coste   0.92% (553 r) | mín. rutas   0.92% (553 r) |  115.40 s (límite 110.5) | RCW 108 arr.
+  XL-n5526-k553 RACERg50+PyVRP-ILS         rep 3 | mín. coste   0.98% (553 r) | mín. rutas   0.98% (553 r) |  115.31 s (límite 110.5)
+  XL-n5526-k553 PyVRP-ILS                  rep 4 | mín. coste   1.37% (553 r) | mín. rutas   1.37% (553 r) |  116.76 s (límite 110.5)
+  XL-n5526-k553 CW+PyVRP-ILS               rep 4 | mín. coste   1.24% (553 r) | mín. rutas   1.24% (553 r) |  115.65 s (límite 110.5)
+  XL-n5526-k553 RCWg200+PyVRP-ILS          rep 4 | mín. coste   0.97% (553 r) | mín. rutas   0.97% (553 r) |  115.31 s (límite 110.5) | RCW 132 arr.
+  XL-n5526-k553 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.01% (553 r) | mín. rutas   1.01% (553 r) |  115.37 s (límite 110.5)
+  XL-n5774-k290 PyVRP-ILS                  rep 0 | mín. coste   3.81% (293 r) | mín. rutas   3.81% (293 r) |  122.82 s (límite 115.5)
+  XL-n5774-k290 CW+PyVRP-ILS               rep 0 | mín. coste   3.61% (292 r) | mín. rutas   3.61% (292 r) |  121.10 s (límite 115.5)
+  XL-n5774-k290 RCWg200+PyVRP-ILS          rep 0 | mín. coste   3.07% (291 r) | mín. rutas   3.07% (291 r) |  120.84 s (límite 115.5) | RCW 84 arr.
+  XL-n5774-k290 RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.31% (292 r) | mín. rutas   3.31% (292 r) |  120.93 s (límite 115.5)
+  XL-n5774-k290 PyVRP-ILS                  rep 1 | mín. coste   3.73% (293 r) | mín. rutas   3.73% (293 r) |  122.78 s (límite 115.5)
+  XL-n5774-k290 CW+PyVRP-ILS               rep 1 | mín. coste   3.61% (293 r) | mín. rutas   3.61% (293 r) |  121.21 s (límite 115.5)
+  XL-n5774-k290 RCWg200+PyVRP-ILS          rep 1 | mín. coste   3.24% (291 r) | mín. rutas   3.24% (291 r) |  120.73 s (límite 115.5) | RCW 60 arr.
+  XL-n5774-k290 RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.26% (293 r) | mín. rutas   3.26% (293 r) |  120.76 s (límite 115.5)
+  XL-n5774-k290 PyVRP-ILS                  rep 2 | mín. coste   3.79% (293 r) | mín. rutas   3.79% (293 r) |  122.62 s (límite 115.5)
+  XL-n5774-k290 CW+PyVRP-ILS               rep 2 | mín. coste   3.58% (293 r) | mín. rutas   3.58% (293 r) |  121.03 s (límite 115.5)
+  XL-n5774-k290 RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.29% (292 r) | mín. rutas   3.29% (292 r) |  120.89 s (límite 115.5) | RCW 84 arr.
+  XL-n5774-k290 RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.31% (293 r) | mín. rutas   3.31% (293 r) |  120.74 s (límite 115.5)
+  XL-n5774-k290 PyVRP-ILS                  rep 3 | mín. coste   3.76% (293 r) | mín. rutas   3.76% (293 r) |  122.78 s (límite 115.5)
+  XL-n5774-k290 CW+PyVRP-ILS               rep 3 | mín. coste   3.59% (293 r) | mín. rutas   3.59% (293 r) |  121.06 s (límite 115.5)
+  XL-n5774-k290 RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.14% (292 r) | mín. rutas   3.14% (292 r) |  120.83 s (límite 115.5) | RCW 84 arr.
+  XL-n5774-k290 RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.31% (293 r) | mín. rutas   3.31% (293 r) |  120.83 s (límite 115.5)
+  XL-n5774-k290 PyVRP-ILS                  rep 4 | mín. coste   3.84% (293 r) | mín. rutas   3.84% (293 r) |  123.07 s (límite 115.5)
+  XL-n5774-k290 CW+PyVRP-ILS               rep 4 | mín. coste   3.55% (293 r) | mín. rutas   3.55% (293 r) |  121.29 s (límite 115.5)
+  XL-n5774-k290 RCWg200+PyVRP-ILS          rep 4 | mín. coste   3.22% (292 r) | mín. rutas   3.22% (292 r) |  120.82 s (límite 115.5) | RCW 72 arr.
+  XL-n5774-k290 RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.28% (293 r) | mín. rutas   3.28% (293 r) |  120.85 s (límite 115.5)
+  XL-n5902-k122 PyVRP-ILS                  rep 0 | mín. coste   3.66% (122 r) | mín. rutas   3.66% (122 r) |  126.55 s (límite 118.0)
+  XL-n5902-k122 CW+PyVRP-ILS               rep 0 | mín. coste   5.05% (122 r) | mín. rutas   5.05% (122 r) |  123.62 s (límite 118.0)
+  XL-n5902-k122 RCWg200+PyVRP-ILS          rep 0 | mín. coste   4.66% (122 r) | mín. rutas   4.66% (122 r) |  123.74 s (límite 118.0) | RCW 204 arr.
+  XL-n5902-k122 RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.79% (122 r) | mín. rutas   3.79% (122 r) |  123.60 s (límite 118.0)
+  XL-n5902-k122 PyVRP-ILS                  rep 1 | mín. coste   3.94% (122 r) | mín. rutas   3.94% (122 r) |  126.31 s (límite 118.0)
+  XL-n5902-k122 CW+PyVRP-ILS               rep 1 | mín. coste   5.02% (122 r) | mín. rutas   5.02% (122 r) |  123.84 s (límite 118.0)
+  XL-n5902-k122 RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.25% (122 r) | mín. rutas   4.25% (122 r) |  123.76 s (límite 118.0) | RCW 192 arr.
+  XL-n5902-k122 RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.92% (122 r) | mín. rutas   3.92% (122 r) |  123.57 s (límite 118.0)
+  XL-n5902-k122 PyVRP-ILS                  rep 2 | mín. coste   3.94% (122 r) | mín. rutas   3.94% (122 r) |  126.24 s (límite 118.0)
+  XL-n5902-k122 CW+PyVRP-ILS               rep 2 | mín. coste   4.86% (122 r) | mín. rutas   4.86% (122 r) |  123.69 s (límite 118.0)
+  XL-n5902-k122 RCWg200+PyVRP-ILS          rep 2 | mín. coste   4.46% (122 r) | mín. rutas   4.46% (122 r) |  123.63 s (límite 118.0) | RCW 216 arr.
+  XL-n5902-k122 RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.95% (122 r) | mín. rutas   3.95% (122 r) |  123.62 s (límite 118.0)
+  XL-n5902-k122 PyVRP-ILS                  rep 3 | mín. coste   3.83% (122 r) | mín. rutas   3.83% (122 r) |  126.51 s (límite 118.0)
+  XL-n5902-k122 CW+PyVRP-ILS               rep 3 | mín. coste   5.11% (122 r) | mín. rutas   5.11% (122 r) |  123.86 s (límite 118.0)
+  XL-n5902-k122 RCWg200+PyVRP-ILS          rep 3 | mín. coste   4.32% (122 r) | mín. rutas   4.32% (122 r) |  123.67 s (límite 118.0) | RCW 216 arr.
+  XL-n5902-k122 RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.90% (122 r) | mín. rutas   3.90% (122 r) |  123.62 s (límite 118.0)
+  XL-n5902-k122 PyVRP-ILS                  rep 4 | mín. coste   3.80% (122 r) | mín. rutas   3.80% (122 r) |  126.19 s (límite 118.0)
+  XL-n5902-k122 CW+PyVRP-ILS               rep 4 | mín. coste   5.25% (122 r) | mín. rutas   5.25% (122 r) |  123.58 s (límite 118.0)
+  XL-n5902-k122 RCWg200+PyVRP-ILS          rep 4 | mín. coste   4.22% (122 r) | mín. rutas   4.22% (122 r) |  123.56 s (límite 118.0) | RCW 216 arr.
+  XL-n5902-k122 RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.86% (122 r) | mín. rutas   3.86% (122 r) |  123.60 s (límite 118.0)
+  XL-n6168-k1922 PyVRP-ILS                  rep 0 | mín. coste   4.09% (2023 r) | mín. rutas   4.09% (2023 r) |  131.25 s (límite 123.3)
+  XL-n6168-k1922 CW+PyVRP-ILS               rep 0 | mín. coste   3.34% (2007 r) | mín. rutas   3.34% (2007 r) |  129.78 s (límite 123.3)
+  XL-n6168-k1922 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.15% (1974 r) | mín. rutas   2.15% (1974 r) |  129.56 s (límite 123.3) | RCW 96 arr.
+  XL-n6168-k1922 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.64% (1990 r) | mín. rutas   2.64% (1990 r) |  129.50 s (límite 123.3)
+  XL-n6168-k1922 PyVRP-ILS                  rep 1 | mín. coste   4.09% (2020 r) | mín. rutas   4.09% (2020 r) |  131.14 s (límite 123.3)
+  XL-n6168-k1922 CW+PyVRP-ILS               rep 1 | mín. coste   3.37% (2006 r) | mín. rutas   3.37% (2006 r) |  129.85 s (límite 123.3)
+  XL-n6168-k1922 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.09% (1972 r) | mín. rutas   2.09% (1972 r) |  129.47 s (límite 123.3) | RCW 108 arr.
+  XL-n6168-k1922 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.62% (1990 r) | mín. rutas   2.62% (1990 r) |  129.48 s (límite 123.3)
+  XL-n6168-k1922 PyVRP-ILS                  rep 2 | mín. coste   4.03% (2021 r) | mín. rutas   4.03% (2021 r) |  131.15 s (límite 123.3)
+  XL-n6168-k1922 CW+PyVRP-ILS               rep 2 | mín. coste   3.38% (2008 r) | mín. rutas   3.38% (2008 r) |  129.57 s (límite 123.3)
+  XL-n6168-k1922 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.33% (1978 r) | mín. rutas   2.33% (1978 r) |  129.54 s (límite 123.3) | RCW 108 arr.
+  XL-n6168-k1922 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.66% (1992 r) | mín. rutas   2.66% (1992 r) |  129.63 s (límite 123.3)
+  XL-n6168-k1922 PyVRP-ILS                  rep 3 | mín. coste   4.07% (2019 r) | mín. rutas   4.07% (2019 r) |  131.12 s (límite 123.3)
+  XL-n6168-k1922 CW+PyVRP-ILS               rep 3 | mín. coste   3.35% (2006 r) | mín. rutas   3.35% (2006 r) |  129.63 s (límite 123.3)
+  XL-n6168-k1922 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.38% (1981 r) | mín. rutas   2.38% (1981 r) |  129.48 s (límite 123.3) | RCW 108 arr.
+  XL-n6168-k1922 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.65% (1991 r) | mín. rutas   2.65% (1991 r) |  129.48 s (límite 123.3)
+  XL-n6168-k1922 PyVRP-ILS                  rep 4 | mín. coste   3.97% (2019 r) | mín. rutas   3.97% (2019 r) |  131.18 s (límite 123.3)
+  XL-n6168-k1922 CW+PyVRP-ILS               rep 4 | mín. coste   3.37% (2007 r) | mín. rutas   3.37% (2007 r) |  129.58 s (límite 123.3)
+  XL-n6168-k1922 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.41% (1982 r) | mín. rutas   2.41% (1982 r) |  129.45 s (límite 123.3) | RCW 108 arr.
+  XL-n6168-k1922 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.63% (1991 r) | mín. rutas   2.63% (1991 r) |  129.98 s (límite 123.3)
+  XL-n6445-k628 PyVRP-ILS                  rep 0 | mín. coste   2.23% (637 r) | mín. rutas   2.23% (637 r) |  138.02 s (límite 128.9)
+  XL-n6445-k628 CW+PyVRP-ILS               rep 0 | mín. coste   2.16% (636 r) | mín. rutas   2.16% (636 r) |  136.01 s (límite 128.9)
+  XL-n6445-k628 RCWg200+PyVRP-ILS          rep 0 | mín. coste   2.02% (635 r) | mín. rutas   2.02% (635 r) |  135.88 s (límite 128.9) | RCW 300 arr.
+  XL-n6445-k628 RACERg50+PyVRP-ILS         rep 0 | mín. coste   2.05% (636 r) | mín. rutas   2.05% (636 r) |  135.85 s (límite 128.9)
+  XL-n6445-k628 PyVRP-ILS                  rep 1 | mín. coste   2.25% (637 r) | mín. rutas   2.25% (637 r) |  137.94 s (límite 128.9)
+  XL-n6445-k628 CW+PyVRP-ILS               rep 1 | mín. coste   2.15% (636 r) | mín. rutas   2.15% (636 r) |  136.02 s (límite 128.9)
+  XL-n6445-k628 RCWg200+PyVRP-ILS          rep 1 | mín. coste   2.08% (636 r) | mín. rutas   2.08% (636 r) |  135.81 s (límite 128.9) | RCW 276 arr.
+  XL-n6445-k628 RACERg50+PyVRP-ILS         rep 1 | mín. coste   2.05% (636 r) | mín. rutas   2.05% (636 r) |  135.92 s (límite 128.9)
+  XL-n6445-k628 PyVRP-ILS                  rep 2 | mín. coste   2.27% (636 r) | mín. rutas   2.27% (636 r) |  138.29 s (límite 128.9)
+  XL-n6445-k628 CW+PyVRP-ILS               rep 2 | mín. coste   2.17% (637 r) | mín. rutas   2.17% (637 r) |  135.93 s (límite 128.9)
+  XL-n6445-k628 RCWg200+PyVRP-ILS          rep 2 | mín. coste   2.10% (636 r) | mín. rutas   2.10% (636 r) |  135.84 s (límite 128.9) | RCW 288 arr.
+  XL-n6445-k628 RACERg50+PyVRP-ILS         rep 2 | mín. coste   2.04% (636 r) | mín. rutas   2.04% (636 r) |  135.90 s (límite 128.9)
+  XL-n6445-k628 PyVRP-ILS                  rep 3 | mín. coste   2.24% (636 r) | mín. rutas   2.24% (636 r) |  138.09 s (límite 128.9)
+  XL-n6445-k628 CW+PyVRP-ILS               rep 3 | mín. coste   2.18% (636 r) | mín. rutas   2.18% (636 r) |  135.83 s (límite 128.9)
+  XL-n6445-k628 RCWg200+PyVRP-ILS          rep 3 | mín. coste   2.05% (636 r) | mín. rutas   2.05% (636 r) |  136.05 s (límite 128.9) | RCW 276 arr.
+  XL-n6445-k628 RACERg50+PyVRP-ILS         rep 3 | mín. coste   2.07% (636 r) | mín. rutas   2.07% (636 r) |  135.91 s (límite 128.9)
+  XL-n6445-k628 PyVRP-ILS                  rep 4 | mín. coste   2.24% (637 r) | mín. rutas   2.24% (637 r) |  138.05 s (límite 128.9)
+  XL-n6445-k628 CW+PyVRP-ILS               rep 4 | mín. coste   2.22% (637 r) | mín. rutas   2.22% (637 r) |  136.06 s (límite 128.9)
+  XL-n6445-k628 RCWg200+PyVRP-ILS          rep 4 | mín. coste   2.03% (636 r) | mín. rutas   2.03% (636 r) |  135.77 s (límite 128.9) | RCW 276 arr.
+  XL-n6445-k628 RACERg50+PyVRP-ILS         rep 4 | mín. coste   2.09% (636 r) | mín. rutas   2.09% (636 r) |  135.85 s (límite 128.9)
+  XL-n6588-k473 PyVRP-ILS                  rep 0 | mín. coste   2.82% (477 r) | mín. rutas   2.82% (477 r) |  141.12 s (límite 131.7)
+  XL-n6588-k473 CW+PyVRP-ILS               rep 0 | mín. coste   2.28% (473 r) | mín. rutas   2.28% (473 r) |  138.97 s (límite 131.7)
+  XL-n6588-k473 RCWg200+PyVRP-ILS          rep 0 | mín. coste   1.64% (474 r) | mín. rutas   1.64% (474 r) |  138.99 s (límite 131.7) | RCW 156 arr.
+  XL-n6588-k473 RACERg50+PyVRP-ILS         rep 0 | mín. coste   1.84% (475 r) | mín. rutas   1.84% (475 r) |  139.04 s (límite 131.7)
+  XL-n6588-k473 PyVRP-ILS                  rep 1 | mín. coste   2.96% (477 r) | mín. rutas   2.96% (477 r) |  141.14 s (límite 131.7)
+  XL-n6588-k473 CW+PyVRP-ILS               rep 1 | mín. coste   2.28% (473 r) | mín. rutas   2.28% (473 r) |  139.04 s (límite 131.7)
+  XL-n6588-k473 RCWg200+PyVRP-ILS          rep 1 | mín. coste   1.71% (474 r) | mín. rutas   1.71% (474 r) |  139.04 s (límite 131.7) | RCW 168 arr.
+  XL-n6588-k473 RACERg50+PyVRP-ILS         rep 1 | mín. coste   1.84% (475 r) | mín. rutas   1.84% (475 r) |  138.96 s (límite 131.7)
+  XL-n6588-k473 PyVRP-ILS                  rep 2 | mín. coste   2.85% (477 r) | mín. rutas   2.85% (477 r) |  141.12 s (límite 131.7)
+  XL-n6588-k473 CW+PyVRP-ILS               rep 2 | mín. coste   2.28% (473 r) | mín. rutas   2.28% (473 r) |  139.06 s (límite 131.7)
+  XL-n6588-k473 RCWg200+PyVRP-ILS          rep 2 | mín. coste   1.68% (474 r) | mín. rutas   1.68% (474 r) |  139.14 s (límite 131.7) | RCW 168 arr.
+  XL-n6588-k473 RACERg50+PyVRP-ILS         rep 2 | mín. coste   1.84% (475 r) | mín. rutas   1.84% (475 r) |  139.05 s (límite 131.7)
+  XL-n6588-k473 PyVRP-ILS                  rep 3 | mín. coste   2.94% (477 r) | mín. rutas   2.94% (477 r) |  141.30 s (límite 131.7)
+  XL-n6588-k473 CW+PyVRP-ILS               rep 3 | mín. coste   2.28% (473 r) | mín. rutas   2.28% (473 r) |  139.22 s (límite 131.7)
+  XL-n6588-k473 RCWg200+PyVRP-ILS          rep 3 | mín. coste   1.69% (474 r) | mín. rutas   1.69% (474 r) |  139.03 s (límite 131.7) | RCW 168 arr.
+  XL-n6588-k473 RACERg50+PyVRP-ILS         rep 3 | mín. coste   1.83% (475 r) | mín. rutas   1.83% (475 r) |  139.03 s (límite 131.7)
+  XL-n6588-k473 PyVRP-ILS                  rep 4 | mín. coste   2.91% (477 r) | mín. rutas   2.91% (477 r) |  141.22 s (límite 131.7)
+  XL-n6588-k473 CW+PyVRP-ILS               rep 4 | mín. coste   2.28% (473 r) | mín. rutas   2.28% (473 r) |  139.25 s (límite 131.7)
+  XL-n6588-k473 RCWg200+PyVRP-ILS          rep 4 | mín. coste   1.74% (475 r) | mín. rutas   1.74% (475 r) |  139.10 s (límite 131.7) | RCW 180 arr.
+  XL-n6588-k473 RACERg50+PyVRP-ILS         rep 4 | mín. coste   1.84% (475 r) | mín. rutas   1.84% (475 r) |  139.01 s (límite 131.7)
+  XL-n6884-k148 PyVRP-ILS                  rep 0 | mín. coste   4.02% (149 r) | mín. rutas   4.02% (149 r) |  148.31 s (límite 137.7)
+  XL-n6884-k148 CW+PyVRP-ILS               rep 0 | mín. coste   4.81% (149 r) | mín. rutas   4.81% (149 r) |  145.70 s (límite 137.7)
+  XL-n6884-k148 RCWg200+PyVRP-ILS          rep 0 | mín. coste   3.82% (149 r) | mín. rutas   3.82% (149 r) |  145.60 s (límite 137.7) | RCW 144 arr.
+  XL-n6884-k148 RACERg50+PyVRP-ILS         rep 0 | mín. coste   3.79% (149 r) | mín. rutas   3.79% (149 r) |  145.71 s (límite 137.7)
+  XL-n6884-k148 PyVRP-ILS                  rep 1 | mín. coste   4.05% (149 r) | mín. rutas   4.05% (149 r) |  149.03 s (límite 137.7)
+  XL-n6884-k148 CW+PyVRP-ILS               rep 1 | mín. coste   4.79% (149 r) | mín. rutas   4.79% (149 r) |  145.73 s (límite 137.7)
+  XL-n6884-k148 RCWg200+PyVRP-ILS          rep 1 | mín. coste   4.07% (149 r) | mín. rutas   4.07% (149 r) |  145.67 s (límite 137.7) | RCW 120 arr.
+  XL-n6884-k148 RACERg50+PyVRP-ILS         rep 1 | mín. coste   3.91% (149 r) | mín. rutas   3.91% (149 r) |  145.79 s (límite 137.7)
+  XL-n6884-k148 PyVRP-ILS                  rep 2 | mín. coste   3.97% (149 r) | mín. rutas   3.97% (149 r) |  149.13 s (límite 137.7)
+  XL-n6884-k148 CW+PyVRP-ILS               rep 2 | mín. coste   4.89% (149 r) | mín. rutas   4.89% (149 r) |  145.70 s (límite 137.7)
+  XL-n6884-k148 RCWg200+PyVRP-ILS          rep 2 | mín. coste   3.95% (149 r) | mín. rutas   3.95% (149 r) |  145.81 s (límite 137.7) | RCW 144 arr.
+  XL-n6884-k148 RACERg50+PyVRP-ILS         rep 2 | mín. coste   3.77% (149 r) | mín. rutas   3.77% (149 r) |  145.68 s (límite 137.7)
+  XL-n6884-k148 PyVRP-ILS                  rep 3 | mín. coste   3.84% (149 r) | mín. rutas   3.84% (149 r) |  148.63 s (límite 137.7)
+  XL-n6884-k148 CW+PyVRP-ILS               rep 3 | mín. coste   4.69% (149 r) | mín. rutas   4.69% (149 r) |  145.61 s (límite 137.7)
+  XL-n6884-k148 RCWg200+PyVRP-ILS          rep 3 | mín. coste   3.99% (149 r) | mín. rutas   3.99% (149 r) |  145.57 s (límite 137.7) | RCW 132 arr.
+  XL-n6884-k148 RACERg50+PyVRP-ILS         rep 3 | mín. coste   3.87% (149 r) | mín. rutas   3.87% (149 r) |  145.65 s (límite 137.7)
+  XL-n6884-k148 PyVRP-ILS                  rep 4 | mín. coste   4.25% (149 r) | mín. rutas   4.25% (149 r) |  148.59 s (límite 137.7)
+  XL-n6884-k148 CW+PyVRP-ILS               rep 4 | mín. coste   4.81% (149 r) | mín. rutas   4.81% (149 r) |  145.75 s (límite 137.7)
+  XL-n6884-k148 RCWg200+PyVRP-ILS          rep 4 | mín. coste   4.39% (149 r) | mín. rutas   4.39% (149 r) |  145.51 s (límite 137.7) | RCW 168 arr.
+  XL-n6884-k148 RACERg50+PyVRP-ILS         rep 4 | mín. coste   3.87% (149 r) | mín. rutas   3.87% (149 r) |  145.56 s (límite 137.7)
+Método          PyVRP-ILS  CW+PyVRP-ILS  RCWg200+PyVRP-ILS  RACERg50+PyVRP-ILS
+XL-n1141-k112        3.11          3.06               2.85                2.51
+XL-n1234-k55         3.03          2.96               2.84                2.91
+XL-n1374-k278        2.99          2.89               2.85                2.73
+XL-n1468-k151        2.56          2.36               2.31                2.26
+XL-n1514-k106        3.21          3.03               2.93                2.90
+XL-n1608-k39         2.62          2.56               2.53                2.51
+XL-n1748-k271        3.16          3.08               3.01                2.77
+XL-n1841-k126        2.15          1.90               1.64                1.59
+XL-n1934-k46         2.93          2.99               2.92                2.98
+XL-n2074-k264        2.58          1.55               1.34                1.56
+XL-n2168-k138        3.52          3.42               3.24                3.32
+XL-n2307-k34         3.03          3.58               3.57                3.14
+XL-n2401-k408        3.06          2.74               2.86                2.64
+XL-n2447-k290        4.00          3.16               3.12                2.02
+XL-n2681-k540        2.63          1.81               1.52                1.89
+XL-n2774-k286        2.46          2.36               2.30                2.30
+XL-n2867-k120        2.32          2.34               2.20                2.26
+XL-n2914-k95         3.78          3.90               3.95                3.78
+XL-n3007-k658        2.23          1.64               1.26                1.33
+XL-n3101-k311        3.24          2.43               2.24                1.75
+XL-n3147-k232        2.85          2.71               2.52                2.58
+XL-n3241-k115        1.77          1.72               1.58                1.59
+XL-n3334-k934        2.20          1.57               1.00                1.41
+XL-n3408-k524        3.24          2.95               3.06                2.85
+XL-n3561-k229        3.51          3.07               2.74                2.90
+XL-n3721-k77         3.25          3.92               3.64                3.52
+XL-n3804-k29         3.68          4.40               4.54                3.20
+XL-n3975-k687        2.50          1.38               1.23                1.33
+XL-n4153-k291        2.24          1.57               1.42                1.47
+XL-n4245-k203        2.34          2.32               2.20                2.21
+XL-n4436-k48         3.84          4.62               4.62                4.10
+XL-n4635-k790        3.06          2.00               1.68                1.75
+XL-n4738-k487        2.63          1.97               2.36                2.24
+XL-n4951-k203        3.00          3.03               2.77                2.71
+XL-n5174-k55         6.97          9.15               8.79                6.60
+XL-n5288-k1246       3.64          3.93               3.87                3.86
+XL-n5526-k553        1.37          1.23               0.96                1.00
+XL-n5774-k290        3.79          3.59               3.19                3.29
+XL-n5902-k122        3.83          5.06               4.38                3.88
+XL-n6168-k1922       4.05          3.36               2.27                2.64
+XL-n6445-k628        2.25          2.18               2.06                2.06
+XL-n6588-k473        2.90          2.28               1.69                1.84
+XL-n6884-k148        4.03          4.80               4.05                3.84
+Media                3.06          2.94               2.75                2.61
+=== pyvrp_XL_3__20261231T081444Z__xeon-e5-2695-v4-36c-12cpu-31.25g: 52117 s -> /var/www/html/racer-cvrp/results/pyvrp_XL_3__20261231T081444Z__xeon-e5-2695-v4-36c-12cpu-31.25g
