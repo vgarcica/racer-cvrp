@@ -42,7 +42,7 @@ def _tareas(conjuntos):
         for c, ref in (("CW", d1), ("RACER", d1), ("RAC-control", d0)):
             r = ref[(ref.Constructor == c) & (ref.rep == 0)]
             t += [("X", f["Instancia"], c, f) for f in r.to_dict("records")]
-        r = d0[(d0.Constructor == "RACER") & (d0.rep == 0)]            # evaluaciones de la Tabla 1
+        r = d0[(d0.Constructor == "RACER") & (d0.rep == 0)]            # simulaciones de la Table 2
         t += [("X", f["Instancia"], "RACER", f) for f in r.to_dict("records")]
     if "SINT" in conjuntos:
         f1 = _ref("complejidad_1h")

@@ -12,11 +12,11 @@ the same trajectory as the exhaustive procedure (RAC) while doing far fewer simu
 The package also contains the constructors used as references: Clarke–Wright (CW), randomized parametric savings (RCW)
 and classical insertion heuristics. It can hand any of these solutions to two public improvement programs, PyVRP and
 FILO2. Everything is written in Python and compiled with Numba. An improvement method of our own (ejection pool, VND
-and iterated local search) is also included, but the paper does not use it, except for the descent of Table 9.
+and iterated local search) is also included, but the paper does not use it, except for the descent of Table 10.
 
 This repository accompanies the paper
 
-> V. García Carrasco. *RACER: A scalable route-absorption constructive heuristic for large-scale capacitated vehicle routing.* Manuscript, 2026.
+> V. García Carrasco. *RACER: A route-absorption constructive heuristic for large-scale capacitated vehicle routing.* Manuscript, 2027.
 
 and contains the code, the configuration of every experiment, the raw results and the scripts that turn them into the
 tables and figures of the paper. The internal comments, configuration names and CSV column headers are in Spanish.
@@ -25,7 +25,7 @@ tables and figures of the paper. The internal comments, configuration names and 
 
 ```bash
 pip install -e ".[experiments,pyvrp,dev]"     # Python >= 3.10; numpy and numba are the only core dependencies
-pytest                                         # 47 tests, about 1 minute (includes the RAC = RACER equivalence)
+pytest                                         # 48 tests, about 1 minute (includes the RAC = RACER equivalence)
 ```
 
 The notebook and the scripts also run without installing, from the repository root (they add `src/` to the path).
@@ -60,17 +60,18 @@ experiment on different instances).
 | Table 2, RAC and RACER | `rac_racer_X_1h`, `rac_racer_X_12h` |
 | Table 3 and Figure 3, growth of the running time | `complejidad_1h`, `complejidad_12h` |
 | Table 4, randomized savings on X | `ahorros_X` |
-| Table 5 and Figure 4, equal construction time | `ahorros_XXL`, `ahorros_XL` |
-| Table 6 and number of vehicles, constructors | `constructores_XXL`, `cw_XXL`, `constructores_XL`, `constructores_X` |
-| Table 7, classical constructors of VeRyPy | `verypy_X` |
-| Table 8 and Figure 5, final solutions with PyVRP | `pyvrp_X_1`, `pyvrp_X_2`, `pyvrp_XL_1`, `pyvrp_XL_2`, `pyvrp_XL_3`, `pyvrp_XXL`, `pyvrp_XXL_2` |
-| Table 8 and Figure 5, final solutions with FILO2 | `filo2_XL_1` (also the four Belgian instances up to 7000 customers), `filo2_XL_2`, `filo2_XL_3`, `filo2_XXL` |
-| Table 9, shape of the routes | `experiments/forma_rutas.py` |
+| Table 5, equal construction time by route length | `ahorros_X`, `ahorros_XL`, `ahorros_XXL` |
+| Table 6 and Figure 4, equal construction time on the Belgian instances | `ahorros_XXL` |
+| Table 7 and number of vehicles, constructors | `constructores_XXL`, `cw_XXL`, `constructores_XL`, `constructores_X` |
+| Table 8, classical constructors of VeRyPy | `verypy_X` |
+| Table 9 and Figure 5, final solutions with PyVRP | `pyvrp_X_1`, `pyvrp_X_2`, `pyvrp_XL_1`, `pyvrp_XL_2`, `pyvrp_XL_3`, `pyvrp_XXL`, `pyvrp_XXL_2` |
+| Table 9 and Figure 5, final solutions with FILO2 | `filo2_XL_1` (also the four Belgian instances up to 7000 customers), `filo2_XL_2`, `filo2_XL_3`, `filo2_XXL` |
+| Table 10, shape of the routes | `experiments/forma_rutas.py` |
 | Section 3.1, cost along the construction | `experiments/trayectorias.py` |
-| Table A.1, choice of K | `vecinos_K`, `constructores_XXL` |
+| Table A.1, choice of K | `vecinos_K`, `constructores_XXL`; check on the other XL instances, `constructores_XL` |
 
 Two instances were measured with PyVRP while the server was running out of memory, which delayed its start by more than 10% of the
-time limit in some runs, and they are measured again: XL-n4340-k148 (its first runs are in `descartadas.csv` of `pyvrp_XL_2`) and
+time limit in some runs, and they were measured again: XL-n4340-k148 (its first runs are in `descartadas.csv` of `pyvrp_XL_2`) and
 Antwerp2 (`pyvrp_XXL_2` replaces it in `pyvrp_XXL`).
 
 `filo2_XXL_control` repeats Flanders2, because that run was interrupted and resumed, and it is not used in the tables.
@@ -78,8 +79,7 @@ The first batches (`_1`) contain the 22 X and 13 XL instances on which RACER was
 instances in positions 2 and 4 of every five, with the 100 instances sorted by size, that were not in the first batch, and the third
 batch contains the rest. This was fixed before running them, and all the results are reported.
 
-While the runs of the constructors on the server are not finished, the scripts read the previous ones, made on a laptop,
-from `results_v090/`. Results of earlier versions are in release v0.8.8.
+All the results of the paper were obtained on the same server. Results of earlier versions are in release v0.8.8.
 
 ```bash
 python scripts/experimento.py configs/pyvrp_X_2.json --reanudar     # run one experiment (resumable)

@@ -84,9 +84,13 @@ def final():
         for k, (lab, mk, col) in est.items():
             h = g[g.Grupo.str.split().str[0] == k]
             if len(h):
-                ax.plot(h.n / h.Rutas, h.RACER - h.Savings, mk, ms=4, color=col, mec="white", mew=0.4, label=lab)
+                ax.plot(h.n / h.Rutas, h.RACER - h.Savings, mk, ms=3.5, color=col, mec="white", mew=0.4, label=lab)
         ax.axhline(0, color="k", lw=0.6)
+        for x in (20, 40):                          # límites de los tramos de longitud de ruta
+            ax.axvline(x, color="k", lw=0.5, ls=":")
         ax.set_xscale("log")
+        ax.set_xticks([3, 10, 20, 40, 100, 200], ["3", "10", "20", "40", "100", "200"])
+        ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
         ax.set_title(f"({a}) {m}", fontsize=8)
         ax.set_xlabel("customers per route")
         rejilla(ax)
